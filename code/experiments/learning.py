@@ -11,10 +11,10 @@ images of the network.  -> learning/<network>_<file>.json: {score: [mean AUROC, 
 import argparse
 
 from common import *
-from brd.models import Denoiser, load
+from belr.models import Denoiser, load
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-p.add_argument("--network", required=True, help="folder under $BRD_ROOT/ckpt")
+p.add_argument("--network", required=True, help="folder under $BELR_ROOT/ckpt")
 p.add_argument("--files", required=True)
 p.add_argument("--gpu", type=int, default=0)
 a = p.parse_args()

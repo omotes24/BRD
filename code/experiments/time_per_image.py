@@ -1,4 +1,4 @@
-"""Time per image of BRD, CFS and CFS-kNN, from the uint8 image to the score, all in half precision (Table 2, Section 6.3).
+"""Time per image of BELR, CFS and CFS-kNN, from the uint8 image to the score, all in half precision (Table 2, Section 6.3).
 
     python experiments/time_per_image.py --model edmc10       -> time_per_image/<model>.json: {detector: {'median' | 'smallest': milliseconds}}
 
@@ -13,7 +13,7 @@ import argparse
 from common import *
 from cfs import CFS, describe
 
-from brd.network import compile_block, list_blocks
+from belr.network import compile_block, list_blocks
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 p.add_argument("--model", required=True, choices=KEYS)
@@ -65,7 +65,7 @@ for name in cfs.blocks:
     cfs.modules[name].register_forward_hook(keep(name))
 
 
-def brd(x):
+def belr(x):
     r = net(to_tensor(x, device))
     return (bank.far(r) + bank.which_way(r)).cpu()
 
@@ -94,7 +94,7 @@ def cfs_knn(x):
     return -torch.cdist(standardized(x).float(), cfs.bank).topk(10, 1, largest=False)[0].mean(1).cpu()
 
 
-detectors, seconds = {"BRD": brd, "one pass": one_pass, "CFS": cfs_diagonal, "CFS-kNN": cfs_knn}, {}
+detectors, seconds = {"BELR": belr, "one pass": one_pass, "CFS": cfs_diagonal, "CFS-kNN": cfs_knn}, {}
 with torch.no_grad():
     for name, f in detectors.items():
         for _ in range(3):

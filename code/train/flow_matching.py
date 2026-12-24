@@ -7,7 +7,7 @@
     python train/flow_matching.py --data celeba_train     --out fm_celeba --mirrored
     python train/flow_matching.py --data g32_fmnist_train --out fm_fashionmnist
 
--> $BRD_ROOT/ckpt/<out>/final.pt.  load(path, device) returns the network as a denoiser (brd/models.py).
+-> $BELR_ROOT/ckpt/<out>/final.pt.  load(path, device) returns the network as a denoiser (belr/models.py).
 """
 
 import argparse
@@ -23,7 +23,7 @@ import torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from unet import song_unet
 
-ROOT = os.environ.get("BRD_ROOT", os.path.expanduser("~/brd_work"))
+ROOT = os.environ.get("BELR_ROOT", os.path.expanduser("~/belr_work"))
 
 
 class FlowNet(torch.nn.Module):

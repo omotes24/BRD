@@ -1,4 +1,4 @@
-"""What BRD reacts to as the noise grows (Fig. 8): other kinds of things, other sources, other storage.  CIFAR-10 model.
+"""What BELR reacts to as the noise grows (Fig. 8): other kinds of things, other sources, other storage.  CIFAR-10 model.
 
     python experiments/kinds.py --times 1,4,16,64 --seed 0      -> kinds_s0.json: {times: {set: {score: AUROC, 'relative width': ratio}}}
 
@@ -46,7 +46,7 @@ for times in a.times.split(","):
         n: {**{k: auroc(s_id[k], s[k]) for k in s}, "relative width": relative_width(s["width"], s_id["width"])}
         for n, s in scores.items()
     }
-    log(times, {n: round(r["BRD"], 1) for n, r in out[times].items()})
+    log(times, {n: round(r["BELR"], 1) for n, r in out[times].items()})
     save(out, f"kinds_s{a.seed}.json")
     del net, bank
     torch.cuda.empty_cache()

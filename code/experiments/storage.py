@@ -1,8 +1,8 @@
 """Traces of how a file was stored (Fig. 2, Section 6.5, and the table of ImageNet-64 without the traces in the appendix).
 
     python experiments/storage.py --prepare                 the images -> runs/experiments/storage/images/<set>.npy [n, 2, 64, 64, 3]
-    python experiments/storage.py --same                    -> storage/same_s<seed>.json     (BRD, its parts, CFS)
-    python experiments/storage.py --same --times 16         -> storage/same_x16_s<seed>.json     (BRD and its parts)
+    python experiments/storage.py --same                    -> storage/same_s<seed>.json     (BELR, its parts, CFS)
+    python experiments/storage.py --same --times 16         -> storage/same_x16_s<seed>.json     (BELR and its parts)
     python experiments/storage.py --example                 -> storage/example.json, storage/example_scores.npz     (Fig. 2)
     python experiments/storage.py --inside                  -> storage/inside.json     (Proposition 1, measured on both kinds of images)
     python experiments/storage.py --cifar10                 -> storage/cifar10.json    (the CIFAR-10 model with large photographs)
@@ -112,7 +112,7 @@ def same(seed, times, device):
     }
     save(out, f"storage/same_{'' if times == 1 else f'x{times:g}_'}s{seed}.json")
     for kind in ("usual", "same"):
-        print(kind, {n: round(r["BRD"][0], 1) for n, r in out[kind].items()})
+        print(kind, {n: round(r["BELR"][0], 1) for n, r in out[kind].items()})
 
 
 def example(seeds, device):
@@ -139,7 +139,7 @@ def example(seeds, device):
                 by_position.append(gap.argmin(1).cpu())
                 by_rho.append(bank.distance(r[a : a + 200]).argmin(1).cpu())
             s["nearest position"] = -torch.cat(near).numpy()
-            for name, i in (("position", torch.cat(by_position).numpy()), ("BRD", torch.cat(by_rho).numpy())):
+            for name, i in (("position", torch.cat(by_position).numpy()), ("BELR", torch.cat(by_rho).numpy())):
                 r = {"same class": float((classes[i] == y).mean()), "short": float((width[i] < 0.7).mean())}
                 r["distinct"] = len(np.unique(i))
                 out["nearest training image"].setdefault(f"{kind}, {name}", []).append(r)
@@ -211,7 +211,7 @@ def cifar10(device):
                 "relative width": relative_width(s["width"], s_id["width"]),
             }
     save(out, "storage/cifar10.json")
-    log({n: round(r["BRD"], 1) for n, r in out.items()})
+    log({n: round(r["BELR"], 1) for n, r in out.items()})
 
 
 if __name__ == "__main__":

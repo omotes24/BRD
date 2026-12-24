@@ -1,17 +1,17 @@
-"""Scores of every image of a split, for BRD and for its parts.  Larger = more in-distribution.
+"""Scores of every image of a split, for BELR and for its parts.  Larger = more in-distribution.
 
     python scripts/score.py --model edmc10 --split evaluation --seeds 0,1,2
 
 Reads the features of scripts/extract.py (bank and split) -> <out>/scores/<split>/<model>_s<seed>.npz with the keys '<set>|<score>':
 
-    BRD                              the score of the paper (Eq. 13)
+    BELR                             the score of the paper (Eq. 13)
     far, way                         its two terms
     position                         no ruler: - sum_k w_k log |v - v_(k)|
     width                            no training image: the mean over the breaks of log |v - v_B|
-    T, S16, S8, T+S16, T+S8, S16+S8  BRD with the distance of these breaks alone;  '<breaks>, far': this distance alone
-    one part                         BRD with one width for the whole position
-    x alone                          BRD without the position of T(x)
-    nearest, nearest 10, nearest 100, all alike   BRD with other weights: the nearest k training images, or all, alike
+    T, S16, S8, T+S16, T+S8, S16+S8  BELR with the distance of these breaks alone;  '<breaks>, far': this distance alone
+    one part                         BELR with one width for the whole position
+    x alone                          BELR without the position of T(x)
+    nearest, nearest 10, nearest 100, all alike   BELR with other weights: the nearest k training images, or all, alike
 """
 
 import argparse
@@ -23,15 +23,15 @@ import numpy as np
 import torch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from brd import data
-from brd.network import BREAKS, Reading
-from brd.score import Bank
+from belr import data
+from belr.network import BREAKS, Reading
+from belr.score import Bank
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 p.add_argument("--model", required=True, choices=data.KEYS)
 p.add_argument("--split", required=True)
 p.add_argument("--seeds", default="0,1,2")
-p.add_argument("--only", action="store_true", help="BRD and its two terms alone")
+p.add_argument("--only", action="store_true", help="BELR and its two terms alone")
 p.add_argument("--out", default=f"{data.ROOT}/runs")
 p.add_argument("--device", default="cuda:0")
 a = p.parse_args()
@@ -68,7 +68,7 @@ for seed in [int(s) for s in a.seeds.split(",")]:
     def add(score, bank, r=lambda q: q):
         for name, q in sets.items():
             s = bank.score(r(q))
-            scores[f"{name}|{score}"], scores[f"{name}|{score}, far"] = s["BRD"], s["far"]
+            scores[f"{name}|{score}"], scores[f"{name}|{score}, far"] = s["BELR"], s["far"]
         return s
 
     bank = Bank(training, device)

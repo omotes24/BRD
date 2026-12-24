@@ -1,6 +1,6 @@
 {
  "edmc10": {
-  "BRD": {
+  "BELR": {
    "mean": 97.33396113663481,
    "without textures": 96.46636931816107,
    "pairs": {
@@ -272,7 +272,7 @@
   }
  },
  "dpceleba": {
-  "BRD": {
+  "BELR": {
    "mean": 94.14006758376638,
    "without textures": 92.89341896936439,
    "pairs": {

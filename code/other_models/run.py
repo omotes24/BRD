@@ -1,7 +1,7 @@
-"""BRD with another generative model (Table 3 and tables of the appendix).
+"""BELR with another generative model (Table 3 and tables of the appendix).
 
     python other_models/run.py --model adm_imagenet --seeds 0,1,2
-        -> $BRD_ROOT/runs/other_models/<model>.json: {score: {'pairs': {set: [AUROC, FPR95]}, <group>: [mean AUROC, mean FPR95]}}
+        -> $BELR_ROOT/runs/other_models/<model>.json: {score: {'pairs': {set: [AUROC, FPR95]}, <group>: [mean AUROC, mean FPR95]}}
     python other_models/run.py --model uvit --times 16 --kept 10000      -> <model>_x16.json
 
 --times: times the noise of the rule; --kept: that many of the training images.  Groups: 'near' and 'far' for the sets of OpenOOD, 'mean',
@@ -18,9 +18,9 @@ import numpy as np
 import torch
 from generators import GROUPS, MODELS, lists, load, tensor
 
-from brd import data
-from brd.network import Reading
-from brd.score import Bank, auroc, fpr95
+from belr import data
+from belr.network import Reading
+from belr.score import Bank, auroc, fpr95
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 p.add_argument("--model", required=True, choices=list(MODELS))

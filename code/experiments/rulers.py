@@ -5,17 +5,17 @@
 
 Evaluation images; reads the features of scripts/extract.py.  A ruler changes the distance rho of an image to a training image; the weights
 of the training images (1/k), and the way from the growth of the distance to a log density (d), are the same for all of them: the score is
-- d sum_k w_k rho_(k), and with ', way' the second term of BRD is added.  Only the position of x is compared, not that of T(x); 'BRD' is the
+- d sum_k w_k rho_(k), and with ', way' the second term of BELR is added.  Only the position of x is compared, not that of T(x); 'BELR' is the
 method with both.
 
     none            rho = log |v - v'|
     std             the same, every coordinate divided by its standard deviation over the training images
     covariance      minus the Mahalanobis distance to the mean of the training images; covariance + 0.1 (trace / D) I
     crowd one       rho = log (|v - v'| / the distance of the training image to its 10th neighbour)
-    crowd two       the formula of BRD with that distance, of x and of the training image, in place of the width
+    crowd two       the formula of BELR with that distance, of x and of the training image, in place of the width
     unit length     as 'none', the vectors v at length 1
-    length          the formula of BRD with |v - mean| in place of the width
-    contrast        the formula of BRD with the standard deviation of the pixels, scaled to the median width, in place of the width
+    length          the formula of BELR with |v - mean| in place of the width
+    contrast        the formula of BELR with the standard deviation of the pixels, scaled to the median width, in place of the width
     another image's     x gets the widths of a training image drawn at random
     exchanged           the widths of the training images are dealt out to other training images
     of the training image, of the input     rho = log (|v - v'| / one of the two widths)
@@ -105,7 +105,7 @@ def score(key, seed, device):
         return torch.stack(near, 1)[:, None].clamp_min(1e-6).cpu()
 
     def lengths(ruler, get):
-        """the formula of BRD with other lengths; get(reading, set) -> [n, breaks, parts]"""
+        """the formula of BELR with other lengths; get(reading, set) -> [n, breaks, parts]"""
         bank = Bank(changed(training, tau=get(training, "bank")), device)
         add(ruler, bank, of_set(lambda r, n: changed(r, tau=get(r, n))))
 
@@ -135,7 +135,7 @@ def score(key, seed, device):
     bank = Bank(training, device)
     for n, (r, *_) in sets.items():
         s = bank.score(r)
-        out[f"{n}|BRD"], out[f"{n}|BRD, way"], out[f"{n}|way"], out[f"{n}|width"] = s["far"], s["BRD"], s["way"], s["width"]
+        out[f"{n}|BELR"], out[f"{n}|BELR, way"], out[f"{n}|way"], out[f"{n}|width"] = s["far"], s["BELR"], s["way"], s["width"]
     os.makedirs(f"{OUT}/rulers", exist_ok=True)
     np.savez(f"{OUT}/rulers/{key}_s{seed}.npz", **out)
     log(key, seed, "scored")

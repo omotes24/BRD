@@ -8,8 +8,8 @@ The latent is 4 x 4 x 32 with a diagonal Gaussian; the decoder is a Gaussian wit
     python train/vae.py --data celeba_train     --out vae_celeba --mirrored
     python train/vae.py --data g32_fmnist_train --out vae_fashionmnist
 
--> $BRD_ROOT/ckpt/<out>/final.pt.  load(path, device) returns the network with the interface of brd/models.py: den(y, sigma) sends the
-image through the encoder (mean of the latent) and the decoder; BRD adds no noise here (sigma = 0).
+-> $BELR_ROOT/ckpt/<out>/final.pt.  load(path, device) returns the network with the interface of belr/models.py: den(y, sigma) sends the
+image through the encoder (mean of the latent) and the decoder; BELR adds no noise here (sigma = 0).
 """
 
 import argparse
@@ -24,12 +24,12 @@ import torch
 from torch.nn.functional import silu
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from brd.models import third_party
+from belr.models import third_party
 
 third_party("edm")
 from training.networks import Conv2d, GroupNorm, UNetBlock  # noqa: E402  (of the EDM code)
 
-ROOT = os.environ.get("BRD_ROOT", os.path.expanduser("~/brd_work"))
+ROOT = os.environ.get("BELR_ROOT", os.path.expanduser("~/belr_work"))
 CHANNELS, MULTIPLIERS, BLOCKS, ATTENTION = 96, [1, 2, 2, 2], 2, 16
 XAVIER = "xavier_uniform"
 

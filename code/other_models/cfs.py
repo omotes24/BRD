@@ -1,7 +1,7 @@
 """CFS and CFS-kNN with another generative model (Table 3).
 
-    python other_models/cfs.py --model adm_imagenet --seeds 0,1,2      -> $BRD_ROOT/runs/other_models/<model>_cfs.json
-    python other_models/cfs.py --model adm_imagenet --times 16         the noise of BRD at 16 times its rule -> <model>_cfs_x16.json
+    python other_models/cfs.py --model adm_imagenet --seeds 0,1,2      -> $BELR_ROOT/runs/other_models/<model>_cfs.json
+    python other_models/cfs.py --model adm_imagenet --times 16         the noise of BELR at 16 times its rule -> <model>_cfs_x16.json
 
 U-Nets: the two blocks of the official rule (prior_detectors/cfs.py).  U-ViT: the three blocks of the official transfer; DiT: three
 blocks at the same relative depths; the descriptors are the mean and the standard deviation of every channel over the patch tokens.
@@ -18,9 +18,9 @@ import numpy as np
 import torch
 from generators import GROUPS, MODELS, convolutional, dit, lists, load, nearest_step, tensor, uvit
 
-from brd import data
-from brd.network import output
-from brd.score import auroc, fpr95
+from belr import data
+from belr.network import output
+from belr.score import auroc, fpr95
 
 # prior_detectors/cfs.py has the name of this file
 spec = importlib.util.spec_from_file_location("official_cfs", f"{data.CODE}/prior_detectors/cfs.py")

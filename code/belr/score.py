@@ -50,7 +50,7 @@ class Bank:
     """The training images that are kept.
 
     bank = Bank(training, device)     training: Reading of these images, read with training=True
-    bank.score(reading)               {"BRD": S, "far": - d rhobar, "way": the log ratio, "position", "width"}, each [n]
+    bank.score(reading)               {"BELR": S, "far": - d rhobar, "way": the log ratio, "position", "width"}, each [n]
 
     position    without a ruler: - sum_k w_k log |v - v_(k)|
     width       without the training images: the mean over the breaks of log |v - v_B|, of the whole position
@@ -142,7 +142,7 @@ class Bank:
             s = {"far": self.far(q), "way": self.which_way(q)}
             s["position"] = -self.nearest_first(self.gap(q).log())
             s["width"] = q.width[:, self.breaks].clamp_min(1e-6).log().mean(1)
-            for k, x in {"BRD": s["far"] + s["way"], **s}.items():
+            for k, x in {"BELR": s["far"] + s["way"], **s}.items():
                 out.setdefault(k, []).append(x.cpu())
         return {k: torch.cat(x).numpy() for k, x in out.items()}
 

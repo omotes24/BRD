@@ -3,8 +3,8 @@
 #   decompressed member; the encoded bytes are kept as they are (no decoding, no re-encoding).  Also records, per image, what the file says
 #   about its making (provenance): width, height, bytes, progressive, luma sampling, the luminance and chrominance quantisation tables and the
 #   IJG quality they correspond to.
-#   usage: curl -s http://dl.yf.io/lsun/scenes/<cat>_train_lmdb.zip | python data_prep/lsun_stream.py --out $BRD_ROOT/data/raw/lsun/<cat>_train.npz --n N
-#          python data_prep/lsun_stream.py --zip $BRD_ROOT/data/raw/lsun/<cat>_val_lmdb.zip --out $BRD_ROOT/data/raw/lsun/<cat>_val.npz
+#   usage: curl -s http://dl.yf.io/lsun/scenes/<cat>_train_lmdb.zip | python data_prep/lsun_stream.py --out $BELR_ROOT/data/raw/lsun/<cat>_train.npz --n N
+#          python data_prep/lsun_stream.py --zip $BELR_ROOT/data/raw/lsun/<cat>_val_lmdb.zip --out $BELR_ROOT/data/raw/lsun/<cat>_val.npz
 #   output npz: blob (uint8, the files concatenated), off (int64, N+1), meta (float64 [N, 9]: w, h, bytes, progressive, luma sampling (16H+V),
 #               IJG quality of the luminance table, sum of the luminance table, sum of the chrominance table, number of tables), qhash (int64 [N])
 import sys, zlib, struct, argparse, hashlib

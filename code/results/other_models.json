@@ -1,6 +1,6 @@
 {
  "adm_imagenet": {
-  "BRD": {
+  "BELR": {
    "pairs": {
     "ninco": [
      78.8975,
@@ -230,7 +230,7 @@
   }
  },
  "adm_imagenet, 16 times the noise": {
-  "BRD": {
+  "BELR": {
    "pairs": {
     "ninco": [
      79.4184,
@@ -460,7 +460,7 @@
   }
  },
  "adm_lsun": {
-  "BRD": {
+  "BELR": {
    "pairs": {
     "classroom": [
      95.99555555555555,
@@ -678,7 +678,7 @@
   }
  },
  "adm_lsun, 16 times the noise": {
-  "BRD": {
+  "BELR": {
    "pairs": {
     "classroom": [
      94.86,
@@ -840,7 +840,7 @@
   }
  },
  "dit": {
-  "BRD": {
+  "BELR": {
    "pairs": {
     "ssb_hard": [
      69.5754,
@@ -1070,7 +1070,7 @@
   }
  },
  "dit, 16 times the noise": {
-  "BRD": {
+  "BELR": {
    "pairs": {
     "ssb_hard": [
      70.0893,
@@ -1252,7 +1252,7 @@
   }
  },
  "edm2_512": {
-  "BRD": {
+  "BELR": {
    "pairs": {
     "ssb_hard": [
      66.55900833333334,
@@ -1482,7 +1482,7 @@
   }
  },
  "edm2_512, 16 times the noise": {
-  "BRD": {
+  "BELR": {
    "pairs": {
     "ssb_hard": [
      60.447325,
@@ -1664,7 +1664,7 @@
   }
  },
  "flow_celeba": {
-  "BRD": {
+  "BELR": {
    "pairs": {
     "cifar10_test": [
      99.93251666666667,
@@ -1966,7 +1966,7 @@
   }
  },
  "flow_celeba, 16 times the noise": {
-  "BRD": {
+  "BELR": {
    "pairs": {
     "cifar10_test": [
      99.99829166666666,
@@ -2188,7 +2188,7 @@
   }
  },
  "flow_cifar10": {
-  "BRD": {
+  "BELR": {
    "pairs": {
     "cifar100_test": [
      72.02708333333332,
@@ -2490,7 +2490,7 @@
   }
  },
  "flow_cifar10, 16 times the noise": {
-  "BRD": {
+  "BELR": {
    "pairs": {
     "cifar100_test": [
      78.79368333333333,
@@ -2712,7 +2712,7 @@
   }
  },
  "flow_fashionmnist": {
-  "BRD": {
+  "BELR": {
    "pairs": {
     "g32_mnist_test": [
      99.94580833333333,
@@ -2874,7 +2874,7 @@
   }
  },
  "flow_fashionmnist, 16 times the noise": {
-  "BRD": {
+  "BELR": {
    "pairs": {
     "g32_mnist_test": [
      99.87969166666666,
@@ -2996,7 +2996,7 @@
   }
  },
  "flow_svhn": {
-  "BRD": {
+  "BELR": {
    "pairs": {
     "cifar10_test": [
      99.64690833333333,
@@ -3298,7 +3298,7 @@
   }
  },
  "flow_svhn, 16 times the noise": {
-  "BRD": {
+  "BELR": {
    "pairs": {
     "cifar10_test": [
      99.76991666666667,
@@ -3520,7 +3520,7 @@
   }
  },
  "uvit": {
-  "BRD": {
+  "BELR": {
    "pairs": {
     "cifar100_test": [
      68.85541666666667,
@@ -3822,7 +3822,7 @@
   }
  },
  "uvit, 16 times the noise": {
-  "BRD": {
+  "BELR": {
    "pairs": {
     "cifar100_test": [
      83.36970000000001,
@@ -4044,7 +4044,7 @@
   }
  },
  "vae_celeba": {
-  "BRD": {
+  "BELR": {
    "pairs": {
     "cifar10_test": [
      98.91532500000001,
@@ -4306,7 +4306,7 @@
   }
  },
  "vae_cifar10": {
-  "BRD": {
+  "BELR": {
    "pairs": {
     "cifar100_test": [
      64.24813333333333,
@@ -4568,7 +4568,7 @@
   }
  },
  "vae_fashionmnist": {
-  "BRD": {
+  "BELR": {
    "pairs": {
     "g32_mnist_test": [
      99.5766,
@@ -4710,7 +4710,7 @@
   }
  },
  "vae_svhn": {
-  "BRD": {
+  "BELR": {
    "pairs": {
     "cifar10_test": [
      86.40475833333333,

@@ -2,7 +2,7 @@
 
     den, net = load(kind, checkpoint, device)
 
-den(y, sigma) runs the network under fp16 autocast (fp16=False: fp32).  net is the torch module; the blocks that BRD
+den(y, sigma) runs the network under fp16 autocast (fp16=False: fp32).  net is the torch module; the blocks that BELR
 reads are sub-modules of it (network.py).
 
 kind    model                                                         third-party code, not included
@@ -13,7 +13,7 @@ iddpm   CelebA: iDDPM model released with DiffPath                    improved-d
 edm2    ImageNet-64: EDM2-XS, unconditional (pickle of EDM2)          edm2: torch_utils, dnnlib, training
 own     FashionMNIST: U-Net with EDM preconditioning, trained by us   edm (SongUNet); train/unet.py
 
-The third-party code is looked for in $BRD_ROOT/ext/<name>, and otherwise on PYTHONPATH.  EDM and EDM2 both define
+The third-party code is looked for in $BELR_ROOT/ext/<name>, and otherwise on PYTHONPATH.  EDM and EDM2 both define
 torch_utils and dnnlib: load the two kinds in separate processes.
 """
 
@@ -25,7 +25,7 @@ import numpy as np
 import torch
 
 CODE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ROOT = os.environ.get("BRD_ROOT", os.path.expanduser("~/brd_work"))
+ROOT = os.environ.get("BELR_ROOT", os.path.expanduser("~/belr_work"))
 
 
 def third_party(name):

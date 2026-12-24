@@ -7,7 +7,7 @@ import torch
 
 CODE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, CODE)
-from brd.models import third_party
+from belr.models import third_party
 
 third_party("edm")
 from training.networks import SongUNet  # noqa: E402  (of the EDM code)

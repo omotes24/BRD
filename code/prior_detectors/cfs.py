@@ -27,8 +27,8 @@ import torch
 
 CODE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, CODE)
-from brd import data
-from brd.network import output
+from belr import data
+from belr.network import output
 
 SIGMA, FLOOR, BATCH = math.exp(-3.5), 1e-6, 125
 CANDIDATES = [

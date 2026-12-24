@@ -1,6 +1,6 @@
 """The other generative models of the paper (Section 6.4), each as a reader of images.
 
-    net = load(name, device);  reading = net(x)          (brd/network.py)
+    net = load(name, device);  reading = net(x)          (belr/network.py)
 
 name            model                                                         files, third-party code (not included)
 --------------  ------------------------------------------------------------  --------------------------------------------------
@@ -12,9 +12,9 @@ uvit            U-ViT-S/2, CIFAR-10                                           ci
 flow_<data>     flow matching: cifar10, svhn, celeba, fashionmnist            train/flow_matching.py; edm
 vae_<data>      VAE: the same four data sets                                  train/vae.py; edm
 
-Checkpoints: $BRD_ROOT/ckpt/<file>; for our networks $BRD_ROOT/ckpt/fm_<data>/final.pt and vae_<data>/final.pt.
+Checkpoints: $BELR_ROOT/ckpt/<file>; for our networks $BELR_ROOT/ckpt/fm_<data>/final.pt and vae_<data>/final.pt.
 
-Convolutional networks are read as in the main experiments (brd/network.py).  The transformers have one resolution: all blocks are read.
+Convolutional networks are read as in the main experiments (belr/network.py).  The transformers have one resolution: all blocks are read.
 Their blocks do not know the places of the tokens, except through the position code that is added at the entrance: the places are broken by
 shuffling the patches against this code (break S); so there are two breaks, T and S.  U-ViT has skip connections like a U-Net, so its blocks
 have two sides; DiT has none: its position has two parts, u and w.
@@ -28,10 +28,10 @@ import numpy as np
 import torch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from brd import data
-from brd.data import CKPT
-from brd.models import load_edm2, third_party
-from brd.network import Reader, Reading, Stop, coordinates, mean_and_peak, output, shared_noise
+from belr import data
+from belr.data import CKPT
+from belr.models import load_edm2, third_party
+from belr.network import Reader, Reading, Stop, coordinates, mean_and_peak, output, shared_noise
 
 SETS = ("cifar10", "svhn", "celeba", "fashionmnist")
 TRAIN = dict(zip(SETS, ("cifar10_train", "svhn_train", "celeba_train", "g32_fmnist_train")))

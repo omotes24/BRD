@@ -1,8 +1,8 @@
 """Configurations, image arrays and image lists.
 
-$BRD_ROOT/data/npy/<name>.npy   images, uint8, [N, H, W, 3] or [N, H, W]  (data_prep/)
-$BRD_ROOT/ckpt/                 checkpoints, under the file names of configs/models.json
-$BRD_ROOT/runs/                 what the scripts write
+$BELR_ROOT/data/npy/<name>.npy  images, uint8, [N, H, W, 3] or [N, H, W]  (data_prep/)
+$BELR_ROOT/ckpt/                checkpoints, under the file names of configs/models.json
+$BELR_ROOT/runs/                what the scripts write
 splits/<split>/<key>.json       image lists: rows [set, array, indices, transform]; the first row is the in-distribution set
 """
 

@@ -1,4 +1,4 @@
-# prep_data.py -- build uint8 arrays [N,32,32,3] under $BRD_ROOT/data/npy
+# prep_data.py -- build uint8 arrays [N,32,32,3] under $BELR_ROOT/data/npy
 import os, sys, io, pickle, tarfile, zipfile, glob, subprocess, traceback
 import numpy as np
 from PIL import Image

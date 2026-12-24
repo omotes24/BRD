@@ -1,21 +1,21 @@
-"""The choices of BRD, replaced one at a time (a table of the appendix).
+"""The choices of BELR, replaced one at a time (a table of the appendix).
 
     python experiments/choices.py --model edmc10     -> choices/<model>.json: {choice: {alternative: [mean AUROC, mean FPR95]}}
 
-numbers of a channel   'u, w' (BRD) | 'u' | 'w' | 'm, p' and 'm', divided by the size of the image's maps (root mean square of
+numbers of a channel   'u, w' (BELR) | 'u' | 'w' | 'm, p' and 'm', divided by the size of the image's maps (root mean square of
                        sqrt(m^2 + p^2) over the channels)
-parts                  'encoder and decoder, u and w' (BRD) | 'encoder and decoder' | 'u and w' | 'one' | 'every block, u and w'
-images                 'x and T(x)' (BRD) | 'x'
-distance               'hyperbolic' (BRD) | 'Fisher-Rao' | 'Jeffreys' | 'Bhattacharyya', of two normal distributions with the positions as
+parts                  'encoder and decoder, u and w' (BELR) | 'encoder and decoder' | 'u and w' | 'one' | 'every block, u and w'
+images                 'x and T(x)' (BELR) | 'x'
+distance               'hyperbolic' (BELR) | 'Fisher-Rao' | 'Jeffreys' | 'Bhattacharyya', of two normal distributions with the positions as
                        means and the widths as standard deviations
-breaks                 of the distance: 'T, S16, S8' (BRD) | two of them | one of them | 'R, S16, S8' (R: turned by 90 degrees)
-blocks                 of the position: '8 x 8' (BRD) | 'and the first at 16 x 16 of the decoder' | 'and the first two'
-neighbours             weights '1/k' (BRD) | 'nearest' | 'nearest 10' | 'nearest 100' | 'all alike'
-way, images            the broken side: 'T' (BRD) | 'R' | 'UD' (upside down) | 'PJ' (the 8 x 8 patches shuffled)
-way, number            of a block: 'log p' (BRD) | 'w' | 'u', the mean over its channels
-way, blocks            'all' (BRD) | 'the 8 x 8 stage' | 'before the 8 x 8 stage'
-way, covariance        'whole' (BRD) | 'both' (the mean of the two) | 'separate' (one for each side) | 'diagonal'
-weight of the way      '0' | '0.25' | '0.5' | '1' (BRD) | '2' | '4' | 'only'
+breaks                 of the distance: 'T, S16, S8' (BELR) | two of them | one of them | 'R, S16, S8' (R: turned by 90 degrees)
+blocks                 of the position: '8 x 8' (BELR) | 'and the first at 16 x 16 of the decoder' | 'and the first two'
+neighbours             weights '1/k' (BELR) | 'nearest' | 'nearest 10' | 'nearest 100' | 'all alike'
+way, images            the broken side: 'T' (BELR) | 'R' | 'UD' (upside down) | 'PJ' (the 8 x 8 patches shuffled)
+way, number            of a block: 'log p' (BELR) | 'w' | 'u', the mean over its channels
+way, blocks            'all' (BELR) | 'the 8 x 8 stage' | 'before the 8 x 8 stage'
+way, covariance        'whole' (BELR) | 'both' (the mean of the two) | 'separate' (one for each side) | 'diagonal'
+weight of the way      '0' | '0.25' | '0.5' | '1' (BELR) | '2' | '4' | 'only'
 
 Development images, 10,000 training images, noise seed 0.
 """
@@ -168,7 +168,7 @@ def add(choice, name, values):
 def try_(choice, name, kind=Bank, versions=(0, 1), **options):
     bank = kind(reading(of_train, **options), device, versions=versions)
     s = {n: bank.score(reading(f, **options)) for n, f in of_sets.items()}
-    add(choice, name, {n: x["BRD"] for n, x in s.items()})
+    add(choice, name, {n: x["BELR"] for n, x in s.items()})
     add(choice, f"{name}, far", {n: x["far"] for n, x in s.items()})
     log(choice, name, [round(x, 2) for x in out[choice][name]])
     return bank, s

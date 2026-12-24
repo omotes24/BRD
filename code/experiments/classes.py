@@ -1,6 +1,6 @@
 """Which images have a long width: the classes of CIFAR-100 for the CIFAR-10 model (Fig. 4, Section 5.1) and the digits of SVHN (Section 7).
 
-    python experiments/classes.py --classes          -> classes.json: {class: [relative width, AUROC of BRD, of the width, of the position]}
+    python experiments/classes.py --classes          -> classes.json: {class: [relative width, AUROC of BELR, of the width, of the position]}
     python experiments/classes.py --similarity       -> similarity.json: rank correlations with a similarity measured by DINOv2
     python experiments/classes.py --similarity --noise 16      the same at 16 times the noise of the rule -> similarity_x16.json
     python experiments/classes.py --digits           -> digits.json: {digit: [AUROC of the upside-down images, their number]}
@@ -11,7 +11,7 @@ arrays cifar100_test_y and svhn_test_y.
 
 Similarity of an image to the training images: mean cosine similarity to its 10 nearest training images in the features (class token) of
 DINOv2 ViT-B/14, images enlarged to 224 x 224.  The intervals come from drawing the 100 classes anew.  'auroc': CIFAR-100 against the test
-images of CIFAR-10, by the scores of BRD and by this similarity.
+images of CIFAR-10, by the scores of BELR and by this similarity.
 """
 
 import argparse
@@ -74,7 +74,7 @@ if a.classes:
     out = {}
     for c, name in enumerate(NAMES):
         k = y == c
-        aurocs = [auroc(s_id[m], s[m][k]) for m in ("BRD", "width", "position")]
+        aurocs = [auroc(s_id[m], s[m][k]) for m in ("BELR", "width", "position")]
         out[name] = [relative_width(s["width"][k], s_id["width"]), *aurocs]
     save(out, "classes.json")
     longest = sorted(out, key=lambda c: -out[c][0])
@@ -84,7 +84,7 @@ if a.similarity:
     similarity = lambda n: torch.cat([(q @ train.T).topk(10, 1)[0].mean(1) for q in dinov2(array(n)).split(1000)]).cpu().numpy()
     similar = similarity("cifar100_test")
     of_class, draw, resampled = medians(similar), np.random.RandomState(0), []
-    of_score = {k: medians(s[k]) for k in ("width", "position", "BRD")}
+    of_score = {k: medians(s[k]) for k in ("width", "position", "BELR")}
     for _ in range(2000):
         i = draw.randint(0, 100, 100)
         r = {k: spearmanr(of_score[k][i], of_class[i])[0] for k in of_score}
@@ -102,7 +102,7 @@ if a.digits:
     digit, out = array("svhn_test_y")[np.asarray(flipped[2])], {}
     files = [np.load(f"{RUNS}/scores/evaluation/l6svhn_s{s}.npz") for s in a.seeds.split(",")]
     for d in range(10):
-        values = [auroc(z["svhn_test|BRD"], z["svhn_test__vflip|BRD"][digit == d]) for z in files]
+        values = [auroc(z["svhn_test|BELR"], z["svhn_test__vflip|BELR"][digit == d]) for z in files]
         out[d] = [float(np.mean(values)), int((digit == d).sum())]
     save(out, "digits.json")
     log({d: round(v[0], 1) for d, v in out.items()})

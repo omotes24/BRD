@@ -16,8 +16,8 @@ import numpy as np
 import torch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from brd import data
-from brd.score import auroc, fpr95
+from belr import data
+from belr.score import auroc, fpr95
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 p.add_argument("--split", required=True)
@@ -58,7 +58,7 @@ pairs, draws = {}, {}  # pairs[score][model][set] = [AUROC, FPR95];  draws[score
 for key in keys:
     s, (first, *others) = load(key), [row[0] for row in data.split(a.split, key)]
     for name in sorted(n for n in others if not n.endswith("__hflip")):  # the mirrored images are not part of any table
-        c_id, c_ood = resample(len(s["BRD"][first][0])), resample(len(s["BRD"][name][0]))
+        c_id, c_ood = resample(len(s["BELR"][first][0])), resample(len(s["BELR"][name][0]))
         for score, sets in s.items():
             if name not in sets:
                 continue
@@ -90,8 +90,8 @@ for score, by_key in pairs.items():
         resamples=b,
     )
 for r in out.values():
-    d = out["BRD"]["resamples"] - r["resamples"]
-    r["BRD_minus_this"] = [out["BRD"]["auroc"] - r["auroc"]] + [float(q) for q in np.percentile(d, [2.5, 97.5])]
+    d = out["BELR"]["resamples"] - r["resamples"]
+    r["BELR_minus_this"] = [out["BELR"]["auroc"] - r["auroc"]] + [float(q) for q in np.percentile(d, [2.5, 97.5])]
 for r in out.values():
     r.pop("resamples")
 json.dump(out, open(a.json, "w"), indent=1)

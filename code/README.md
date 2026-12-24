@@ -1,9 +1,9 @@
-# BRD: code and results
+# BELR: code and results
 
-Code of the paper "BRD: 画像の振れ幅を物差しにする生成モデルの分布外検知" (BRD: Break-Relative Displacement): the detector, CFS as the closest prior detector, every experiment of the paper, the image lists, and the results behind the tables and figures.
+Code of the paper "BELR: 画像の振れ幅を物差しにする生成モデルの分布外検知" (BELR: Break-Effect Likelihood Ratio): the detector, CFS as the closest prior detector, every experiment of the paper, the image lists, and the results behind the tables and figures.
 
 ```
-brd/                the detector
+belr/               the detector
   network.py          one pass of a frozen network -> positions, widths and strengths of an image     (Section 3)
   score.py            hyperbolic distance, log densities, the score S(x), AUROC, FPR95                 (Section 4)
   models.py           the five generative models as denoisers D(y, sigma)
@@ -37,30 +37,30 @@ The score is S(x) = - d rhobar(x) + L(x). Larger means more in-distribution. Not
 
 ```python
 import torch
-from brd import data
-from brd.score import Bank
+from belr import data
+from belr.score import Bank
 
 device = torch.device("cuda")
 net = data.reader("edmc10", device)                                    # the CIFAR-10 model; compiled=True: faster, after a minute or two
 training = data.read(net, "cifar10_train", data.kept(50000), training=True)   # what is kept of the training images
 bank = Bank(training, device)
-score = bank.score(data.read_images(net, images))["BRD"]               # images: uint8 [n, 32, 32, 3]; larger = more in-distribution
+score = bank.score(data.read_images(net, images))["BELR"]              # images: uint8 [n, 32, 32, 3]; larger = more in-distribution
 ```
 
-For another network, pass a denoiser `den(y, sigma)`, the module that holds its blocks, two sample images and sigma to `brd.network.Reader`. Its blocks are found by their names (`BLOCK_NAMES` in `network.py`).
+For another network, pass a denoiser `den(y, sigma)`, the module that holds its blocks, two sample images and sigma to `belr.network.Reader`. Its blocks are found by their names (`BLOCK_NAMES` in `network.py`).
 
 ## Setup
 
 Python 3 with the packages of `requirements.txt` and a CUDA GPU. The paper used PyTorch 2.5.1 (CUDA 12.1) on an RTX 2080 Ti (11 GB), with fp16 autocast.
 
-Everything lives in one work folder, `$BRD_ROOT` (default `~/brd_work`):
+Everything lives in one work folder, `$BELR_ROOT` (default `~/belr_work`):
 
 ```
-$BRD_ROOT/ckpt/        checkpoints, under the file names of configs/models.json
-$BRD_ROOT/ext/         third-party code: edm, edm2, improved-diffusion; guided-diffusion, U-ViT for the other models
-$BRD_ROOT/data/raw/    distributed files of the data sets
-$BRD_ROOT/data/npy/    image arrays, written by data_prep/
-$BRD_ROOT/runs/        what the scripts write
+$BELR_ROOT/ckpt/       checkpoints, under the file names of configs/models.json
+$BELR_ROOT/ext/        third-party code: edm, edm2, improved-diffusion; guided-diffusion, U-ViT for the other models
+$BELR_ROOT/data/raw/   distributed files of the data sets
+$BELR_ROOT/data/npy/   image arrays, written by data_prep/
+$BELR_ROOT/runs/       what the scripts write
 ```
 
 Third-party code, cloned under these names: [edm](https://github.com/NVlabs/edm) (commit 008a4e5), [edm2](https://github.com/NVlabs/edm2) (4bf8162), [improved-diffusion](https://github.com/openai/improved-diffusion) (1bc7bbb), [guided-diffusion](https://github.com/openai/guided-diffusion) (22e0df8), [U-ViT](https://github.com/baofff/U-ViT).
@@ -109,10 +109,10 @@ for m in edmc10 l6svhn dpceleba in64 fmnist; do
   python prior_detectors/cfs.py --model $m --split evaluation
 done
 python scripts/evaluate.py --split evaluation --json main.json \
-  --also $BRD_ROOT/runs/scores_cfs/evaluation=
+  --also $BELR_ROOT/runs/scores_cfs/evaluation=
 ```
 
-`main.json` has AUROC, FPR95 and 95 % intervals of every pair, every data set and the mean of the five, for BRD, its two terms, its variants, and CFS. The average is over the noise seeds 0, 1 and 2. The form of BRD was fixed on the training images and the images of `development`, then the images of `evaluation` were scored once.
+`main.json` has AUROC, FPR95 and 95 % intervals of every pair, every data set and the mean of the five, for BELR, its two terms, its variants, and CFS. The average is over the noise seeds 0, 1 and 2. The form of BELR was fixed on the training images and the images of `development`, then the images of `evaluation` were scored once.
 
 `extract.py` compiles the blocks of the network (`torch.compile`), which takes a minute or two at its start and gives the same numbers up to rounding; `--plain` leaves it out.
 
@@ -136,7 +136,7 @@ python scripts/evaluate.py --split evaluation --json main.json \
 | `noise.py` | 16 times the noise of the rule | Sec. 6.5, Tables A3 and A18 | `noise_x16.json` |
 | `processed.py` | CIFAR-10-C, CIFAR-10.1, STL-10 | Table A15 | `processed.json` |
 | `contamination.py` | out-of-distribution images among the training images that are kept | Sec. 6.6, Table A8 | `contamination.json` |
-| `choices.py` | every choice of BRD, replaced one at a time | Sec. 4.4, Table A12 | `choices.json` |
+| `choices.py` | every choice of BELR, replaced one at a time | Sec. 4.4, Table A12 | `choices.json` |
 | `settings.py` | noise level, stage | Tables A17 and A19 | `settings.json` |
 | `train_images.py` | number of training images | Table A13 | `train_images.json` |
 | `dinov2.py` | a network that has seen every kind of image | Sec. 7 | `dinov2.json` |
@@ -144,11 +144,11 @@ python scripts/evaluate.py --split evaluation --json main.json \
 
 Every script says at its top how it is called, what it needs and what it writes. The 20 pairs of Table A16 come from the main scripts with `--split unused_sets --models edmc10,l6svhn,dpceleba,in64` (`unused_sets.json`).
 
-`python results/collect.py` gathers what the scripts have written under `$BRD_ROOT/runs` into the files of `results/`. `python results/tables.py` prints the tables of the paper from them; `python results/tables.py main rulers` prints some of them. The values of the eight slower detectors, for every pair, are in `results/comparison_500.json`.
+`python results/collect.py` gathers what the scripts have written under `$BELR_ROOT/runs` into the files of `results/`. `python results/tables.py` prints the tables of the paper from them; `python results/tables.py main rulers` prints some of them. The values of the eight slower detectors, for every pair, are in `results/comparison_500.json`.
 
 ## Where the numbers come from
 
-Everything about BRD in `results/` was written by the scripts of this folder. The images were read before the maps of a compiled network were laid out with the channels last (`Reader.layout` in `network.py`), which is faster; on the development images of the five models both give the same AUROC to 0.001. The times were measured with the code as it is here.
+Everything about BELR in `results/` was written by the scripts of this folder. The images were read before the maps of a compiled network were laid out with the channels last (`Reader.layout` in `network.py`), which is faster; on the development images of the five models both give the same AUROC to 0.001. The times were measured with the code as it is here.
 
 Not from these scripts, but from those that they were rewritten from:
 

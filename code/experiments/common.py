@@ -14,8 +14,8 @@ import torch
 
 CODE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [CODE, f"{CODE}/prior_detectors"]
-from brd import data
-from brd.data import (
+from belr import data
+from belr.data import (
     CONFIG,
     KEYS,
     ROOT,
@@ -29,8 +29,8 @@ from brd.data import (
     split,
     to_tensor,
 )
-from brd.network import Reader, Reading, Stop, coordinates, mean_and_peak, on_maps, output, shared_noise
-from brd.score import Bank, auroc, fpr95, rank_weights
+from belr.network import Reader, Reading, Stop, coordinates, mean_and_peak, on_maps, output, shared_noise
+from belr.score import Bank, auroc, fpr95, rank_weights
 
 RUNS = f"{ROOT}/runs"
 OUT = f"{RUNS}/experiments"

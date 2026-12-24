@@ -1,4 +1,4 @@
-"""BRD with fewer training images (a table of the appendix).
+"""BELR with fewer training images (a table of the appendix).
 
     python experiments/train_images.py --model edmc10        -> train_images/<model>.json: {number: {score: [mean AUROC, mean FPR95]}}
 

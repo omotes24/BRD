@@ -1,11 +1,11 @@
 """Other ways of breaking an image (Section 6.2 and a table of the appendix).
 
-    python experiments/breaks.py --model edmc10      -> breaks/<model>.json: {break: {'far' | 'way' | 'BRD' | 'width': [mean AUROC, mean FPR95],
+    python experiments/breaks.py --model edmc10      -> breaks/<model>.json: {break: {'far' | 'way' | 'BELR' | 'width': [mean AUROC, mean FPR95],
                                                           'relative length': r}}
     python experiments/breaks.py --summary           the means over the five models, and the rank correlation of 'far' with r
 
 Each break alone: the distance with its widths ('far', the position of x only), the log ratio of the strengths of the training images and of
-those of their broken versions ('way'), the sum of both ('BRD'), and the width ('width').  r = median width over the training images / median
+those of their broken versions ('way'), the sum of both ('BELR'), and the width ('width').  r = median width over the training images / median
 distance of a training image to its nearest training image, which needs no other images.  Development images, 10,000 training images, noise
 seed 0.
 
@@ -113,7 +113,7 @@ if a.model:
             near = [bank.gap(train[i : i + 200]).topk(2, 1, largest=False)[0][:, 1] for i in range(0, len(train), 200)]
             nearest = float(torch.cat(near).median())  # the image itself is the first
         r = summary({n: bank.score(alone(f, j)) for n, f in of_sets.items()}, ID_SET[key])
-        out[b] = {k: r[k][:2] for k in ("far", "way", "BRD", "width")}
+        out[b] = {k: r[k][:2] for k in ("far", "way", "BELR", "width")}
         out[b]["relative length"] = float(alone(of_train, j).width.median()) / nearest
         log(b, {k: round(x[0], 1) for k, x in out[b].items() if k != "relative length"})
     save(out, f"breaks/{key}.json")
@@ -122,6 +122,6 @@ if a.summary:
     of = lambda x: x[0] if isinstance(x, list) else x
     mean = lambda b, k: float(np.mean([of(r[key][b][k]) for key in KEYS if b in r[key]]))
     for b in sorted(r[KEYS[0]], key=lambda b: -mean(b, "far")):
-        print(f"{b:5s}", "  ".join(f"{k} {mean(b, k):5.2f}" for k in ("far", "way", "BRD", "width", "relative length")))
+        print(f"{b:5s}", "  ".join(f"{k} {mean(b, k):5.2f}" for k in ("far", "way", "BELR", "width", "relative length")))
     each = [[mean(b, k) for b in KEEP_THE_VALUES] for k in ("relative length", "far")]
     print("rank correlation over the breaks that keep the values:", round(spearmanr(*each)[0], 2))

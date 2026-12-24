@@ -4,7 +4,7 @@ import numpy as np
 import torch
 
 HOME = os.path.expanduser('~')
-ROOT = os.environ.get('BRD_ROOT', f'{HOME}/brd_work')
+ROOT = os.environ.get('BELR_ROOT', f'{HOME}/belr_work')
 NPY = f'{ROOT}/data/npy'
 
 

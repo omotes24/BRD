@@ -1,6 +1,6 @@
 # 論文の LaTeX ソース
 
-[`../BRD_JA_1224.pdf`](../BRD_JA_1224.pdf) のソースです。MIRU の公式クラス(`miru2025j.cls`、変更なし)を使います。
+[`../BELR_JA.pdf`](../BELR_JA.pdf) のソースです。MIRU の公式クラス(`miru2025j.cls`、変更なし)を使います。
 
 `latexmk main.tex` で組めます(pLaTeX、pBibTeX、dvipdfmx。設定は `latexmkrc`)。Overleaf では、コンパイラに LaTeX を選びます。
 

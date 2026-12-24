@@ -1,12 +1,12 @@
 """Where the original files of the data sets are.
 
-What the scripts can download goes to $BRD_ROOT/data/raw by itself.  The data sets below have to be obtained by hand: put the folders, or
-links to them, under $BRD_ROOT/data/raw with these names.
+What the scripts can download goes to $BELR_ROOT/data/raw by itself.  The data sets below have to be obtained by hand: put the folders, or
+links to them, under $BELR_ROOT/data/raw with these names.
 """
 
 import os
 
-ROOT = os.environ.get("BRD_ROOT", os.path.expanduser("~/brd_work"))
+ROOT = os.environ.get("BELR_ROOT", os.path.expanduser("~/belr_work"))
 DATA = f"{ROOT}/data"
 RAW, NPY = f"{DATA}/raw", f"{DATA}/npy"
 os.makedirs(RAW, exist_ok=True)

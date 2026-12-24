@@ -4,7 +4,7 @@
 
 The 1,000 in-distribution images of the development split, processed by the 15 corruptions of CIFAR-10-C (5 severities each) or by the 15
 changes of CHANGES below; CIFAR-10.1 v6 (2,000 images); the split other_sources.  All against the in-distribution images of the evaluation
-split.  Noise seed 0.  CIFAR-10-C is expected in $BRD_ROOT/data/npy/CIFAR-10-C/<corruption>.npy.
+split.  Noise seed 0.  CIFAR-10-C is expected in $BELR_ROOT/data/npy/CIFAR-10-C/<corruption>.npy.
 """
 
 import argparse

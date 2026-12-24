@@ -4,7 +4,7 @@
     python results/tables.py main rulers  some of them: main pairs rulers strength other_models times16 contamination shared sources exchanged
                                           shuffled matched storage choices train_images breaks processed unused noise stage
 
-AUROC in %, FPR95 in %.  The numbers in brackets are those of the tables of the paper.  'far' and 'way' are the two terms of BRD: the
+AUROC in %, FPR95 in %.  The numbers in brackets are those of the tables of the paper.  'far' and 'way' are the two terms of BELR: the
 distance to the training images alone, and the log ratio of the strengths alone.
 """
 
@@ -46,21 +46,21 @@ def main():
     row = lambda n, v: [n, *v["auroc_per_id"].values(), v["auroc"], v["upside_down"], v["fpr95"]]
     head = HEAD + ["mean", "upside down", "FPR95"]
     own = ("position", "width", "far", "way")
-    show("Comparison with prior detectors (2) and the parts of BRD, 2,000 images per set", head, [row(n, m[n]) for n in ("CFS", "CFS-kNN", *own, "BRD")])
-    names = ("NLL", "IC (PNG)", "IC (JPEG2000)", "TT", "MSMA-type", "DiffPath", "GEPC", "EigenScore", "BRD")
+    show("Comparison with prior detectors (2) and the parts of BELR, 2,000 images per set", head, [row(n, m[n]) for n in ("CFS", "CFS-kNN", *own, "BELR")])
+    names = ("NLL", "IC (PNG)", "IC (JPEG2000)", "TT", "MSMA-type", "DiffPath", "GEPC", "EigenScore", "BELR")
     show("The same (2), 500 images per set", head, [row(n, c[n]) for n in names])
-    b = m["BRD"]
-    print(f"\n  BRD {b['auroc']:.2f}, 95 % interval {b['interval'][0]:.2f} to {b['interval'][1]:.2f};", end=" ")
-    d = m["CFS-kNN"]["BRD_minus_this"]
-    print(f"BRD - CFS-kNN {d[0]:.1f} [{d[1]:.1f}, {d[2]:.1f}]")
+    b = m["BELR"]
+    print(f"\n  BELR {b['auroc']:.2f}, 95 % interval {b['interval'][0]:.2f} to {b['interval'][1]:.2f};", end=" ")
+    d = m["CFS-kNN"]["BELR_minus_this"]
+    print(f"BELR - CFS-kNN {d[0]:.1f} [{d[1]:.1f}, {d[2]:.1f}]")
     ms = lambda d: mean(t[k][d]["smallest"] for k in KEYS)
     print("  ms per image on a", t["GPU"] + ":", ", ".join(f"{d} {ms(d):.2f}" for d in t[KEYS[0]]))
 
 
 def pairs():
-    m, names = load("main"), ("CFS", "CFS-kNN", "position", "far", "way", "BRD")
+    m, names = load("main"), ("CFS", "CFS-kNN", "position", "far", "way", "BELR")
     for key, name in zip(KEYS, HEAD):
-        rows = [[s, *[x for d in names for x in m[d]["pairs"][key][s]]] for s in m["BRD"]["pairs"][key]]
+        rows = [[s, *[x for d in names for x in m[d]["pairs"][key][s]]] for s in m["BELR"]["pairs"][key]]
         show(f"Every pair (A20), in-distribution {name}", [x for d in names for x in (d, "FPR95")], rows)
 
 
@@ -99,14 +99,14 @@ def model_value(r, detector, sets, i=0):
 
 
 def other_models():
-    r, out, head = load("other_models"), [], ["CFS", "CFS-kNN", "position", "far", "way", "BRD"]
+    r, out, head = load("other_models"), [], ["CFS", "CFS-kNN", "position", "far", "way", "BELR"]
     for n in r:
         if n == "adm_imagenet, 16 times the noise" or "times" not in n:
             v = {**r[n], "CFS": r[n].get("CFS", r[n].get("likelihood bound"))}  # VAE: the likelihood bound in the column of CFS
             v = {d: x for d, x in v.items() if x}
             for g, sets in groups(n).items():
-                out.append([f"{n}, {g}", *[model_value(v, d, sets) for d in head], *[model_value(v, d, sets, 1) for d in ("CFS", "CFS-kNN", "BRD")]])
-    show("Other generative models (3, A10); VAE: CFS = likelihood bound", head + ["FPR95 CFS", "CFS-kNN", "BRD"], out)
+                out.append([f"{n}, {g}", *[model_value(v, d, sets) for d in head], *[model_value(v, d, sets, 1) for d in ("CFS", "CFS-kNN", "BELR")]])
+    show("Other generative models (3, A10); VAE: CFS = likelihood bound", head + ["FPR95 CFS", "CFS-kNN", "BELR"], out)
 
 
 def times16():
@@ -115,13 +115,13 @@ def times16():
         more = f"{n}, 16 times the noise"
         if more in r:
             for g, sets in groups(n).items():
-                out.append([f"{n}, {g}", *[model_value(r[m], d, sets) for m in (n, more) for d in ("position", "BRD")]])
-    show("With 16 times the noise of the rule (A11)", ["position", "BRD", "position x16", "BRD x16"], out)
+                out.append([f"{n}, {g}", *[model_value(r[m], d, sets) for m in (n, more) for d in ("position", "BELR")]])
+    show("With 16 times the noise of the rule (A11)", ["position", "BELR", "position x16", "BELR x16"], out)
 
 
 def contamination():
     r, out = load("contamination"), []
-    for d in ("CFS-kNN", "position", "of the input", "of the training image", "far", "way", "BRD"):
+    for d in ("CFS-kNN", "position", "of the input", "of the training image", "far", "way", "BELR"):
         at = lambda share, case: mean(mean(v[d] for v in r[k][share][case].values()) for k in KEYS)
         out.append([d, at("0.05", "clean"), at("0.05", "mixed"), at("0.1", "mixed")])
     show("Out-of-distribution images among the training images that are kept (A8)", ["0 %", "5 %", "10 %"], out)
@@ -135,9 +135,9 @@ def shared():
 
 def sources():
     r = load("noise_x16")["other_sources"]["in64"]
-    out = [[n, f"{r['relative width'][n]:.2f}", v[0]] for n, v in sorted(r["BRD"].items(), key=lambda x: x[1][0])]
+    out = [[n, f"{r['relative width'][n]:.2f}", v[0]] for n, v in sorted(r["BELR"].items(), key=lambda x: x[1][0])]
     show(
-        "ImageNet-64 model, images from other sources, 16 times the noise (A3)", ["relative width", "AUROC of BRD"], out
+        "ImageNet-64 model, images from other sources, 16 times the noise (A3)", ["relative width", "AUROC of BELR"], out
     )
 
 
@@ -172,34 +172,34 @@ def matched():
     for s in ("none", "contrast", "png", "variation", "high frequencies"):
         a = [mean(v[s][2] for v in r[k].values() if v[s][2] is not None) for k in KEYS]
         out.append([s, *a, mean(a)])
-    show("BRD after matching a statistic of the images (A6)", HEAD + ["mean"], out)
+    show("BELR after matching a statistic of the images (A6)", HEAD + ["mean"], out)
 
 
 def storage():
     m, n, s = load("main"), load("noise_x16")["evaluation"]["in64"], load("storage")
     again = lambda f, x, d: mean(s[f][i]["same"][x][d][0] for i in "012")
     names = ["in64_ssb_hard", "in64_places365", "in64_celeba_test"] + FOUR
-    row = lambda x: [m[d]["pairs"]["in64"][x][0] for d in ("CFS", "CFS-kNN", "position", "BRD")] + [n["BRD"][x][0]]
-    row2 = lambda x: [again("same", x, d) for d in ("CFS", "CFS-kNN", "position", "BRD")] + [
-        again("same_x16", x, "BRD")
+    row = lambda x: [m[d]["pairs"]["in64"][x][0] for d in ("CFS", "CFS-kNN", "position", "BELR")] + [n["BELR"][x][0]]
+    row2 = lambda x: [again("same", x, d) for d in ("CFS", "CFS-kNN", "position", "BELR")] + [
+        again("same_x16", x, "BELR")
     ]
     out = [[x, *row(x), *row2(x)] for x in names]
     average = lambda some, title: [title, *np.mean([r[1:] for r in out if r[0] in some], 0).tolist()]
     out += [average(FOUR, "the four sets without traces"), average(names, "all seven")]
-    head = ["CFS", "CFS-kNN", "position", "BRD", "BRD x16"]
+    head = ["CFS", "CFS-kNN", "position", "BELR", "BELR x16"]
     show("ImageNet-64: distributed files | all images stored as the same JPEG (A7)", head + head, out)
 
 
 def choices():
     r = load("choices")
     out = [[f"{c}: {a}", *[mean(r[k][c][a][i] for k in KEYS) for i in (0, 1)]] for c in r[KEYS[0]] for a in r[KEYS[0]][c]]
-    show("The choices of BRD, replaced one at a time (A12)", ["AUROC", "FPR95"], out, 2)
+    show("The choices of BELR, replaced one at a time (A12)", ["AUROC", "FPR95"], out, 2)
 
 
 def train_images():
     r, out = load("train_images"), []
     for n in ("50", "100", "500", "1000", "5000", "10000", "all"):
-        v = [r[k][n if n in r[k] else max(r[k], key=int)]["BRD"] for k in KEYS]
+        v = [r[k][n if n in r[k] else max(r[k], key=int)]["BELR"] for k in KEYS]
         out.append([n, *[x[0] for x in v], mean(x[0] for x in v), mean(x[1] for x in v)])
     show("Number of training images (A13)", HEAD + ["mean", "FPR95"], out)
 
@@ -210,12 +210,12 @@ def breaks():
         there = [k for k in KEYS if b in r[k]]
         far = [r[k][b]["far"][0] if b in r[k] else "-" for k in KEYS]
         of = lambda q: mean(r[k][b][q] if q == "relative length" else r[k][b][q][0] for k in there)
-        out.append([b, *far, of("far"), of("way"), of("BRD"), f"{of('relative length'):.2f}"])
+        out.append([b, *far, of("far"), of("way"), of("BELR"), f"{of('relative length'):.2f}"])
     show("One break alone (A14): the distance, the way, both", HEAD + ["far", "way", "both", "relative length"], out)
 
 
 def processed():
-    r, m, head = load("processed"), load("main"), ["CFS-kNN", "position", "BRD"]
+    r, m, head = load("processed"), load("main"), ["CFS-kNN", "position", "BELR"]
     kinds = dict.fromkeys(n.split(", ")[1] for n in r if n.startswith("CIFAR-10-C"))
     of = lambda c: [mean(v[d] for n, v in r.items() if n.startswith(f"CIFAR-10-C, {c}, ")) for d in head]
     out = [[c, *of(c)] for c in kinds]
@@ -226,9 +226,9 @@ def processed():
 
 
 def unused():
-    r, head = load("unused_sets"), ["CFS", "CFS-kNN", "position", "BRD"]
+    r, head = load("unused_sets"), ["CFS", "CFS-kNN", "position", "BELR"]
     out = [
-        [f"{k}, {s}", *[x for d in head for x in r[d]["pairs"][k][s]]] for k in KEYS[:4] for s in r["BRD"]["pairs"][k]
+        [f"{k}, {s}", *[x for d in head for x in r[d]["pairs"][k][s]]] for k in KEYS[:4] for s in r["BELR"]["pairs"][k]
     ]
     out += [["mean", *[x for d in head for x in (r[d]["auroc"], r[d]["fpr95"])]]]
     show("Sets that were not used while the method was made (A16)", [x for d in head for x in (d, "FPR95")], out)
@@ -237,13 +237,13 @@ def unused():
 def noise():
     r, out = load("settings")["noise_level"], []
     for m in r[KEYS[0]]:
-        a, f = ([r[k][m]["BRD"][i] for k in KEYS] for i in (0, 1))
+        a, f = ([r[k][m]["BELR"][i] for k in KEYS] for i in (0, 1))
         out.append([f"{m} x", *a, mean(a), mean(f)])
     show("The noise level, development images (A17)", HEAD + ["mean", "FPR95"], out)
     r, m, out = load("noise_x16")["evaluation"], load("main"), []
-    for d in ("BRD", "position"):
+    for d in ("BELR", "position"):
         out.append([f"{d}, rule", *m[d]["auroc_per_id"].values(), m[d]["auroc"], m[d]["fpr95"]])
-    for d in ("BRD", "position"):
+    for d in ("BELR", "position"):
         a, f = ([mean(v[i] for v in r[k][d].values()) for k in KEYS] for i in (0, 1))
         out.append([f"{d}, 16 x", *a, mean(a), mean(f)])
     show("16 times the noise, evaluation images (A18)", HEAD + ["mean", "FPR95"], out)
@@ -251,7 +251,7 @@ def noise():
 
 def stage():
     r = load("settings")["stage"]
-    out = [[f"{s} x {s}", *[r[k][s]["BRD"][0] if s in r[k] else "-" for k in KEYS]] for s in ("4", "8", "16", "32")]
+    out = [[f"{s} x {s}", *[r[k][s]["BELR"][0] if s in r[k] else "-" for k in KEYS]] for s in ("4", "8", "16", "32")]
     show("The stage that is read and shuffled (A19)", HEAD, out)
 
 

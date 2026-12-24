@@ -3,8 +3,8 @@
     python scripts/extract.py --model edmc10 --split bank       --seeds 0,1,2
     python scripts/extract.py --model edmc10 --split evaluation --seeds 0,1,2
 
--> <out>/features/<split>/s<seed>/<model>/<set>.npz: a Reading (brd/network.py) and the indices of the images
-Files that exist are kept.  <out>: $BRD_ROOT/runs.  --plain: without compiling the blocks (the same numbers up to rounding).
+-> <out>/features/<split>/s<seed>/<model>/<set>.npz: a Reading (belr/network.py) and the indices of the images
+Files that exist are kept.  <out>: $BELR_ROOT/runs.  --plain: without compiling the blocks (the same numbers up to rounding).
 """
 
 import argparse
@@ -16,7 +16,7 @@ import numpy as np
 import torch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from brd import data
+from belr import data
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 p.add_argument("--model", required=True, choices=data.KEYS)

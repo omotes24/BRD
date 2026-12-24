@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image
 from multiprocessing import Pool
 
-ROOT = os.environ.get('BRD_ROOT', os.path.expanduser('~/brd_work'))
+ROOT = os.environ.get('BELR_ROOT', os.path.expanduser('~/belr_work'))
 NPY, OUT = f'{ROOT}/data/npy', f'{ROOT}/data/complexity'
 os.makedirs(OUT, exist_ok=True)
 

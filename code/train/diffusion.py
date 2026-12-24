@@ -7,7 +7,7 @@ The CIFAR-10 networks of Section 5.3 (Fig. 6 and Fig. A3 of the paper):
     ... --out c050 --transposed 0.5        half of the images, drawn anew each time, with rows and columns exchanged
     ... --out j100 --patches 4             the 4 x 4 patches of every image in a new random order each time
 
--> $BRD_ROOT/ckpt/<out>/final.pt and snapshot_<n>M.pt: dict(cfg, ema, net, images, train_idx); BRD reads the EMA weights.
+-> $BELR_ROOT/ckpt/<out>/final.pt and snapshot_<n>M.pt: dict(cfg, ema, net, images, train_idx); BELR reads the EMA weights.
 5,000 images drawn with a fixed seed are kept out of the training.
 """
 
@@ -24,11 +24,11 @@ import torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from unet import EDMNet
 
-ROOT = os.environ.get("BRD_ROOT", os.path.expanduser("~/brd_work"))
+ROOT = os.environ.get("BELR_ROOT", os.path.expanduser("~/belr_work"))
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-p.add_argument("--data", required=True, help="name of the array under $BRD_ROOT/data/npy")
-p.add_argument("--out", required=True, help="folder under $BRD_ROOT/ckpt")
+p.add_argument("--data", required=True, help="name of the array under $BELR_ROOT/data/npy")
+p.add_argument("--out", required=True, help="folder under $BELR_ROOT/ckpt")
 p.add_argument("--arch", default="s")
 p.add_argument("--held_out", type=int, default=5000)
 p.add_argument("--batch", type=int, default=128)

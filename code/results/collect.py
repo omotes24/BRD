@@ -1,4 +1,4 @@
-"""Gathers what the scripts have written under $BRD_ROOT/runs into the files of this folder.
+"""Gathers what the scripts have written under $BELR_ROOT/runs into the files of this folder.
 
     python results/collect.py [folder]        default: this folder; files whose parts are not all there are left out
 """
@@ -9,7 +9,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-from brd.data import KEYS, ROOT
+from belr.data import KEYS, ROOT
 
 X, OTHER = f"{ROOT}/runs/experiments", f"{ROOT}/runs/other_models"
 OUT = sys.argv[1] if len(sys.argv) > 1 else HERE
@@ -45,7 +45,7 @@ def storage():
 
 
 def other_models():
-    """BRD and its parts from run.py, CFS from cfs.py, the bound of the VAE from vae_bound.py; '<model>, 16 times the noise'"""
+    """BELR and its parts from run.py, CFS from cfs.py, the bound of the VAE from vae_bound.py; '<model>, 16 times the noise'"""
     out = {}
     for f in sorted(os.listdir(OTHER)):
         if f.endswith(".json") and "_cfs" not in f and "_bound" not in f:
@@ -54,7 +54,7 @@ def other_models():
             r, more = load(f"{OTHER}/{f}"), [f"{model}_cfs_x16"] if x16 else [f"{model}_cfs", f"{model}_bound"]
             for g in more:
                 for d, v in (load(f"{OTHER}/{g}.json") if os.path.exists(f"{OTHER}/{g}.json") else {}).items():
-                    r[d] = {"pairs": {n: v["pairs"][n] for n in r["BRD"]["pairs"]}}
+                    r[d] = {"pairs": {n: v["pairs"][n] for n in r["BELR"]["pairs"]}}
             out[model + (", 16 times the noise" if x16 else "")] = r
     return out
 
@@ -88,7 +88,7 @@ for name, get in FILES.items():
     try:
         r = get()
     except FileNotFoundError as e:
-        print(f"{name}: missing {e.filename.replace(ROOT, '$BRD_ROOT')}")
+        print(f"{name}: missing {e.filename.replace(ROOT, '$BELR_ROOT')}")
         continue
     with open(f"{OUT}/{name}.json", "w") as f:
         json.dump(r, f, indent=1)

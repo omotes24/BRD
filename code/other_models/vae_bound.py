@@ -1,6 +1,6 @@
 """The likelihood bound of the VAEs as a detector (Table 3): the mean over 8 samples of the latent; larger = more in-distribution.
 
-python other_models/vae_bound.py --data cifar10        -> $BRD_ROOT/runs/other_models/vae_<data>_bound.json: {set: [AUROC, FPR95]}
+python other_models/vae_bound.py --data cifar10        -> $BELR_ROOT/runs/other_models/vae_<data>_bound.json: {set: [AUROC, FPR95]}
 """
 
 import argparse
@@ -12,8 +12,8 @@ import numpy as np
 import torch
 from generators import SETS, lists, tensor
 
-from brd import data
-from brd.score import auroc, fpr95
+from belr import data
+from belr.score import auroc, fpr95
 
 sys.path.insert(0, f"{data.CODE}/train")
 from vae import load_vae
