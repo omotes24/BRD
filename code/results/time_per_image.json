@@ -1,0 +1,113 @@
+{
+ "GPU": "NVIDIA GeForce RTX 2080 Ti",
+ "edmc10": {
+  "BRD": {
+   "median": 2.04199,
+   "smallest": 2.03012
+  },
+  "one pass": {
+   "median": 0.891001,
+   "smallest": 0.883515
+  },
+  "CFS": {
+   "median": 2.51606,
+   "smallest": 1.9122
+  },
+  "CFS-kNN": {
+   "median": 3.05579,
+   "smallest": 2.3836
+  },
+  "CFS-kNN stopped": {
+   "median": 1.3807,
+   "smallest": 1.02792
+  }
+ },
+ "l6svhn": {
+  "BRD": {
+   "median": 1.26199,
+   "smallest": 0.773883
+  },
+  "one pass": {
+   "median": 0.495801,
+   "smallest": 0.279924
+  },
+  "CFS": {
+   "median": 0.521359,
+   "smallest": 0.517146
+  },
+  "CFS-kNN": {
+   "median": 0.936844,
+   "smallest": 0.537566
+  },
+  "CFS-kNN stopped": {
+   "median": 0.384538,
+   "smallest": 0.279869
+  }
+ },
+ "dpceleba": {
+  "BRD": {
+   "median": 1.49684,
+   "smallest": 1.22519
+  },
+  "one pass": {
+   "median": 0.532676,
+   "smallest": 0.52912
+  },
+  "CFS": {
+   "median": 1.74105,
+   "smallest": 1.07352
+  },
+  "CFS-kNN": {
+   "median": 1.83988,
+   "smallest": 1.08955
+  },
+  "CFS-kNN stopped": {
+   "median": 0.658901,
+   "smallest": 0.655831
+  }
+ },
+ "in64": {
+  "BRD": {
+   "median": 3.02179,
+   "smallest": 2.97507
+  },
+  "one pass": {
+   "median": 1.20286,
+   "smallest": 1.19563
+  },
+  "CFS": {
+   "median": 3.02076,
+   "smallest": 2.99285
+  },
+  "CFS-kNN": {
+   "median": 3.02411,
+   "smallest": 2.99715
+  },
+  "CFS-kNN stopped": {
+   "median": 1.80969,
+   "smallest": 1.79408
+  }
+ },
+ "fmnist": {
+  "BRD": {
+   "median": 1.14907,
+   "smallest": 0.719204
+  },
+  "one pass": {
+   "median": 0.288761,
+   "smallest": 0.286424
+  },
+  "CFS": {
+   "median": 0.580329,
+   "smallest": 0.577529
+  },
+  "CFS-kNN": {
+   "median": 0.913318,
+   "smallest": 0.590934
+  },
+  "CFS-kNN stopped": {
+   "median": 0.338616,
+   "smallest": 0.220373
+  }
+ }
+}

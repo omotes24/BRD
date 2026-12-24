@@ -1,0 +1,7 @@
+{
+ "edmc10": ["model.enc.16x16_block0", "model.dec.16x16_block4"],
+ "l6svhn": ["down_blocks.4.resnets.1", "up_blocks.4.resnets.0"],
+ "dpceleba": ["input_blocks.11.0", "output_blocks.10.0"],
+ "in64": ["unet.enc.32x32_block2", "unet.dec.32x32_block0"],
+ "fmnist": ["unet.enc.16x16_block0", "unet.dec.8x8_block2"]
+}

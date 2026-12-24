@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.DS_Store
+# LaTeX build files of paper/ja
+paper/ja/main.pdf
+paper/ja/*.aux
+paper/ja/*.log
+paper/ja/*.dvi
+paper/ja/*.fls
+paper/ja/*.fdb_latexmk
+paper/ja/*.bbl
+paper/ja/*.blg
+paper/ja/*.synctex.gz

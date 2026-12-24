@@ -1,0 +1,42 @@
+{
+ "BRD": [
+  73.29,
+  68.58,
+  {
+   "ninco": 72.2051,
+   "inaturalist": 82.8766,
+   "textures": 93.7813,
+   "openimage_o": 78.0683,
+   "places365": 39.5189
+  }
+ ],
+ "position": [
+  68.8551,
+  77.0,
+  {
+   "ninco": 66.8763,
+   "inaturalist": 65.8353,
+   "textures": 95.9861,
+   "openimage_o": 71.7985,
+   "places365": 43.7794
+  }
+ ],
+ "width": [
+  61.0678,
+  77.5,
+  {
+   "ninco": 59.0589,
+   "inaturalist": 83.4349,
+   "textures": 50.9361,
+   "openimage_o": 65.7827,
+   "places365": 46.1264
+  }
+ ],
+ "relative width": {
+  "ninco": 0.975472,
+  "inaturalist": 0.881216,
+  "textures": 1.00316,
+  "openimage_o": 0.956321,
+  "places365": 1.00942
+ }
+}

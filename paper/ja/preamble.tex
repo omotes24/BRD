@@ -1,0 +1,57 @@
+% preamble.tex -- packages, colours and macros of the paper
+\usepackage[dvipdfmx]{graphicx}
+\usepackage[dvipdfmx,table]{xcolor}
+\definecolor{navyc}{RGB}{31,58,122}\definecolor{redc}{RGB}{192,57,43}\definecolor{greyc}{RGB}{120,120,120}\definecolor{ownrow}{RGB}{229,236,246}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{adjustbox}
+\usepackage{float}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{url}\urlstyle{same}
+% Japanese fonts: embedded (Harano Aji, part of TeX Live)
+\AtBeginDvi{\special{pdf:mapline futomin-b H HaranoAjiGothic-Bold.otf}\special{pdf:mapline futogo-b H HaranoAjiGothic-Bold.otf}\special{pdf:mapline rml H HaranoAjiMincho-Regular.otf}\special{pdf:mapline gbm H HaranoAjiGothic-Medium.otf}}
+\makeatletter
+\renewcommand{\signame}{BRD}
+\renewcommand{\MIRUPreface}{}
+\makeatother
+% ---- notation
+\newcommand{\Ex}{\mathbf{E}}                     % expectation
+\newcommand{\Bm}{\mathbf{B}}                     % a way to break the arrangement (acts on an image or on a feature map)
+\newcommand{\Tm}{\mathbf{T}}                     % rows and columns exchanged
+\newcommand{\Pm}{\mathbf{\Pi}}                   % a random rearrangement of the places
+\newcommand{\arsinh}{\mathop{\mathrm{arsinh}}\nolimits}
+\newcommand{\method}{BRD}
+\newcommand{\codeurl}{\special{pdf:bann << /Type /Annot /Subtype /Link /Border [0 0 0] /A << /S /URI /URI (https://github.com/omotes24/BRD) >> >>}\url{https://github.com/omotes24/BRD}\special{pdf:eann}}
+\newcommand{\prop}[2]{\par\vspace{0.8mm}\noindent\textbf{命題#1}(#2)\textbf{.}\ }
+\newcommand{\proofj}{\par\vspace{0.4mm}\noindent\textbf{証明.}\ }
+\newcommand{\term}[1]{\textbf{#1}}
+\newcommand{\figlab}{\fontsize{7.2}{8.8}\selectfont}
+\newcommand{\figsml}{\fontsize{6.6}{8.0}\selectfont}
+\makeatletter\newcommand{\inputrows}[1]{\@@input #1 }\makeatother
+\renewcommand{\eqref}[1]{(\ref{#1})}
+\renewcommand{\dbltopfraction}{0.95}\renewcommand{\topfraction}{0.95}\renewcommand{\textfraction}{0.05}\renewcommand{\dblfloatpagefraction}{0.80}\setcounter{dbltopnumber}{3}\setcounter{topnumber}{3}
+\renewcommand{\floatpagefraction}{0.85}
+\makeatletter
+\renewenvironment{figure*}{\@floatenv\capwidth\textwidth\ecapwidth\textwidth\abovecaptionskip1mm\belowcaptionskip\z@\@dblfloat{figure}}{\end@dblfloat}
+\renewenvironment{table*}{\@floatenv\capwidth\textwidth\ecapwidth\textwidth\abovecaptionskip\z@\belowcaptionskip1mm\@dblfloat{table}}{\end@dblfloat}
+\renewenvironment{table}{\@floatenv\capwidth\columnwidth\ecapwidth\columnwidth\abovecaptionskip\z@\belowcaptionskip1mm\@float{table}}{\end@float}
+\makeatother
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@makecaption}{\vskip-1.5mm}{\vskip0.3mm}{}{\PackageError{main}{makecaption not patched}{}}
+\patchcmd{\@makecaption}{\ifDS@english \relax\else \vspace{-\belowcaptionskip}\fi}{}{}{\PackageError{main}{makecaption (one line) not patched}{}}
+\setlength{\@fptop}{0pt}\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\hyphenation{FashionMNIST ImageNet EigenScore DiffPath OpenImage}
+\frenchspacing
+\raggedbottom
+% ---- figures: the typeset PDF files figs/pdf/<name>.pdf (made from figs/<name>.tex) are included; without that folder they are typeset from the sources
+\newif\iffigpdf\figpdftrue
+\IfFileExists{figs/pdf/bb.tex}{\input{figs/pdf/bb.tex}}{\figpdffalse}
+\iffigpdf\else\input{figs/tikz}\fi
+\makeatletter
+\newcommand{\figinput}[1]{\iffigpdf\edef\fig@tmp{\noexpand\raisebox{-\csname figdp@#1\endcsname}{\noexpand\includegraphics[bb=\csname figbb@#1\endcsname]{figs/pdf/#1.pdf}}}\fig@tmp\else\input{figs/#1}\fi}
+\makeatother
+\emergencystretch=1em

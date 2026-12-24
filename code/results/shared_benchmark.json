@@ -1,0 +1,114 @@
+{
+ "edmc10": {
+  "BRD": {
+   "mean": 96.1881,
+   "without textures": 94.9383,
+   "pairs": {
+    "cifar10_test | svhn_test": [98.9644, 4.9644],
+    "cifar10_test | celeba_test": [94.3647, 46.4048],
+    "cifar10_test | cifar100_test": [83.0395, 60.7567],
+    "cifar10_test | textures": [99.8474, 0.602837],
+    "svhn_test | cifar10_test": [95.9466, 16.2367],
+    "svhn_test | celeba_test": [93.1764, 40.2916],
+    "svhn_test | cifar100_test": [89.7663, 36.8367],
+    "svhn_test | textures": [99.981, 0.070922],
+    "celeba_test | cifar10_test": [99.7025, 0.936667],
+    "celeba_test | svhn_test": [99.8983, 0.0320119],
+    "celeba_test | cifar100_test": [99.5858, 1.15667],
+    "celeba_test | textures": [99.9845, 0.0295508]
+   }
+  },
+  "position": {
+   "mean": 92.963,
+   "without textures": 90.8337,
+   "pairs": {
+    "cifar10_test | svhn_test": [97.4257, 13.0109],
+    "cifar10_test | celeba_test": [69.4527, 99.2502],
+    "cifar10_test | cifar100_test": [52.0763, 90.4067],
+    "cifar10_test | textures": [98.1701, 11.5248],
+    "svhn_test | cifar10_test": [99.9569, 0.0333333],
+    "svhn_test | celeba_test": [99.1123, 3.0725],
+    "svhn_test | cifar100_test": [99.5419, 1.02],
+    "svhn_test | textures": [99.8903, 0.171395],
+    "celeba_test | cifar10_test": [99.9915, 0.00333333],
+    "celeba_test | svhn_test": [99.9893, 0.0],
+    "celeba_test | cifar100_test": [99.9562, 0.04],
+    "celeba_test | textures": [99.9929, 0.00591017]
+   }
+  },
+  "width": {
+   "mean": 60.0279,
+   "without textures": 50.005,
+   "pairs": {
+    "cifar10_test | svhn_test": [96.7315, 19.0087],
+    "cifar10_test | celeba_test": [93.6179, 50.551],
+    "cifar10_test | cifar100_test": [87.1863, 59.8767],
+    "cifar10_test | textures": [98.9627, 4.78132],
+    "svhn_test | cifar10_test": [3.26854, 99.9333],
+    "svhn_test | celeba_test": [23.4312, 99.9249],
+    "svhn_test | cifar100_test": [22.0541, 98.9867],
+    "svhn_test | textures": [78.4959, 57.0095],
+    "celeba_test | cifar10_test": [6.38212, 99.15],
+    "celeba_test | svhn_test": [76.5688, 58.5062],
+    "celeba_test | cifar100_test": [40.805, 89.0333],
+    "celeba_test | textures": [92.8304, 21.4775]
+   }
+  }
+ },
+ "dpceleba": {
+  "BRD": {
+   "mean": 94.7476,
+   "without textures": 93.9392,
+   "pairs": {
+    "cifar10_test | svhn_test": [91.2203, 46.0856],
+    "cifar10_test | celeba_test": [93.4632, 45.1358],
+    "cifar10_test | cifar100_test": [65.3975, 82.86],
+    "cifar10_test | textures": [92.2491, 28.8121],
+    "svhn_test | cifar10_test": [97.6081, 12.3833],
+    "svhn_test | celeba_test": [99.8106, 0.136927],
+    "svhn_test | cifar100_test": [97.9844, 10.34],
+    "svhn_test | textures": [99.2748, 3.24468],
+    "celeba_test | cifar10_test": [99.9882, 0.0],
+    "celeba_test | svhn_test": [99.9919, 0.0],
+    "celeba_test | cifar100_test": [99.9882, 0.0],
+    "celeba_test | textures": [99.9943, 0.0]
+   }
+  },
+  "position": {
+   "mean": 95.5426,
+   "without textures": 95.2621,
+   "pairs": {
+    "cifar10_test | svhn_test": [95.4769, 26.9566],
+    "cifar10_test | celeba_test": [99.9611, 0.0300571],
+    "cifar10_test | cifar100_test": [64.6711, 83.7767],
+    "cifar10_test | textures": [89.7928, 37.2045],
+    "svhn_test | cifar10_test": [98.5766, 5.55333],
+    "svhn_test | celeba_test": [99.9983, 0.0],
+    "svhn_test | cifar100_test": [98.7306, 5.10667],
+    "svhn_test | textures": [99.3659, 2.29314],
+    "celeba_test | cifar10_test": [99.9764, 0.0],
+    "celeba_test | svhn_test": [99.9942, 0.0],
+    "celeba_test | cifar100_test": [99.9737, 0.01],
+    "celeba_test | textures": [99.9935, 0.0]
+   }
+  },
+  "width": {
+   "mean": 63.1758,
+   "without textures": 56.8094,
+   "pairs": {
+    "cifar10_test | svhn_test": [48.8313, 94.5772],
+    "cifar10_test | celeba_test": [0.016835, 99.995],
+    "cifar10_test | cifar100_test": [55.1698, 90.1333],
+    "cifar10_test | textures": [73.1982, 54.604],
+    "svhn_test | cifar10_test": [51.1687, 95.3433],
+    "svhn_test | celeba_test": [0.0217989, 99.995],
+    "svhn_test | cifar100_test": [56.1312, 90.65],
+    "svhn_test | textures": [73.6645, 55.2009],
+    "celeba_test | cifar10_test": [99.9832, 0.01],
+    "celeba_test | svhn_test": [99.9782, 0.0204876],
+    "celeba_test | cifar100_test": [99.9838, 0.01],
+    "celeba_test | textures": [99.9616, 0.0472813]
+   }
+  }
+ }
+}

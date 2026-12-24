@@ -1,0 +1,466 @@
+{
+ "edmc10": {
+  "dose": {
+   "0.0": 1.0,
+   "0.125": 0.886335,
+   "0.25": 0.751876,
+   "0.5": 0.678334,
+   "0.75": 0.652243,
+   "1.0": 0.626574
+  },
+  "floor": {
+   "cifar10_test": 0.546548,
+   "dose 0.125": 0.544804,
+   "dose 0.25": 0.538902,
+   "dose 0.5": 0.538901,
+   "dose 0.75": 0.537706,
+   "dose 1.0": 0.534809
+  },
+  "ood": {
+   "cifar100_test": 0.820015,
+   "svhn_test": 0.730032,
+   "celeba_test": 0.794874,
+   "textures": 0.634781,
+   "tin_val": 0.75643,
+   "lsun_fix": 0.647211,
+   "imagenet_fix": 0.674516,
+   "imagenet32_val": 0.710003,
+   "places365_val": 0.662843
+  },
+  "ood_floor": {
+   "cifar100_test": 0.539529,
+   "svhn_test": 0.531778,
+   "celeba_test": 0.534606,
+   "textures": 0.517218,
+   "tin_val": 0.545027,
+   "lsun_fix": 0.521018,
+   "imagenet_fix": 0.520005,
+   "imagenet32_val": 0.520626,
+   "places365_val": 0.521702
+  },
+  "equal": {
+   "cifar100_test": 0.186655,
+   "svhn_test": 0.324258,
+   "celeba_test": 0.210027,
+   "textures": 0.92007,
+   "tin_val": 0.245767,
+   "lsun_fix": 0.799014,
+   "imagenet_fix": 0.53658,
+   "imagenet32_val": 0.392344,
+   "places365_val": 0.648429
+  },
+  "ratio": {
+   "cifar10_test": 3.30181,
+   "cifar100_test": 2.28521,
+   "svhn_test": 1.87064,
+   "celeba_test": 2.18097,
+   "textures": 1.51909,
+   "tin_val": 1.92616,
+   "lsun_fix": 1.54428,
+   "imagenet_fix": 1.68769,
+   "imagenet32_val": 1.8362,
+   "places365_val": 1.60581,
+   "dose 1.0": 1.36312
+  },
+  "ratio16": {
+   "cifar10_test": 3.70088,
+   "cifar100_test": 2.608,
+   "svhn_test": 2.28967,
+   "celeba_test": 2.77876,
+   "textures": 1.92951,
+   "tin_val": 2.21043,
+   "lsun_fix": 2.16849,
+   "imagenet_fix": 2.45028,
+   "imagenet32_val": 2.63531,
+   "places365_val": 2.25144,
+   "dose 1.0": 1.47852
+  },
+  "contrast": {
+   "contrast 0.25": 0.983166,
+   "contrast 0.5": 1.02625,
+   "contrast 0.75": 1.01371
+  },
+  "patch": {
+   "patch 1": 0.59625,
+   "patch 2": 0.619089,
+   "patch 4": 0.626574,
+   "patch 8": 0.766263,
+   "patch 16": 0.745613
+  },
+  "dw": {
+   "cifar10_test": [-0.100747, -0.2946, -0.21435],
+   "cifar100_test": [-0.0240065, -0.219558, -0.149599],
+   "svhn_test": [0.00378636, -0.180065, -0.107158],
+   "celeba_test": [-0.0340083, -0.238478, -0.142929],
+   "textures": [-0.00238915, -0.137994, -0.07172],
+   "tin_val": [-0.00850204, -0.1893, -0.121998],
+   "lsun_fix": [-0.0109361, -0.172748, -0.0810773],
+   "imagenet_fix": [-0.00850009, -0.190867, -0.0912594],
+   "imagenet32_val": [-0.0135962, -0.204821, -0.104288],
+   "places365_val": [-0.00708282, -0.176679, -0.0868431]
+  }
+ },
+ "l6svhn": {
+  "dose": {
+   "0.0": 1.0,
+   "0.125": 0.89541,
+   "0.25": 0.839764,
+   "0.5": 0.779861,
+   "0.75": 0.762362,
+   "1.0": 0.756164
+  },
+  "floor": {
+   "svhn_test": 0.747463,
+   "dose 0.125": 0.753039,
+   "dose 0.25": 0.749504,
+   "dose 0.5": 0.747011,
+   "dose 0.75": 0.745494,
+   "dose 1.0": 0.746779
+  },
+  "ood": {
+   "cifar10_test": 0.850223,
+   "cifar100_test": 0.852499,
+   "celeba_test": 0.838442,
+   "textures": 0.820515,
+   "tin_val": 0.847744,
+   "lsun_fix": 0.844125,
+   "imagenet_fix": 0.856839,
+   "imagenet32_val": 0.852921,
+   "places365_val": 0.847347
+  },
+  "ood_floor": {
+   "cifar10_test": 0.75088,
+   "cifar100_test": 0.749372,
+   "celeba_test": 0.748084,
+   "textures": 0.748446,
+   "tin_val": 0.75135,
+   "lsun_fix": 0.751947,
+   "imagenet_fix": 0.751716,
+   "imagenet32_val": 0.75331,
+   "places365_val": 0.754895
+  },
+  "equal": {
+   "cifar10_test": 0.226505,
+   "cifar100_test": 0.221394,
+   "celeba_test": 0.25552,
+   "textures": 0.330335,
+   "tin_val": 0.232076,
+   "lsun_fix": 0.240205,
+   "imagenet_fix": 0.211645,
+   "imagenet32_val": 0.220446,
+   "places365_val": 0.232966
+  },
+  "ratio": {
+   "svhn_test": 1.7968,
+   "cifar10_test": 1.27861,
+   "cifar100_test": 1.29495,
+   "celeba_test": 1.25779,
+   "textures": 1.19873,
+   "tin_val": 1.26598,
+   "lsun_fix": 1.2557,
+   "imagenet_fix": 1.29532,
+   "imagenet32_val": 1.27221,
+   "places365_val": 1.26234,
+   "dose 1.0": 1.02703
+  },
+  "ratio16": {
+   "svhn_test": 2.07435,
+   "cifar10_test": 1.54761,
+   "cifar100_test": 1.56856,
+   "celeba_test": 1.51177,
+   "textures": 1.42533,
+   "tin_val": 1.55116,
+   "lsun_fix": 1.54207,
+   "imagenet_fix": 1.62544,
+   "imagenet32_val": 1.55079,
+   "places365_val": 1.53738,
+   "dose 1.0": 1.18394
+  },
+  "contrast": {
+   "contrast 0.25": 0.974439,
+   "contrast 0.5": 0.989097,
+   "contrast 0.75": 0.997956
+  },
+  "patch": {
+   "patch 1": 0.748426,
+   "patch 2": 0.749671,
+   "patch 4": 0.756164,
+   "patch 8": 0.841931,
+   "patch 16": 0.888994
+  },
+  "dw": {
+   "svhn_test": [-0.0482828, -0.139428, -0.117523],
+   "cifar10_test": [0.00657966, -0.0928509, -0.0461772],
+   "cifar100_test": [0.00447713, -0.0947043, -0.0501142],
+   "celeba_test": [0.0026222, -0.114051, -0.0654039],
+   "textures": [0.000304887, -0.0483729, -0.0284399],
+   "tin_val": [0.00197842, -0.0949099, -0.0471235],
+   "lsun_fix": [0.00303633, -0.0868619, -0.0409265],
+   "imagenet_fix": [0.00524899, -0.0968374, -0.0468325],
+   "imagenet32_val": [0.0013089, -0.0985291, -0.0513338],
+   "places365_val": [0.00472676, -0.0855627, -0.0408891]
+  }
+ },
+ "dpceleba": {
+  "dose": {
+   "0.0": 1.0,
+   "0.125": 0.880973,
+   "0.25": 0.776913,
+   "0.5": 0.643566,
+   "0.75": 0.587317,
+   "1.0": 0.577216
+  },
+  "floor": {
+   "celeba_test": 0.494916,
+   "dose 0.125": 0.492869,
+   "dose 0.25": 0.488612,
+   "dose 0.5": 0.484431,
+   "dose 0.75": 0.480233,
+   "dose 1.0": 0.479777
+  },
+  "ood": {
+   "cifar10_test": 0.641135,
+   "cifar100_test": 0.636642,
+   "svhn_test": 0.65172,
+   "textures": 0.609159,
+   "tin_val": 0.634936,
+   "lsun_fix": 0.628037,
+   "imagenet_fix": 0.626506,
+   "imagenet32_val": 0.618584,
+   "places365_val": 0.629105
+  },
+  "ood_floor": {
+   "cifar10_test": 0.486684,
+   "cifar100_test": 0.486521,
+   "svhn_test": 0.482405,
+   "textures": 0.472209,
+   "tin_val": 0.486835,
+   "lsun_fix": 0.4879,
+   "imagenet_fix": 0.486293,
+   "imagenet32_val": 0.482949,
+   "places365_val": 0.48528
+  },
+  "equal": {
+   "cifar10_test": 0.510801,
+   "cifar100_test": 0.530773,
+   "svhn_test": 0.484712,
+   "textures": 0.652922,
+   "tin_val": 0.538356,
+   "lsun_fix": 0.569018,
+   "imagenet_fix": 0.575824,
+   "imagenet32_val": 0.611031,
+   "places365_val": 0.564271
+  },
+  "ratio": {
+   "celeba_test": 4.05437,
+   "cifar10_test": 1.73142,
+   "cifar100_test": 1.70963,
+   "svhn_test": 1.82776,
+   "textures": 1.67394,
+   "tin_val": 1.7051,
+   "lsun_fix": 1.65156,
+   "imagenet_fix": 1.65816,
+   "imagenet32_val": 1.64033,
+   "places365_val": 1.68308,
+   "dose 1.0": 1.44009
+  },
+  "ratio16": {
+   "celeba_test": 4.51855,
+   "cifar10_test": 2.43971,
+   "cifar100_test": 2.38542,
+   "svhn_test": 2.61317,
+   "textures": 2.18582,
+   "tin_val": 2.40301,
+   "lsun_fix": 2.28765,
+   "imagenet_fix": 2.3211,
+   "imagenet32_val": 2.23443,
+   "places365_val": 2.31093,
+   "dose 1.0": 1.87164
+  },
+  "contrast": {
+   "contrast 0.25": 0.949349,
+   "contrast 0.5": 0.998445,
+   "contrast 0.75": 1.0054
+  },
+  "patch": {
+   "patch 1": 0.48844,
+   "patch 2": 0.521957,
+   "patch 4": 0.577216,
+   "patch 8": 0.597922,
+   "patch 16": 0.655964
+  },
+  "dw": {
+   "celeba_test": [-0.121992, -0.337527, -0.221391],
+   "cifar10_test": [-0.00134889, -0.215887, -0.107378],
+   "cifar100_test": [0.000740589, -0.209875, -0.105413],
+   "svhn_test": [0.0034414, -0.209067, -0.110129],
+   "textures": [0.000779809, -0.169991, -0.0923512],
+   "tin_val": [0.000215287, -0.209234, -0.103642],
+   "lsun_fix": [0.000136416, -0.209264, -0.101959],
+   "imagenet_fix": [-0.00166022, -0.205364, -0.100829],
+   "imagenet32_val": [0.00104003, -0.199896, -0.0976769],
+   "places365_val": [0.00237756, -0.205641, -0.102023]
+  }
+ },
+ "in64": {
+  "dose": {
+   "0.0": 1.0,
+   "0.125": 0.864578,
+   "0.25": 0.767926,
+   "0.5": 0.674893,
+   "0.75": 0.649057,
+   "1.0": 0.653188
+  },
+  "floor": {
+   "in64_imagenet_test": 0.552163,
+   "dose 0.125": 0.548463,
+   "dose 0.25": 0.545053,
+   "dose 0.5": 0.549699,
+   "dose 0.75": 0.547785,
+   "dose 1.0": 0.548254
+  },
+  "ood": {
+   "in64_ssb_hard": 0.934426,
+   "in64_ninco": 0.893891,
+   "in64_inaturalist": 0.762674,
+   "in64_textures": 0.774355,
+   "in64_openimage_o": 0.789626,
+   "in64_places365": 0.637595,
+   "in64_celeba_test": 0.659221
+  },
+  "ood_floor": {
+   "in64_ssb_hard": 0.54516,
+   "in64_ninco": 0.555873,
+   "in64_inaturalist": 0.557791,
+   "in64_textures": 0.551123,
+   "in64_openimage_o": 0.54524,
+   "in64_places365": 0.469394,
+   "in64_celeba_test": 0.490075
+  },
+  "equal": {
+   "in64_ssb_hard": 0.0605278,
+   "in64_ninco": 0.0979428,
+   "in64_inaturalist": 0.264112,
+   "in64_textures": 0.241685,
+   "in64_openimage_o": 0.221935,
+   "in64_places365": 1.0,
+   "in64_celeba_test": 0.651657
+  },
+  "ratio": {
+   "in64_imagenet_test": 3.27922,
+   "in64_ssb_hard": 2.90074,
+   "in64_ninco": 2.54493,
+   "in64_inaturalist": 1.84549,
+   "in64_textures": 1.92812,
+   "in64_openimage_o": 2.08061,
+   "in64_places365": 1.85204,
+   "in64_celeba_test": 1.80994,
+   "dose 1.0": 1.4365
+  },
+  "ratio16": {
+   "in64_imagenet_test": 4.84073,
+   "in64_ssb_hard": 4.67002,
+   "in64_ninco": 4.13757,
+   "in64_inaturalist": 2.92821,
+   "in64_textures": 3.11056,
+   "in64_openimage_o": 3.621,
+   "in64_places365": 2.69989,
+   "in64_celeba_test": 1.881,
+   "dose 1.0": 2.55685
+  },
+  "contrast": {
+   "contrast 0.25": 0.944404,
+   "contrast 0.5": 0.99412,
+   "contrast 0.75": 1.00113
+  },
+  "patch": {
+   "patch 1": 0.883505,
+   "patch 2": 0.765939,
+   "patch 4": 0.706713,
+   "patch 8": 0.653188,
+   "patch 16": 1.08492,
+   "patch 32": 0.92498
+  },
+  "dw": {
+   "in64_imagenet_test": [-0.0571509, -0.341424, -0.189609],
+   "in64_ssb_hard": [-0.0295858, -0.293475, -0.15985],
+   "in64_ninco": [-0.018696, -0.287572, -0.142653],
+   "in64_inaturalist": [-0.0104449, -0.217067, -0.0889148],
+   "in64_textures": [-0.00286291, -0.151815, -0.0586715],
+   "in64_openimage_o": [-0.0107574, -0.22508, -0.101588],
+   "in64_places365": [-0.00256075, -0.0810445, -0.0048703],
+   "in64_celeba_test": [0.00434549, -0.0778308, -0.0203301]
+  }
+ },
+ "fmnist": {
+  "dose": {
+   "0.0": 1.0,
+   "0.125": 0.840007,
+   "0.25": 0.744823,
+   "0.5": 0.663585,
+   "0.75": 0.627735,
+   "1.0": 0.611453
+  },
+  "floor": {
+   "g32_fmnist_test": 0.511746,
+   "dose 0.125": 0.508637,
+   "dose 0.25": 0.513731,
+   "dose 0.5": 0.515768,
+   "dose 0.75": 0.511075,
+   "dose 1.0": 0.515567
+  },
+  "ood": {
+   "g32_mnist_test": 0.62518,
+   "g32_kmnist_test": 0.654374,
+   "g32_omniglot_eval": 0.643674,
+   "g32_notmnist": 0.664608
+  },
+  "ood_floor": {
+   "g32_mnist_test": 0.497035,
+   "g32_kmnist_test": 0.506415,
+   "g32_omniglot_eval": 0.498746,
+   "g32_notmnist": 0.505183
+  },
+  "equal": {
+   "g32_mnist_test": 0.789233,
+   "g32_kmnist_test": 0.564236,
+   "g32_omniglot_eval": 0.63885,
+   "g32_notmnist": 0.496854
+  },
+  "ratio": {
+   "g32_fmnist_test": 3.79183,
+   "g32_mnist_test": 1.59284,
+   "g32_kmnist_test": 1.6737,
+   "g32_omniglot_eval": 1.66564,
+   "g32_notmnist": 1.73415,
+   "dose 1.0": 1.41334
+  },
+  "ratio16": {
+   "g32_fmnist_test": 4.97169,
+   "g32_mnist_test": 2.94922,
+   "g32_kmnist_test": 2.53475,
+   "g32_omniglot_eval": 2.97284,
+   "g32_notmnist": 2.90713,
+   "dose 1.0": 2.09114
+  },
+  "contrast": {
+   "contrast 0.25": 0.635666,
+   "contrast 0.5": 0.704802,
+   "contrast 0.75": 0.802468
+  },
+  "patch": {
+   "patch 1": 0.549893,
+   "patch 2": 0.573979,
+   "patch 4": 0.611453,
+   "patch 8": 0.635298,
+   "patch 16": 0.655039
+  },
+  "dw": {
+   "g32_fmnist_test": [-0.0971418, -0.344896, -0.231794],
+   "g32_mnist_test": [0.0180625, -0.177502, -0.0809513],
+   "g32_kmnist_test": [0.00957288, -0.184094, -0.0882159],
+   "g32_omniglot_eval": [-0.0039484, -0.192099, -0.0906151],
+   "g32_notmnist": [-0.00837112, -0.245199, -0.121608]
+  }
+ }
+}

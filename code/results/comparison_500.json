@@ -1,0 +1,904 @@
+{
+ "BRD": {
+  "auroc": 97.26,
+  "fpr95": 11.9119,
+  "upside_down": 84.2933,
+  "auroc_per_id": {
+   "edmc10": 96.3914,
+   "l6svhn": 99.5668,
+   "dpceleba": 99.9999,
+   "in64": 90.3922,
+   "fmnist": 99.9499
+  },
+  "fpr95_per_id": {
+   "edmc10": 16.2148,
+   "l6svhn": 0.844444,
+   "dpceleba": 0.0,
+   "in64": 42.4,
+   "fmnist": 0.1
+  },
+  "pairs": {
+   "edmc10": {
+    "celeba_test": [94.2083, 47.8667],
+    "cifar100_test": [83.5288, 60.3333],
+    "cifar10_test__vflip": [87.8789, 64.6],
+    "imagenet32_val": [97.4189, 11.7333],
+    "imagenet_fix": [98.9881, 2.33333],
+    "lsun_fix": [99.3296, 1.2],
+    "places365_val": [98.3897, 5.2],
+    "svhn_test": [98.8142, 5.2],
+    "synth_const": [100.0, 0.0],
+    "synth_noise": [100.0, 0.0],
+    "textures": [99.6605, 1.73333],
+    "tin_val": [97.1843, 10.3333]
+   },
+   "l6svhn": {
+    "celeba_test": [99.0623, 1.06667],
+    "cifar100_test": [99.6192, 0.866667],
+    "cifar10_test": [99.5767, 0.933333],
+    "imagenet32_val": [99.6841, 0.8],
+    "imagenet_fix": [99.4708, 1.13333],
+    "lsun_fix": [99.6208, 0.666667],
+    "places365_val": [99.6813, 0.333333],
+    "svhn_test__vflip": [60.766, 87.8],
+    "synth_const": [100.0, 0.0],
+    "synth_noise": [100.0, 0.0],
+    "textures": [99.8367, 0.266667],
+    "tin_val": [99.5489, 1.53333]
+   },
+   "dpceleba": {
+    "celeba_test__vflip": [99.9359, 0.0],
+    "cifar100_test": [99.9999, 0.0],
+    "cifar10_test": [100.0, 0.0],
+    "imagenet32_val": [99.9996, 0.0],
+    "imagenet_fix": [99.9999, 0.0],
+    "lsun_fix": [100.0, 0.0],
+    "places365_val": [99.9997, 0.0],
+    "svhn_test": [100.0, 0.0],
+    "synth_const": [100.0, 0.0],
+    "synth_noise": [100.0, 0.0],
+    "textures": [100.0, 0.0],
+    "tin_val": [100.0, 0.0]
+   },
+   "in64": {
+    "in64_celeba_test": [99.4565, 0.0],
+    "in64_imagenet_test__vflip": [74.4127, 94.2],
+    "in64_inaturalist": [92.1572, 51.1333],
+    "in64_ninco": [79.3452, 81.7333],
+    "in64_openimage_o": [89.9307, 64.6667],
+    "in64_places365": [98.9867, 2.0],
+    "in64_ssb_hard": [76.3441, 80.0667],
+    "in64_textures": [96.5252, 17.2]
+   },
+   "fmnist": {
+    "g32_fmnist_test__vflip": [98.4731, 6.53333],
+    "g32_kmnist_test": [99.9455, 0.0],
+    "g32_mnist_test": [99.9967, 0.0],
+    "g32_notmnist": [99.9612, 0.0],
+    "g32_omniglot_eval": [99.8961, 0.4],
+    "g32_synth_const": [100.0, 0.0],
+    "g32_synth_noise": [100.0, 0.0]
+   }
+  }
+ },
+ "position": {
+  "auroc": 90.7259,
+  "fpr95": 29.3261,
+  "upside_down": 71.0171,
+  "auroc_per_id": {
+   "edmc10": 84.4756,
+   "l6svhn": 98.6342,
+   "dpceleba": 99.9864,
+   "in64": 70.5642,
+   "fmnist": 99.9691
+  },
+  "fpr95_per_id": {
+   "edmc10": 60.1037,
+   "l6svhn": 6.75556,
+   "dpceleba": 0.0,
+   "in64": 79.7714,
+   "fmnist": 0.0
+  },
+  "pairs": {
+   "edmc10": {
+    "celeba_test": [70.0519, 99.3333],
+    "cifar100_test": [53.1019, 90.8],
+    "cifar10_test__vflip": [55.3236, 93.6],
+    "imagenet32_val": [90.2403, 59.6],
+    "imagenet_fix": [91.3625, 52.4667],
+    "lsun_fix": [90.0716, 64.0],
+    "places365_val": [90.6753, 60.8667],
+    "svhn_test": [98.0608, 10.8667],
+    "synth_const": [100.0, 0.0],
+    "synth_noise": [100.0, 0.0],
+    "textures": [97.6909, 14.4],
+    "tin_val": [79.0253, 88.6]
+   },
+   "l6svhn": {
+    "celeba_test": [95.1611, 34.8667],
+    "cifar100_test": [98.9179, 4.8],
+    "cifar10_test": [98.8539, 4.06667],
+    "imagenet32_val": [99.3047, 1.66667],
+    "imagenet_fix": [99.1563, 2.86667],
+    "lsun_fix": [98.9447, 3.73333],
+    "places365_val": [99.1255, 2.2],
+    "svhn_test__vflip": [51.5868, 94.4667],
+    "synth_const": [100.0, 0.0],
+    "synth_noise": [99.9928, 0.0],
+    "textures": [99.4684, 2.06667],
+    "tin_val": [98.7755, 4.53333]
+   },
+   "dpceleba": {
+    "celeba_test__vflip": [99.5985, 0.0],
+    "cifar100_test": [99.9781, 0.0],
+    "cifar10_test": [99.9835, 0.0],
+    "imagenet32_val": [99.9899, 0.0],
+    "imagenet_fix": [99.9825, 0.0],
+    "lsun_fix": [99.9767, 0.0],
+    "places365_val": [99.9813, 0.0],
+    "svhn_test": [99.9996, 0.0],
+    "synth_const": [100.0, 0.0],
+    "synth_noise": [100.0, 0.0],
+    "textures": [99.998, 0.0],
+    "tin_val": [99.9877, 0.0]
+   },
+   "in64": {
+    "in64_celeba_test": [71.4509, 97.0],
+    "in64_imagenet_test__vflip": [50.3358, 94.8667],
+    "in64_inaturalist": [81.6749, 68.0],
+    "in64_ninco": [68.8809, 87.4],
+    "in64_openimage_o": [71.4247, 81.1333],
+    "in64_places365": [38.6569, 99.0667],
+    "in64_ssb_hard": [72.446, 87.9333],
+    "in64_textures": [89.4155, 37.8667]
+   },
+   "fmnist": {
+    "g32_fmnist_test__vflip": [98.2407, 9.86667],
+    "g32_kmnist_test": [99.9447, 0.0],
+    "g32_mnist_test": [99.9977, 0.0],
+    "g32_notmnist": [99.9715, 0.0],
+    "g32_omniglot_eval": [99.9625, 0.0],
+    "g32_synth_const": [100.0, 0.0],
+    "g32_synth_noise": [100.0, 0.0]
+   }
+  }
+ },
+ "width": {
+  "auroc": 94.3124,
+  "fpr95": 20.3742,
+  "upside_down": 85.4252,
+  "auroc_per_id": {
+   "edmc10": 95.7413,
+   "l6svhn": 89.8218,
+   "dpceleba": 99.9979,
+   "in64": 86.1442,
+   "fmnist": 99.8569
+  },
+  "fpr95_per_id": {
+   "edmc10": 20.9111,
+   "l6svhn": 33.1481,
+   "dpceleba": 0.0,
+   "in64": 47.4952,
+   "fmnist": 0.316667
+  },
+  "pairs": {
+   "edmc10": {
+    "celeba_test": [93.734, 49.5333],
+    "cifar100_test": [87.1509, 57.8667],
+    "cifar10_test__vflip": [89.8943, 57.4],
+    "imagenet32_val": [95.2109, 22.5333],
+    "imagenet_fix": [97.7735, 10.5333],
+    "lsun_fix": [98.7959, 4.06667],
+    "places365_val": [97.1821, 9.26667],
+    "svhn_test": [96.6408, 16.2667],
+    "synth_const": [100.0, 0.0],
+    "synth_noise": [100.0, 0.0],
+    "textures": [98.798, 4.2],
+    "tin_val": [96.3857, 13.9333]
+   },
+   "l6svhn": {
+    "celeba_test": [96.3416, 20.4],
+    "cifar100_test": [91.0776, 30.8],
+    "cifar10_test": [91.2917, 33.0],
+    "imagenet32_val": [88.8821, 35.4],
+    "imagenet_fix": [85.8707, 42.8667],
+    "lsun_fix": [89.9141, 35.4],
+    "places365_val": [87.9777, 37.5333],
+    "svhn_test__vflip": [63.5524, 84.5333],
+    "synth_const": [100.0, 0.0],
+    "synth_noise": [99.9739, 0.0],
+    "textures": [87.5042, 29.0667],
+    "tin_val": [89.5363, 33.8667]
+   },
+   "dpceleba": {
+    "celeba_test__vflip": [99.9436, 0.266667],
+    "cifar100_test": [99.9967, 0.0],
+    "cifar10_test": [99.9999, 0.0],
+    "imagenet32_val": [99.9997, 0.0],
+    "imagenet_fix": [99.9985, 0.0],
+    "lsun_fix": [100.0, 0.0],
+    "places365_val": [99.9993, 0.0],
+    "svhn_test": [99.9953, 0.0],
+    "synth_const": [100.0, 0.0],
+    "synth_noise": [100.0, 0.0],
+    "textures": [99.9923, 0.0],
+    "tin_val": [99.9989, 0.0]
+   },
+   "in64": {
+    "in64_celeba_test": [99.4636, 0.0],
+    "in64_imagenet_test__vflip": [75.848, 92.2667],
+    "in64_inaturalist": [90.4595, 51.3333],
+    "in64_ninco": [73.9479, 83.0],
+    "in64_openimage_o": [87.3112, 63.2],
+    "in64_places365": [98.9587, 2.73333],
+    "in64_ssb_hard": [65.8057, 81.7333],
+    "in64_textures": [87.0629, 50.4667]
+   },
+   "fmnist": {
+    "g32_fmnist_test__vflip": [97.8876, 7.73333],
+    "g32_kmnist_test": [99.9085, 0.0],
+    "g32_mnist_test": [99.9585, 0.0],
+    "g32_notmnist": [99.8589, 0.0],
+    "g32_omniglot_eval": [99.7016, 1.26667],
+    "g32_synth_const": [100.0, 0.0],
+    "g32_synth_noise": [100.0, 0.0]
+   }
+  }
+ },
+ "NLL": {
+  "auroc": 65.012,
+  "fpr95": 62.2363,
+  "upside_down": 57.7085,
+  "auroc_per_id": {
+   "edmc10": 57.435,
+   "l6svhn": 99.3202,
+   "dpceleba": 80.9261,
+   "in64": 54.5683,
+   "fmnist": 32.8104
+  },
+  "fpr95_per_id": {
+   "edmc10": 86.6,
+   "l6svhn": 2.53333,
+   "dpceleba": 38.5556,
+   "in64": 84.9429,
+   "fmnist": 98.55
+  },
+  "pairs": {
+   "edmc10": {
+    "celeba_test": [61.184, 99.0],
+    "cifar100_test": [50.4516, 91.2],
+    "cifar10_test__vflip": [52.9308, 94.6],
+    "imagenet32_val": [76.14, 60.4],
+    "imagenet_fix": [58.6092, 88.0],
+    "lsun_fix": [73.8028, 84.6],
+    "places365_val": [71.4652, 82.8],
+    "svhn_test": [11.1968, 100.0],
+    "synth_const": [0.4088, 100.0],
+    "synth_noise": [100.0, 0.0],
+    "textures": [64.352, 76.4],
+    "tin_val": [49.7136, 97.0]
+   },
+   "l6svhn": {
+    "celeba_test": [99.9624, 0.0],
+    "cifar100_test": [99.2984, 3.0],
+    "cifar10_test": [99.3924, 2.6],
+    "imagenet32_val": [99.67, 0.8],
+    "imagenet_fix": [98.96, 3.6],
+    "lsun_fix": [99.804, 0.6],
+    "places365_val": [99.4964, 2.2],
+    "svhn_test__vflip": [50.7856, 94.6],
+    "synth_const": [4.5752, 99.2],
+    "synth_noise": [100.0, 0.0],
+    "textures": [98.1572, 6.2],
+    "tin_val": [99.1412, 3.8]
+   },
+   "dpceleba": {
+    "celeba_test__vflip": [81.174, 66.4],
+    "cifar100_test": [78.4408, 40.4],
+    "cifar10_test": [80.342, 44.8],
+    "imagenet32_val": [86.8196, 22.8],
+    "imagenet_fix": [74.2344, 46.2],
+    "lsun_fix": [83.5408, 37.6],
+    "places365_val": [83.5992, 32.2],
+    "svhn_test": [81.164, 42.2],
+    "synth_const": [63.9024, 61.2],
+    "synth_noise": [100.0, 0.0],
+    "textures": [74.4708, 42.2],
+    "tin_val": [85.7232, 38.6]
+   },
+   "in64": {
+    "in64_celeba_test": [24.2176, 100.0],
+    "in64_imagenet_test__vflip": [50.662, 94.2],
+    "in64_inaturalist": [87.254, 51.0],
+    "in64_ninco": [51.334, 88.0],
+    "in64_openimage_o": [60.932, 78.8],
+    "in64_places365": [51.206, 94.2],
+    "in64_ssb_hard": [51.5928, 92.2],
+    "in64_textures": [55.4416, 90.4]
+   },
+   "fmnist": {
+    "g32_fmnist_test__vflip": [52.99, 94.0],
+    "g32_kmnist_test": [47.4176, 97.8],
+    "g32_mnist_test": [9.4024, 100.0],
+    "g32_notmnist": [64.5688, 96.4],
+    "g32_omniglot_eval": [9.8528, 100.0],
+    "g32_synth_const": [91.2112, 17.2],
+    "g32_synth_noise": [100.0, 0.0]
+   }
+  }
+ },
+ "IC (PNG)": {
+  "auroc": 77.2059,
+  "fpr95": 62.4851,
+  "upside_down": 57.9341,
+  "auroc_per_id": {
+   "edmc10": 72.6874,
+   "l6svhn": 91.6276,
+   "dpceleba": 86.5202,
+   "in64": 48.9418,
+   "fmnist": 86.2523
+  },
+  "fpr95_per_id": {
+   "edmc10": 81.0667,
+   "l6svhn": 30.6667,
+   "dpceleba": 48.3778,
+   "in64": 89.7143,
+   "fmnist": 62.6
+  },
+  "pairs": {
+   "edmc10": {
+    "celeba_test": [66.5376, 99.2],
+    "cifar100_test": [56.9972, 93.4],
+    "cifar10_test__vflip": [54.04, 94.4],
+    "imagenet32_val": [83.2032, 63.4],
+    "imagenet_fix": [74.9584, 81.8],
+    "lsun_fix": [85.0016, 82.4],
+    "places365_val": [81.7536, 75.6],
+    "svhn_test": [81.508, 74.4],
+    "synth_const": [70.4504, 68.0],
+    "synth_noise": [100.0, 0.0],
+    "textures": [76.3872, 61.4],
+    "tin_val": [47.84, 98.0]
+   },
+   "l6svhn": {
+    "celeba_test": [86.8752, 59.6],
+    "cifar100_test": [88.5712, 41.0],
+    "cifar10_test": [83.9988, 50.2],
+    "imagenet32_val": [99.1892, 4.0],
+    "imagenet_fix": [96.614, 15.4],
+    "lsun_fix": [98.7252, 7.2],
+    "places365_val": [97.0048, 13.2],
+    "svhn_test__vflip": [50.9372, 94.8],
+    "synth_const": [93.666, 15.4],
+    "synth_noise": [100.0, 0.0],
+    "textures": [93.9492, 20.2],
+    "tin_val": [79.7212, 65.2]
+   },
+   "dpceleba": {
+    "celeba_test__vflip": [72.8904, 88.6],
+    "cifar100_test": [82.0804, 62.2],
+    "cifar10_test": [80.734, 67.4],
+    "imagenet32_val": [89.6212, 42.4],
+    "imagenet_fix": [88.212, 45.0],
+    "lsun_fix": [90.0756, 51.2],
+    "places365_val": [89.6516, 51.2],
+    "svhn_test": [98.5132, 4.2],
+    "synth_const": [100.0, 0.0],
+    "synth_noise": [100.0, 0.0],
+    "textures": [81.6944, 41.0],
+    "tin_val": [78.0996, 70.8]
+   },
+   "in64": {
+    "in64_celeba_test": [16.7664, 100.0],
+    "in64_imagenet_test__vflip": [51.2464, 93.4],
+    "in64_inaturalist": [67.8948, 80.0],
+    "in64_ninco": [56.0172, 87.8],
+    "in64_openimage_o": [60.0968, 84.8],
+    "in64_places365": [46.7068, 97.4],
+    "in64_ssb_hard": [47.2384, 94.4],
+    "in64_textures": [47.8724, 83.6]
+   },
+   "fmnist": {
+    "g32_fmnist_test__vflip": [60.5564, 92.6],
+    "g32_kmnist_test": [90.0252, 47.2],
+    "g32_mnist_test": [85.7396, 76.8],
+    "g32_notmnist": [93.408, 34.4],
+    "g32_omniglot_eval": [75.8364, 92.0],
+    "g32_synth_const": [100.0, 0.0],
+    "g32_synth_noise": [100.0, 0.0]
+   }
+  }
+ },
+ "IC (JPEG2000)": {
+  "auroc": 62.1348,
+  "fpr95": 75.4825,
+  "upside_down": 57.3418,
+  "auroc_per_id": {
+   "edmc10": 71.3787,
+   "l6svhn": 72.7613,
+   "dpceleba": 80.9138,
+   "in64": 47.1956,
+   "fmnist": 38.4249
+  },
+  "fpr95_per_id": {
+   "edmc10": 75.3556,
+   "l6svhn": 53.9333,
+   "dpceleba": 57.8667,
+   "in64": 94.6571,
+   "fmnist": 95.6
+  },
+  "pairs": {
+   "edmc10": {
+    "celeba_test": [68.046, 98.6],
+    "cifar100_test": [55.9328, 90.4],
+    "cifar10_test__vflip": [53.7024, 93.4],
+    "imagenet32_val": [74.5472, 73.8],
+    "imagenet_fix": [70.0444, 80.0],
+    "lsun_fix": [78.7056, 85.4],
+    "places365_val": [77.1904, 78.6],
+    "svhn_test": [96.5004, 17.8],
+    "synth_const": [86.5796, 45.2],
+    "synth_noise": [100.0, 0.0],
+    "textures": [76.21, 56.2],
+    "tin_val": [45.2312, 97.4]
+   },
+   "l6svhn": {
+    "celeba_test": [60.1364, 85.8],
+    "cifar100_test": [67.0324, 62.4],
+    "cifar10_test": [58.9212, 72.0],
+    "imagenet32_val": [89.7892, 30.2],
+    "imagenet_fix": [82.2648, 40.0],
+    "lsun_fix": [88.7092, 33.6],
+    "places365_val": [84.1112, 39.6],
+    "svhn_test__vflip": [51.1764, 94.4],
+    "synth_const": [93.4672, 13.0],
+    "synth_noise": [100.0, 0.0],
+    "textures": [79.0444, 39.2],
+    "tin_val": [44.8428, 82.6]
+   },
+   "dpceleba": {
+    "celeba_test__vflip": [71.8756, 90.0],
+    "cifar100_test": [77.7864, 66.8],
+    "cifar10_test": [75.8264, 71.8],
+    "imagenet32_val": [77.814, 67.4],
+    "imagenet_fix": [82.1952, 56.2],
+    "lsun_fix": [82.7524, 69.2],
+    "places365_val": [82.498, 66.0],
+    "svhn_test": [99.3744, 2.8],
+    "synth_const": [100.0, 0.0],
+    "synth_noise": [100.0, 0.0],
+    "textures": [78.5348, 45.0],
+    "tin_val": [71.4424, 75.6]
+   },
+   "in64": {
+    "in64_celeba_test": [31.0992, 100.0],
+    "in64_imagenet_test__vflip": [51.1148, 94.6],
+    "in64_inaturalist": [65.5024, 93.2],
+    "in64_ninco": [52.01, 93.2],
+    "in64_openimage_o": [57.7804, 91.8],
+    "in64_places365": [32.2692, 99.8],
+    "in64_ssb_hard": [45.9264, 96.4],
+    "in64_textures": [45.7816, 88.2]
+   },
+   "fmnist": {
+    "g32_fmnist_test__vflip": [58.8396, 90.4],
+    "g32_kmnist_test": [31.3604, 100.0],
+    "g32_mnist_test": [19.1784, 99.8],
+    "g32_notmnist": [50.7256, 83.2],
+    "g32_omniglot_eval": [52.4352, 99.4],
+    "g32_synth_const": [100.0, 0.0],
+    "g32_synth_noise": [100.0, 0.0]
+   }
+  }
+ },
+ "TT": {
+  "auroc": 73.5101,
+  "fpr95": 60.756,
+  "upside_down": 54.3512,
+  "auroc_per_id": {
+   "edmc10": 62.0736,
+   "l6svhn": 98.9524,
+   "dpceleba": 84.6116,
+   "in64": 59.8426,
+   "fmnist": 62.0704
+  },
+  "fpr95_per_id": {
+   "edmc10": 88.8222,
+   "l6svhn": 3.0,
+   "dpceleba": 37.8222,
+   "in64": 87.4857,
+   "fmnist": 86.65
+  },
+  "pairs": {
+   "edmc10": {
+    "celeba_test": [40.7488, 99.8],
+    "cifar100_test": [58.0404, 91.2],
+    "cifar10_test__vflip": [50.4612, 94.2],
+    "imagenet32_val": [75.282, 71.0],
+    "imagenet_fix": [60.1576, 88.4],
+    "lsun_fix": [64.0796, 93.2],
+    "places365_val": [66.1996, 89.4],
+    "svhn_test": [75.8568, 89.8],
+    "synth_const": [99.1432, 2.4],
+    "synth_noise": [100.0, 0.0],
+    "textures": [70.5076, 81.0],
+    "tin_val": [47.7896, 95.6]
+   },
+   "l6svhn": {
+    "celeba_test": [99.9596, 0.0],
+    "cifar100_test": [98.7688, 4.4],
+    "cifar10_test": [98.8216, 3.4],
+    "imagenet32_val": [99.718, 0.8],
+    "imagenet_fix": [98.8172, 3.8],
+    "lsun_fix": [99.7252, 0.6],
+    "places365_val": [99.1172, 2.2],
+    "svhn_test__vflip": [50.194, 93.8],
+    "synth_const": [95.6728, 11.8],
+    "synth_noise": [100.0, 0.0],
+    "textures": [97.0812, 7.2],
+    "tin_val": [98.5624, 4.6]
+   },
+   "dpceleba": {
+    "celeba_test__vflip": [69.9212, 72.0],
+    "cifar100_test": [83.4612, 38.2],
+    "cifar10_test": [81.7992, 44.8],
+    "imagenet32_val": [92.1024, 19.4],
+    "imagenet_fix": [81.7968, 43.8],
+    "lsun_fix": [85.472, 38.0],
+    "places365_val": [86.9788, 31.2],
+    "svhn_test": [79.9152, 45.8],
+    "synth_const": [82.0168, 48.2],
+    "synth_noise": [100.0, 0.0],
+    "textures": [85.1016, 37.0],
+    "tin_val": [84.8776, 42.2]
+   },
+   "in64": {
+    "in64_celeba_test": [55.186, 99.8],
+    "in64_imagenet_test__vflip": [50.258, 95.0],
+    "in64_inaturalist": [76.7756, 77.0],
+    "in64_ninco": [61.5108, 82.0],
+    "in64_openimage_o": [63.5628, 82.2],
+    "in64_places365": [52.5972, 93.4],
+    "in64_ssb_hard": [53.584, 89.4],
+    "in64_textures": [55.6816, 88.6]
+   },
+   "fmnist": {
+    "g32_fmnist_test__vflip": [50.9216, 94.4],
+    "g32_kmnist_test": [44.8872, 98.0],
+    "g32_mnist_test": [80.7712, 80.8],
+    "g32_notmnist": [43.164, 97.0],
+    "g32_omniglot_eval": [79.4592, 70.8],
+    "g32_synth_const": [93.2684, 17.8],
+    "g32_synth_noise": [100.0, 0.0]
+   }
+  }
+ },
+ "MSMA-type": {
+  "auroc": 84.9603,
+  "fpr95": 39.704,
+  "upside_down": 65.7226,
+  "auroc_per_id": {
+   "edmc10": 64.5146,
+   "l6svhn": 99.3236,
+   "dpceleba": 99.2782,
+   "in64": 65.109,
+   "fmnist": 96.5763
+  },
+  "fpr95_per_id": {
+   "edmc10": 83.0889,
+   "l6svhn": 3.46667,
+   "dpceleba": 0.8,
+   "in64": 88.7143,
+   "fmnist": 22.45
+  },
+  "pairs": {
+   "edmc10": {
+    "celeba_test": [44.3556, 100.0],
+    "cifar100_test": [53.888, 93.6],
+    "cifar10_test__vflip": [52.5752, 95.8],
+    "imagenet32_val": [72.6368, 84.2],
+    "imagenet_fix": [58.0612, 87.2],
+    "lsun_fix": [48.2628, 98.0],
+    "places365_val": [51.56, 95.4],
+    "svhn_test": [91.6512, 62.2],
+    "synth_const": [99.9996, 0.0],
+    "synth_noise": [100.0, 0.0],
+    "textures": [89.4112, 40.6],
+    "tin_val": [70.8044, 86.6]
+   },
+   "l6svhn": {
+    "celeba_test": [99.526, 3.2],
+    "cifar100_test": [98.8868, 5.4],
+    "cifar10_test": [98.5372, 7.6],
+    "imagenet32_val": [99.9136, 0.2],
+    "imagenet_fix": [99.374, 2.6],
+    "lsun_fix": [99.794, 0.8],
+    "places365_val": [99.7288, 1.4],
+    "svhn_test__vflip": [50.9176, 94.8],
+    "synth_const": [99.9724, 0.0],
+    "synth_noise": [100.0, 0.0],
+    "textures": [99.8048, 1.0],
+    "tin_val": [98.3472, 9.0]
+   },
+   "dpceleba": {
+    "celeba_test__vflip": [98.9348, 0.6],
+    "cifar100_test": [98.9888, 0.6],
+    "cifar10_test": [99.0184, 1.2],
+    "imagenet32_val": [99.352, 1.2],
+    "imagenet_fix": [99.0464, 2.4],
+    "lsun_fix": [99.144, 1.0],
+    "places365_val": [99.2992, 0.6],
+    "svhn_test": [99.6608, 0.0],
+    "synth_const": [99.982, 0.0],
+    "synth_noise": [100.0, 0.0],
+    "textures": [99.7748, 0.0],
+    "tin_val": [99.2192, 0.2]
+   },
+   "in64": {
+    "in64_celeba_test": [77.3136, 96.2],
+    "in64_imagenet_test__vflip": [49.1404, 95.6],
+    "in64_inaturalist": [44.282, 100.0],
+    "in64_ninco": [57.8464, 86.8],
+    "in64_openimage_o": [57.41, 91.2],
+    "in64_places365": [76.2292, 93.8],
+    "in64_ssb_hard": [58.4152, 94.2],
+    "in64_textures": [84.2664, 58.8]
+   },
+   "fmnist": {
+    "g32_fmnist_test__vflip": [77.0452, 84.0],
+    "g32_kmnist_test": [95.8208, 29.2],
+    "g32_mnist_test": [96.9524, 20.2],
+    "g32_notmnist": [96.1488, 26.6],
+    "g32_omniglot_eval": [97.3832, 13.8],
+    "g32_synth_const": [89.5964, 51.0],
+    "g32_synth_noise": [99.0352, 0.0]
+   }
+  }
+ },
+ "DiffPath": {
+  "auroc": 81.6141,
+  "fpr95": 47.3578,
+  "upside_down": 64.3182,
+  "auroc_per_id": {
+   "edmc10": 72.4006,
+   "l6svhn": 99.7906,
+   "dpceleba": 99.8197,
+   "in64": 55.4761,
+   "fmnist": 80.5837
+  },
+  "fpr95_per_id": {
+   "edmc10": 71.2667,
+   "l6svhn": 0.866667,
+   "dpceleba": 0.555556,
+   "in64": 92.6,
+   "fmnist": 71.5
+  },
+  "pairs": {
+   "edmc10": {
+    "celeba_test": [41.7732, 98.4],
+    "cifar100_test": [61.826, 89.4],
+    "cifar10_test__vflip": [54.4176, 94.2],
+    "imagenet32_val": [86.0744, 58.4],
+    "imagenet_fix": [72.4532, 81.4],
+    "lsun_fix": [62.6996, 91.4],
+    "places365_val": [65.444, 89.6],
+    "svhn_test": [99.2452, 1.0],
+    "synth_const": [98.9984, 2.8],
+    "synth_noise": [100.0, 0.0],
+    "textures": [85.6488, 51.6],
+    "tin_val": [76.4412, 80.2]
+   },
+   "l6svhn": {
+    "celeba_test": [99.8444, 0.2],
+    "cifar100_test": [99.62, 1.8],
+    "cifar10_test": [99.4768, 2.0],
+    "imagenet32_val": [99.994, 0.0],
+    "imagenet_fix": [99.9152, 0.4],
+    "lsun_fix": [99.9012, 0.4],
+    "places365_val": [99.8656, 0.8],
+    "svhn_test__vflip": [51.1508, 94.8],
+    "synth_const": [99.9992, 0.0],
+    "synth_noise": [100.0, 0.0],
+    "textures": [99.9128, 0.6],
+    "tin_val": [99.5852, 1.6]
+   },
+   "dpceleba": {
+    "celeba_test__vflip": [99.7016, 0.4],
+    "cifar100_test": [99.6484, 0.8],
+    "cifar10_test": [99.7328, 0.6],
+    "imagenet32_val": [99.9304, 0.4],
+    "imagenet_fix": [99.6608, 1.4],
+    "lsun_fix": [99.9108, 0.4],
+    "places365_val": [99.9132, 0.2],
+    "svhn_test": [100.0, 0.0],
+    "synth_const": [99.9344, 0.0],
+    "synth_noise": [100.0, 0.0],
+    "textures": [99.8792, 0.6],
+    "tin_val": [99.702, 0.6]
+   },
+   "in64": {
+    "in64_celeba_test": [37.6224, 100.0],
+    "in64_imagenet_test__vflip": [50.9248, 94.0],
+    "in64_inaturalist": [60.6372, 95.8],
+    "in64_ninco": [58.3452, 90.8],
+    "in64_openimage_o": [55.6496, 90.0],
+    "in64_places365": [52.5872, 97.0],
+    "in64_ssb_hard": [52.2088, 93.6],
+    "in64_textures": [71.282, 81.0]
+   },
+   "fmnist": {
+    "g32_fmnist_test__vflip": [65.3964, 92.6],
+    "g32_kmnist_test": [75.4156, 85.0],
+    "g32_mnist_test": [70.4124, 82.0],
+    "g32_notmnist": [92.914, 43.6],
+    "g32_omniglot_eval": [83.5928, 75.4],
+    "g32_synth_const": [99.9976, 0.0],
+    "g32_synth_noise": [100.0, 0.0]
+   }
+  }
+ },
+ "GEPC": {
+  "auroc": 75.357,
+  "fpr95": 62.3834,
+  "upside_down": 52.5476,
+  "auroc_per_id": {
+   "edmc10": 49.9315,
+   "l6svhn": 91.9687,
+   "dpceleba": 99.0309,
+   "in64": 51.9936,
+   "fmnist": 83.8605
+  },
+  "fpr95_per_id": {
+   "edmc10": 90.7037,
+   "l6svhn": 49.8593,
+   "dpceleba": 4.38519,
+   "in64": 92.619,
+   "fmnist": 74.35
+  },
+  "pairs": {
+   "edmc10": {
+    "celeba_test": [29.3789, 99.6],
+    "cifar100_test": [50.1492, 93.8667],
+    "cifar10_test__vflip": [46.6283, 96.8],
+    "imagenet32_val": [48.5817, 94.6667],
+    "imagenet_fix": [46.5525, 95.4],
+    "lsun_fix": [35.9879, 99.4667],
+    "places365_val": [40.4005, 97.8],
+    "svhn_test": [83.6815, 64.1333],
+    "synth_const": [96.0808, 11.6],
+    "synth_noise": [60.5504, 100.0],
+    "textures": [65.974, 75.4],
+    "tin_val": [48.6772, 96.0]
+   },
+   "l6svhn": {
+    "celeba_test": [94.8951, 44.3333],
+    "cifar100_test": [91.9449, 50.8667],
+    "cifar10_test": [92.4925, 52.4667],
+    "imagenet32_val": [91.6943, 55.4],
+    "imagenet_fix": [91.5705, 48.6667],
+    "lsun_fix": [95.3345, 37.5333],
+    "places365_val": [93.7297, 48.9333],
+    "svhn_test__vflip": [50.2821, 95.5333],
+    "synth_const": [77.3496, 62.4667],
+    "synth_noise": [32.7588, 100.0],
+    "textures": [82.4029, 69.0],
+    "tin_val": [93.6537, 41.5333]
+   },
+   "dpceleba": {
+    "celeba_test__vflip": [67.6305, 90.4],
+    "cifar100_test": [98.6659, 6.0667],
+    "cifar10_test": [99.6135, 1.6],
+    "imagenet32_val": [99.3967, 2.8667],
+    "imagenet_fix": [98.9613, 5.4],
+    "lsun_fix": [98.5548, 7.5333],
+    "places365_val": [98.3532, 7.2],
+    "svhn_test": [99.9979, 0.0],
+    "synth_const": [100.0, 0.0],
+    "synth_noise": [100.0, 0.0],
+    "textures": [98.7785, 4.8],
+    "tin_val": [98.956, 4.0]
+   },
+   "in64": {
+    "in64_celeba_test": [45.4059, 99.9333],
+    "in64_imagenet_test__vflip": [47.6867, 96.6],
+    "in64_inaturalist": [47.3392, 97.4],
+    "in64_ninco": [53.0351, 91.8],
+    "in64_openimage_o": [54.9791, 89.1333],
+    "in64_places365": [47.7436, 96.6],
+    "in64_ssb_hard": [50.4969, 96.6],
+    "in64_textures": [64.9555, 76.8667]
+   },
+   "fmnist": {
+    "g32_fmnist_test__vflip": [50.5105, 97.1333],
+    "g32_kmnist_test": [81.2021, 87.4],
+    "g32_mnist_test": [92.3497, 67.2667],
+    "g32_notmnist": [67.9465, 99.3333],
+    "g32_omniglot_eval": [93.9436, 43.4],
+    "g32_synth_const": [96.9965, 8.0],
+    "g32_synth_noise": [100.0, 0.0]
+   }
+  }
+ },
+ "EigenScore": {
+  "auroc": 77.1236,
+  "fpr95": 64.1163,
+  "upside_down": 78.6059,
+  "auroc_per_id": {
+   "edmc10": 72.7965,
+   "l6svhn": 86.329,
+   "dpceleba": 87.4144,
+   "in64": 45.241,
+   "fmnist": 93.8372
+  },
+  "fpr95_per_id": {
+   "edmc10": 85.3407,
+   "l6svhn": 59.6593,
+   "dpceleba": 52.8815,
+   "in64": 95.4,
+   "fmnist": 27.3
+  },
+  "pairs": {
+   "edmc10": {
+    "celeba_test": [60.142, 97.6],
+    "cifar100_test": [72.5679, 86.8667],
+    "cifar10_test__vflip": [76.1504, 84.9333],
+    "imagenet32_val": [75.6277, 80.6667],
+    "imagenet_fix": [77.2568, 83.0],
+    "lsun_fix": [82.3221, 75.3333],
+    "places365_val": [78.4165, 80.6],
+    "svhn_test": [65.6863, 95.2],
+    "synth_const": [25.5903, 99.8667],
+    "synth_noise": [57.99, 99.4],
+    "textures": [69.1201, 83.6],
+    "tin_val": [74.0289, 85.2]
+   },
+   "l6svhn": {
+    "celeba_test": [84.1451, 78.9333],
+    "cifar100_test": [84.3883, 60.4667],
+    "cifar10_test": [89.8421, 53.5333],
+    "imagenet32_val": [85.9968, 56.7333],
+    "imagenet_fix": [84.0525, 65.2667],
+    "lsun_fix": [87.7831, 60.6667],
+    "places365_val": [85.3235, 63.0],
+    "svhn_test__vflip": [70.5517, 80.4],
+    "synth_const": [59.7289, 77.8],
+    "synth_noise": [97.6295, 12.0667],
+    "textures": [89.8312, 36.0],
+    "tin_val": [85.5985, 62.3333]
+   },
+   "dpceleba": {
+    "celeba_test__vflip": [86.6759, 62.8667],
+    "cifar100_test": [87.6189, 52.9333],
+    "cifar10_test": [88.4493, 54.4],
+    "imagenet32_val": [90.2428, 44.4],
+    "imagenet_fix": [87.3163, 53.5333],
+    "lsun_fix": [91.3841, 44.1333],
+    "places365_val": [91.8892, 41.1333],
+    "svhn_test": [80.8152, 79.2],
+    "synth_const": [4.1896, 99.8],
+    "synth_noise": [95.7928, 25.6667],
+    "textures": [79.2661, 57.2],
+    "tin_val": [89.7477, 49.0]
+   },
+   "in64": {
+    "in64_celeba_test": [15.1539, 99.9333],
+    "in64_imagenet_test__vflip": [67.4732, 87.0667],
+    "in64_inaturalist": [44.4051, 98.2667],
+    "in64_ninco": [47.9324, 96.2667],
+    "in64_openimage_o": [50.0961, 94.7333],
+    "in64_places365": [59.9971, 94.3333],
+    "in64_ssb_hard": [47.8643, 95.2667],
+    "in64_textures": [51.2384, 89.0]
+   },
+   "fmnist": {
+    "g32_fmnist_test__vflip": [92.1784, 33.8],
+    "g32_kmnist_test": [98.5744, 6.9333],
+    "g32_mnist_test": [94.4617, 27.5333],
+    "g32_notmnist": [88.1232, 39.2667],
+    "g32_omniglot_eval": [94.1897, 35.4667],
+    "g32_synth_const": [84.2161, 34.9333],
+    "g32_synth_noise": [90.2533, 83.5333]
+   }
+  }
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "edmc10": {
+  "id_dataset": "CIFAR-10",
+  "kind": "edm",
+  "checkpoint": "edm-cifar10-32x32-uncond-vp.pkl",
+  "checkpoint_source": "EDM (Karras et al., 2022): pretrained unconditional VP model of CIFAR-10, distributed with the EDM code",
+  "train": "cifar10_train",
+  "id_set": "cifar10_test",
+  "noise": {
+   "schedule": "lognormal",
+   "mean": -1.2,
+   "std": 1.2
+  },
+  "batch": 200,
+  "blocks": 34,
+  "first": [
+   "model.enc.8x8_down",
+   11
+  ],
+  "last": [
+   "model.dec.16x16_up",
+   23
+  ],
+  "D": 6656
+ },
+ "l6svhn": {
+  "id_dataset": "SVHN",
+  "kind": "vpsde",
+  "checkpoint": "layer6_svhn_vpsde.pt",
+  "checkpoint_source": "VP-SDE model of SVHN released with Kamkari et al. (2024), 'A geometric explanation of the likelihood OOD detection paradox'",
+  "train": "svhn_train",
+  "id_set": "svhn_test",
+  "noise": {
+   "schedule": "vp",
+   "b0": 0.1,
+   "b1": 20.0
+  },
+  "batch": 200,
+  "blocks": 13,
+  "first": [
+   "down_blocks.1",
+   2
+  ],
+  "last": [
+   "up_blocks.3",
+   11
+  ],
+  "D": 1280
+ },
+ "dpceleba": {
+  "id_dataset": "CelebA",
+  "kind": "iddpm",
+  "checkpoint": "diffpath_celeba32.pt",
+  "checkpoint_source": "iDDPM model of CelebA 32x32 released with DiffPath (Heng et al., 2024)",
+  "train": "celeba_train",
+  "id_set": "celeba_test",
+  "noise": {
+   "schedule": "cosine",
+   "steps": 4000
+  },
+  "batch": 100,
+  "blocks": 33,
+  "first": [
+   "input_blocks.8",
+   9
+  ],
+  "last": [
+   "output_blocks.7",
+   25
+  ],
+  "D": 4608
+ },
+ "in64": {
+  "id_dataset": "ImageNet-64",
+  "kind": "edm2",
+  "checkpoint": "edm2-img64-xs-uncond-2147483-0.100.pkl",
+  "checkpoint_source": "EDM2 (Karras et al., 2024): unconditional EDM2-XS network for ImageNet-64, distributed with the EDM2 code",
+  "train": "in64_imagenet_train10",
+  "id_set": "in64_imagenet_test",
+  "noise": {
+   "schedule": "lognormal",
+   "mean": -0.8,
+   "std": 1.6
+  },
+  "batch": 50,
+  "blocks": 37,
+  "first": [
+   "unet.enc.8x8_down",
+   13
+  ],
+  "last": [
+   "unet.dec.16x16_up",
+   23
+  ],
+  "D": 11008
+ },
+ "fmnist": {
+  "id_dataset": "FashionMNIST",
+  "kind": "own",
+  "checkpoint": "fmnist_s/final.pt",
+  "checkpoint_source": "trained by the authors with train/diffusion.py (preset 's'); the weights are not part of this repository",
+  "train": "g32_fmnist_train",
+  "id_set": "g32_fmnist_test",
+  "noise": {
+   "schedule": "lognormal",
+   "mean": -1.2,
+   "std": 1.2
+  },
+  "batch": 200,
+  "blocks": 29,
+  "first": [
+   "unet.enc.8x8_down",
+   7
+  ],
+  "last": [
+   "unet.dec.16x16_up",
+   22
+  ],
+  "D": 3072
+ }
+}

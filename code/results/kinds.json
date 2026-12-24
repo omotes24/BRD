@@ -1,0 +1,320 @@
+{
+ "0": {
+  "1": {
+   "cifar100_test": {
+    "BRD": 81.8749,
+    "position": 49.8745,
+    "width": 86.7032,
+    "relative width": 0.837632
+   },
+   "jpeg75": {
+    "BRD": 81.9949,
+    "position": 87.3967,
+    "width": 70.5129,
+    "relative width": 0.90686
+   },
+   "stl10": {
+    "BRD": 86.5715,
+    "position": 84.5075,
+    "width": 74.2576,
+    "relative width": 0.880923
+   },
+   "cifar10.1": {
+    "BRD": 58.5256,
+    "position": 49.6117,
+    "width": 60.0632,
+    "relative width": 0.957323
+   }
+  },
+  "4": {
+   "cifar100_test": {
+    "BRD": 87.7401,
+    "position": 64.5993,
+    "width": 87.6515,
+    "relative width": 0.827413
+   },
+   "jpeg75": {
+    "BRD": 62.0397,
+    "position": 75.3925,
+    "width": 56.9043,
+    "relative width": 0.971532
+   },
+   "stl10": {
+    "BRD": 80.5172,
+    "position": 71.6155,
+    "width": 75.4693,
+    "relative width": 0.884163
+   },
+   "cifar10.1": {
+    "BRD": 58.2089,
+    "position": 51.7759,
+    "width": 58.941,
+    "relative width": 0.961505
+   }
+  },
+  "16": {
+   "cifar100_test": {
+    "BRD": 90.674,
+    "position": 70.275,
+    "width": 88.1149,
+    "relative width": 0.842977
+   },
+   "jpeg75": {
+    "BRD": 53.2756,
+    "position": 58.1182,
+    "width": 51.1049,
+    "relative width": 0.994642
+   },
+   "stl10": {
+    "BRD": 67.2784,
+    "position": 62.9423,
+    "width": 64.5474,
+    "relative width": 0.934618
+   },
+   "cifar10.1": {
+    "BRD": 58.6183,
+    "position": 56.3539,
+    "width": 57.9739,
+    "relative width": 0.96986
+   }
+  },
+  "64": {
+   "cifar100_test": {
+    "BRD": 83.6683,
+    "position": 60.0077,
+    "width": 80.066,
+    "relative width": 0.901081
+   },
+   "jpeg75": {
+    "BRD": 51.1023,
+    "position": 49.5585,
+    "width": 51.3335,
+    "relative width": 0.994532
+   },
+   "stl10": {
+    "BRD": 64.4944,
+    "position": 60.0275,
+    "width": 60.4791,
+    "relative width": 0.960494
+   },
+   "cifar10.1": {
+    "BRD": 57.3106,
+    "position": 53.6648,
+    "width": 56.5423,
+    "relative width": 0.978905
+   }
+  }
+ },
+ "1": {
+  "1": {
+   "cifar100_test": {
+    "BRD": 82.9193,
+    "position": 49.8877,
+    "width": 87.4396,
+    "relative width": 0.837868
+   },
+   "jpeg75": {
+    "BRD": 80.2924,
+    "position": 85.4143,
+    "width": 68.6748,
+    "relative width": 0.912593
+   },
+   "stl10": {
+    "BRD": 86.0971,
+    "position": 84.513,
+    "width": 73.4133,
+    "relative width": 0.88893
+   },
+   "cifar10.1": {
+    "BRD": 59.0513,
+    "position": 49.3179,
+    "width": 60.5375,
+    "relative width": 0.957041
+   }
+  },
+  "4": {
+   "cifar100_test": {
+    "BRD": 88.1488,
+    "position": 64.6317,
+    "width": 87.9874,
+    "relative width": 0.832035
+   },
+   "jpeg75": {
+    "BRD": 61.7985,
+    "position": 75.2148,
+    "width": 56.3289,
+    "relative width": 0.970049
+   },
+   "stl10": {
+    "BRD": 80.8139,
+    "position": 72.9333,
+    "width": 75.5115,
+    "relative width": 0.882451
+   },
+   "cifar10.1": {
+    "BRD": 58.2287,
+    "position": 52.5984,
+    "width": 58.5901,
+    "relative width": 0.9651
+   }
+  },
+  "16": {
+   "cifar100_test": {
+    "BRD": 90.6937,
+    "position": 71.1964,
+    "width": 88.2722,
+    "relative width": 0.844125
+   },
+   "jpeg75": {
+    "BRD": 52.7496,
+    "position": 59.3097,
+    "width": 50.1047,
+    "relative width": 0.998984
+   },
+   "stl10": {
+    "BRD": 68.5819,
+    "position": 63.953,
+    "width": 66.0678,
+    "relative width": 0.930966
+   },
+   "cifar10.1": {
+    "BRD": 59.0814,
+    "position": 57.267,
+    "width": 58.2033,
+    "relative width": 0.966088
+   }
+  },
+  "64": {
+   "cifar100_test": {
+    "BRD": 82.6887,
+    "position": 58.4378,
+    "width": 80.0643,
+    "relative width": 0.895514
+   },
+   "jpeg75": {
+    "BRD": 50.7467,
+    "position": 49.2026,
+    "width": 51.007,
+    "relative width": 0.994943
+   },
+   "stl10": {
+    "BRD": 65.2499,
+    "position": 59.3136,
+    "width": 62.0438,
+    "relative width": 0.946766
+   },
+   "cifar10.1": {
+    "BRD": 57.8176,
+    "position": 53.6674,
+    "width": 57.2029,
+    "relative width": 0.970279
+   }
+  }
+ },
+ "2": {
+  "1": {
+   "cifar100_test": {
+    "BRD": 82.037,
+    "position": 50.0911,
+    "width": 86.9653,
+    "relative width": 0.836607
+   },
+   "jpeg75": {
+    "BRD": 81.7722,
+    "position": 84.6745,
+    "width": 71.6567,
+    "relative width": 0.897112
+   },
+   "stl10": {
+    "BRD": 86.5286,
+    "position": 84.4917,
+    "width": 73.9536,
+    "relative width": 0.88519
+   },
+   "cifar10.1": {
+    "BRD": 58.7457,
+    "position": 49.4382,
+    "width": 60.5286,
+    "relative width": 0.958938
+   }
+  },
+  "4": {
+   "cifar100_test": {
+    "BRD": 87.2011,
+    "position": 64.575,
+    "width": 87.5359,
+    "relative width": 0.832722
+   },
+   "jpeg75": {
+    "BRD": 63.0717,
+    "position": 73.4755,
+    "width": 58.5063,
+    "relative width": 0.97257
+   },
+   "stl10": {
+    "BRD": 81.6048,
+    "position": 73.0478,
+    "width": 76.3401,
+    "relative width": 0.880316
+   },
+   "cifar10.1": {
+    "BRD": 58.4505,
+    "position": 52.4665,
+    "width": 59.0147,
+    "relative width": 0.969789
+   }
+  },
+  "16": {
+   "cifar100_test": {
+    "BRD": 90.7086,
+    "position": 70.5093,
+    "width": 88.2635,
+    "relative width": 0.844592
+   },
+   "jpeg75": {
+    "BRD": 52.3097,
+    "position": 58.9243,
+    "width": 49.4925,
+    "relative width": 1.00498
+   },
+   "stl10": {
+    "BRD": 68.877,
+    "position": 62.9661,
+    "width": 66.4221,
+    "relative width": 0.930888
+   },
+   "cifar10.1": {
+    "BRD": 59.6326,
+    "position": 56.7972,
+    "width": 58.8333,
+    "relative width": 0.968902
+   }
+  },
+  "64": {
+   "cifar100_test": {
+    "BRD": 82.8311,
+    "position": 58.611,
+    "width": 79.4352,
+    "relative width": 0.901136
+   },
+   "jpeg75": {
+    "BRD": 50.8445,
+    "position": 49.4064,
+    "width": 51.1396,
+    "relative width": 0.996009
+   },
+   "stl10": {
+    "BRD": 64.0107,
+    "position": 59.6469,
+    "width": 60.276,
+    "relative width": 0.962078
+   },
+   "cifar10.1": {
+    "BRD": 57.7048,
+    "position": 53.2287,
+    "width": 57.2234,
+    "relative width": 0.973964
+   }
+  }
+ }
+}

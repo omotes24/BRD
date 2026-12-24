@@ -1,0 +1,6 @@
+torch>=2.1
+numpy
+scipy
+pillow
+diffusers        # SVHN model; DiT, encoding of latents
+torchvision      # data_prep

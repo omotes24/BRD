@@ -1,0 +1,7 @@
+[
+["c10","cifar10_test",null,"none"],
+["svhn","svhn_test",null,"none"],
+["celeba","celeba_test",null,"none"],
+["c100","cifar100_test",null,"none"],
+["dtd","textures",null,"none"]
+]

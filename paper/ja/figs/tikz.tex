@@ -1,0 +1,7 @@
+% tikz.tex -- packages of the figures; read only where figs/pdf is missing
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,decorations.pathreplacing,shapes.geometric,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepgfplotslibrary{groupplots,fillbetween}
+\pgfplotsset{every axis/.append style={tick label style={font=\figsml}, label style={font=\figlab}, title style={font=\figlab, yshift=-1.2mm}, legend style={font=\figsml, draw=none, fill=none, inner sep=1pt}, axis line style={line width=0.4pt}, tick style={line width=0.4pt, black}, tick align=outside, tick pos=left, axis lines=left, enlarge x limits=false}}
