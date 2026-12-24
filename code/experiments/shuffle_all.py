@@ -25,12 +25,12 @@ patch = (64 if key == "in64" else 32) // a.grid
 cases = {"natural": None, "shuffled": lambda x: jigsaw(x, patch)}
 for case in ("natural", "shuffled") if a.grid == 8 else ("shuffled",):
     get = lambda images, transform="none": read_versions(net, images, versions, transform, cases[case], batch)
-    bank, scores = Bank(*get(take(CONFIG[key]["train"], some_kept(key))), device), {}
+    bank, scores = Bank(get(take(CONFIG[key]["train"], some_kept(key))), device), {}
     for name, images, indices, transform in rows("development", key, 1000):
-        v, tau = get(take(images, indices), transform)
-        scores[name] = bank.score(v, tau)
+        r = get(take(images, indices), transform)
+        scores[name] = bank.score(r)
         for j, b in enumerate(("T", "S16", "S8")):
-            scores[name][f"width {b}"] = tau[:, j].clamp_min(1e-6).log().numpy()
+            scores[name][f"width {b}"] = r.width[:, j].clamp_min(1e-6).log().numpy()
     out[case] = summary(scores, ID_SET[key])
     log(key, case, {k: round(s[0], 1) for k, s in out[case].items()})
     save(out, f"shuffle_all/{key}_{a.grid}.json")

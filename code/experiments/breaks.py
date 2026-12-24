@@ -1,11 +1,13 @@
-"""Other ways of breaking an image (Section 6.7 and two tables of the appendix).
+"""Other ways of breaking an image (Section 6.2 and a table of the appendix).
 
-    python experiments/breaks.py --model edmc10      -> breaks/<model>.json: {break: {'BRD' | 'width': [mean AUROC, mean FPR95],
+    python experiments/breaks.py --model edmc10      -> breaks/<model>.json: {break: {'far' | 'way' | 'BRD' | 'width': [mean AUROC, mean FPR95],
                                                           'relative length': r}}
-    python experiments/breaks.py --summary           the means over the five models, and the rank correlation of the AUROC with r
+    python experiments/breaks.py --summary           the means over the five models, and the rank correlation of 'far' with r
 
-BRD with the width taken from one break alone; r = median length of the break over the training images / median distance of a training image
-to its nearest training image, which needs no other images.  Development images, 10,000 training images, noise seed 0.
+Each break alone: the distance with its widths ('far', the position of x only), the log ratio of the strengths of the training images and of
+those of their broken versions ('way'), the sum of both ('BRD'), and the width ('width').  r = median width over the training images / median
+distance of a training image to its nearest training image, which needs no other images.  Development images, 10,000 training images, noise
+seed 0.
 
 changes of the image                                      changes of the first map of the 8 x 8 stage (S16: of the map that enters it)
     T    rows and columns exchanged                           S16, S8   places shuffled
@@ -80,46 +82,46 @@ def versions_of(net):
     return versions + [(n, None, place, f) for n, (place, f) in of_the_map.items()]
 
 
+def features_of(net, images, versions, transform="none", batch=50):
+    """position of the image [n, D], widths [n, breaks, parts], strengths of all versions [versions, n, blocks]"""
+    v, tau, z = [], [], []
+    for i in range(0, len(images), batch):
+        p, s = net.run(TRANSFORMS[transform](to_tensor(images[i : i + batch], net.device)), versions)
+        v.append(p[0].half().cpu())
+        tau.append(torch.stack([net.apart(p[j], p[0]) for j in range(1, len(versions))], 1).cpu())
+        z.append(s.cpu())
+    return torch.cat(v), torch.cat(tau), torch.cat(z, 1)
+
+
 if a.model:
     device, key = device_of(a.gpu), a.model
     net = reader(key, device, kind=Versions)
     versions, batch = versions_of(net), {"in64": 12, "dpceleba": 25}.get(key, 50)
     names = [v[0] for v in versions[1:]]
-    v, tau = read_versions(net, take(CONFIG[key]["train"], some_kept(key)), versions, batch=batch)
+    of_train = features_of(net, take(CONFIG[key]["train"], some_kept(key)), versions, batch=batch)
     log(key, "training images")
-    bank = Bank(v, tau, device)
-    near = [bank.l2(q).topk(2, 1, largest=False)[0][:, 1].sqrt() for q in v.split(200)]  # the image itself is the first
-    nearest, scores = float(torch.cat(near).median()), {}
-    for name, images, indices, transform in rows("development", key):
-        q, t = read_versions(net, take(images, indices), versions, transform, batch=batch)
-        s, t = {}, t.to(device).clamp_min(1e-6)
-        for i in range(0, len(q), 200):
-            l2 = bank.l2(q[i : i + 200])
-            for j, b in enumerate(names):
-                s.setdefault(f"BRD {b}", []).append(bank.nearest_first(bank.distance(l2, t[i : i + 200], [j])).cpu())
-        scores[name] = {k: torch.cat(x).numpy() for k, x in s.items()}
-        scores[name].update({f"width {b}": t[:, j].log().cpu().numpy() for j, b in enumerate(names)})
-        log(name)
-    result, out = summary(scores, ID_SET[key]), {}
+    of_sets = {n: features_of(net, take(x, i), versions, t, batch) for n, x, i, t in rows("development", key)}
+    log(key, "development images")
+    alone = lambda f, j: Reading(f[0], None, f[1][:, j : j + 1], f[2][0], f[2][j + 1], net.columns)
+    out, nearest = {}, None
     for j, b in enumerate(names):
-        if b == "C" and net.net is not None and key == "fmnist":
+        if b == "C" and key == "fmnist":
             continue  # grey images
-        out[b] = {k: result[f"{k} {b}"][:2] for k in ("BRD", "width")}
-        out[b]["relative length"] = float(tau[:, j].median()) / nearest
+        bank = Bank(alone(of_train, j), device)
+        if nearest is None:
+            train = alone(of_train, j)
+            near = [bank.gap(train[i : i + 200]).topk(2, 1, largest=False)[0][:, 1] for i in range(0, len(train), 200)]
+            nearest = float(torch.cat(near).median())  # the image itself is the first
+        r = summary({n: bank.score(alone(f, j)) for n, f in of_sets.items()}, ID_SET[key])
+        out[b] = {k: r[k][:2] for k in ("far", "way", "BRD", "width")}
+        out[b]["relative length"] = float(alone(of_train, j).width.median()) / nearest
+        log(b, {k: round(x[0], 1) for k, x in out[b].items() if k != "relative length"})
     save(out, f"breaks/{key}.json")
-    print({b: round(r["BRD"][0], 1) for b, r in out.items()})
 if a.summary:
     r = {key: json.load(open(f"{OUT}/breaks/{key}.json")) for key in KEYS}
-    mean = lambda b, k: float(
-        np.mean([r[key][b][k][0] if k != "relative length" else r[key][b][k] for key in KEYS if b in r[key]])
-    )
-    for b in sorted(r[KEYS[0]], key=lambda b: -mean(b, "BRD")):
-        each = "  ".join(f"{r[key][b]['BRD'][0]:5.1f}" if b in r[key] else "    -" for key in KEYS)
-        print(
-            f"{b:5s} BRD {mean(b, 'BRD'):5.1f}  width {mean(b, 'width'):5.1f}  relative length {mean(b, 'relative length'):.2f}   {each}"
-        )
-    of = lambda k: [mean(b, k) for b in KEEP_THE_VALUES]
-    print(
-        "rank correlation over the breaks that keep the values:",
-        round(spearmanr(of("relative length"), of("BRD"))[0], 2),
-    )
+    of = lambda x: x[0] if isinstance(x, list) else x
+    mean = lambda b, k: float(np.mean([of(r[key][b][k]) for key in KEYS if b in r[key]]))
+    for b in sorted(r[KEYS[0]], key=lambda b: -mean(b, "far")):
+        print(f"{b:5s}", "  ".join(f"{k} {mean(b, k):5.2f}" for k in ("far", "way", "BRD", "width", "relative length")))
+    each = [[mean(b, k) for b in KEEP_THE_VALUES] for k in ("relative length", "far")]
+    print("rank correlation over the breaks that keep the values:", round(spearmanr(*each)[0], 2))

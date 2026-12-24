@@ -2,7 +2,7 @@
 
 FashionMNIST (all experiments with FashionMNIST as in-distribution data):
     python train/diffusion.py --data g32_fmnist_train --out fmnist_s --batch 128 --lr 2.5e-4 --warm 0.2 --million 10
-The CIFAR-10 networks of Section 5.3 (Fig. 6 and Fig. A2 of the paper):
+The CIFAR-10 networks of Section 5.3 (Fig. 6 and Fig. A3 of the paper):
     python train/diffusion.py --data cifar10_train --out c000 --batch 128 --lr 2.5e-4 --warm 0.2 --million 10 --snapshots 1,2,4,6,8,10
     ... --out c050 --transposed 0.5        half of the images, drawn anew each time, with rows and columns exchanged
     ... --out j100 --patches 4             the 4 x 4 patches of every image in a new random order each time

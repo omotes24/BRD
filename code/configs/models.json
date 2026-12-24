@@ -21,7 +21,12 @@
    "model.dec.16x16_up",
    23
   ],
-  "D": 6656
+  "columns": [
+   1280,
+   1280,
+   1792,
+   1792
+  ]
  },
  "l6svhn": {
   "id_dataset": "SVHN",
@@ -35,7 +40,7 @@
    "b0": 0.1,
    "b1": 20.0
   },
-  "batch": 200,
+  "batch": 400,
   "blocks": 13,
   "first": [
    "down_blocks.1",
@@ -45,7 +50,12 @@
    "up_blocks.3",
    11
   ],
-  "D": 1280
+  "columns": [
+   128,
+   128,
+   256,
+   256
+  ]
  },
  "dpceleba": {
   "id_dataset": "CelebA",
@@ -58,7 +68,7 @@
    "schedule": "cosine",
    "steps": 4000
   },
-  "batch": 100,
+  "batch": 200,
   "blocks": 33,
   "first": [
    "input_blocks.8",
@@ -68,7 +78,12 @@
    "output_blocks.7",
    25
   ],
-  "D": 4608
+  "columns": [
+   1024,
+   1024,
+   1024,
+   1024
+  ]
  },
  "in64": {
   "id_dataset": "ImageNet-64",
@@ -82,7 +97,7 @@
    "mean": -0.8,
    "std": 1.6
   },
-  "batch": 50,
+  "batch": 100,
   "blocks": 37,
   "first": [
    "unet.enc.8x8_down",
@@ -92,7 +107,12 @@
    "unet.dec.16x16_up",
    23
   ],
-  "D": 11008
+  "columns": [
+   1920,
+   1920,
+   3072,
+   3072
+  ]
  },
  "fmnist": {
   "id_dataset": "FashionMNIST",
@@ -106,7 +126,7 @@
    "mean": -1.2,
    "std": 1.2
   },
-  "batch": 200,
+  "batch": 400,
   "blocks": 29,
   "first": [
    "unet.enc.8x8_down",
@@ -116,6 +136,11 @@
    "unet.dec.16x16_up",
    22
   ],
-  "D": 3072
+  "columns": [
+   576,
+   576,
+   768,
+   768
+  ]
  }
 }

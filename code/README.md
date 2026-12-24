@@ -4,8 +4,8 @@ Code of the paper "BRD: 画像の振れ幅を物差しにする生成モデル�
 
 ```
 brd/                the detector
-  network.py          one pass of a frozen network -> position v(x) and widths tau_B(x)           (Section 3)
-  score.py            hyperbolic distance, score S(x), AUROC, FPR95                               (Section 4)
+  network.py          one pass of a frozen network -> positions, widths and strengths of an image     (Section 3)
+  score.py            hyperbolic distance, log densities, the score S(x), AUROC, FPR95                 (Section 4)
   models.py           the five generative models as denoisers D(y, sigma)
   data.py             configurations, noise level, image arrays and lists
 scripts/            extract.py -> score.py -> evaluate.py: the main comparison
@@ -21,11 +21,19 @@ results/            the numbers of the paper; tables.py prints its tables from t
 
 ## The detector
 
-For an image x, the network runs once on x + sigma eps, with one noise image eps for all images, together with three broken versions of the image: rows and columns exchanged at the input (T), the places of the feature map shuffled at the entrance of the 8 x 8 stage (S16) and after its first block (S8). Every channel of the blocks from the first one at 8 x 8 to the first decoder block at 16 x 16 gives two numbers, u = arsinh(m / p) and w = log sqrt(m^2 + p^2), with m its mean over the map and p its largest deviation from m. All u and w form the position v(x). The width of the image for a break B is tau_B(x) = |v(x) - v_B(x)|. The distance of two images is
+For an image x, the network runs once on x + sigma eps, with one noise image eps for all images. In the same batch go three broken versions of the image: rows and columns exchanged at the input (T), and the places of the feature map shuffled at the entrance of the 8 x 8 stage (S16) and after its first block (S8). The broken versions stop at the end of the 8 x 8 stage; the image alone goes on to the first decoder block at 16 x 16.
 
-    cosh rho_B(x, x') = 1 + (|v - v'|^2 + (tau - tau')^2) / (2 tau tau'),        rho^2 = mean over the three breaks of rho_B^2,
+**Position and width.** Every channel of the 8 x 8 stage gives two numbers, u = arsinh(m / p) and w = log sqrt(m^2 + p^2), with m its mean over the map and p its largest deviation from m. They form the position v(x), in four parts: u and w of the encoder, u and w of the decoder. The width of a part for a break B is tau_B(x) = |v(x) - v_B(x)|, the length by which the break moves it.
 
-and the score is S(x) = - sum_k w_k rho_(k)(x), with rho_(k) the distance to the k-th nearest training image and w_k proportional to 1/k. Larger means more in-distribution. Nothing is trained, and no out-of-distribution image is used.
+**How far.** For one part and one break, the distance of two images is
+
+    cosh rho_B(x, x') = 1 + (|v - v'|^2 + (tau - tau')^2) / (2 tau tau'),
+
+and rho^2 is the mean of rho_B^2 over the parts, the breaks, and the two images x and T(x). With rho_(k) the distance to the k-th nearest training image and w_k proportional to 1/k, rhobar(x) = sum_k w_k rho_(k)(x). The number of training images within the distance rho grows like exp(d rho); d is read off the training images. So - d rhobar(x) is a log density.
+
+**Which side.** z(x) holds the mean of log p of every block of the pass. L(x) is the log ratio of two normal densities with one covariance: that of the training images, and that of the training images with rows and columns exchanged.
+
+The score is S(x) = - d rhobar(x) + L(x). Larger means more in-distribution. Nothing is trained, no coefficient is set by hand, and no out-of-distribution image is used.
 
 ```python
 import torch
@@ -33,11 +41,10 @@ from brd import data
 from brd.score import Bank
 
 device = torch.device("cuda")
-net = data.reader("edmc10", device)                                    # the CIFAR-10 model
-train = data.kept(50000)                                               # training images that are kept
-bank = Bank(*data.read(net, "cifar10_train", train), device)           # their positions and widths
-v, tau = data.read_images(net, images)                                 # images: uint8 [n, 32, 32, 3]
-score = bank.score(v, tau)["BRD"]                                      # larger = more in-distribution
+net = data.reader("edmc10", device)                                    # the CIFAR-10 model; compiled=True: faster, after a minute or two
+training = data.read(net, "cifar10_train", data.kept(50000), training=True)   # what is kept of the training images
+bank = Bank(training, device)
+score = bank.score(data.read_images(net, images))["BRD"]               # images: uint8 [n, 32, 32, 3]; larger = more in-distribution
 ```
 
 For another network, pass a denoiser `den(y, sigma)`, the module that holds its blocks, two sample images and sigma to `brd.network.Reader`. Its blocks are found by their names (`BLOCK_NAMES` in `network.py`).
@@ -105,58 +112,48 @@ python scripts/evaluate.py --split evaluation --json main.json \
   --also $BRD_ROOT/runs/scores_cfs/evaluation=
 ```
 
-`main.json` has AUROC, FPR95 and 95 % intervals of every pair, every data set and the mean of the five, for BRD, its parts, and CFS. The average is over the noise seeds 0, 1 and 2.
+`main.json` has AUROC, FPR95 and 95 % intervals of every pair, every data set and the mean of the five, for BRD, its two terms, its variants, and CFS. The average is over the noise seeds 0, 1 and 2. The form of BRD was fixed on the training images and the images of `development`, then the images of `evaluation` were scored once.
+
+`extract.py` compiles the blocks of the network (`torch.compile`), which takes a minute or two at its start and gives the same numbers up to rounding; `--plain` leaves it out.
 
 ## The other experiments
 
 | script | content | in the paper | results |
 |---|---|---|---|
-| `arrangement.py` | patches in other places; the two lengths of Proposition 1 | Figs. 1b and 5, Sec. 5.2 | `arrangement.json` |
+| `arrangement.py` | patches in other places; the two lengths of Proposition 1; the side on which the image then lies | Figs. 1b and 5, Sec. 5.2 | `arrangement.json` |
+| `strength.py` | strength of every block, for broken images and for other images | Fig. 7, Sec. 5.4 | `strength.json` |
+| `growth.py` | growth of the distance with the rank; relation of the two terms | Fig. A1 | `growth.json` |
 | `classes.py` | classes of CIFAR-100, similarity measured by DINOv2, digits of SVHN | Fig. 4, Secs. 5.1 and 7 | `classes.json`, `similarity.json`, `digits.json` |
 | `shuffle_all.py` | all images with shuffled patches | Sec. 5.2, Table A5 | `shuffle_all.json` |
 | `image_statistics.py` | exchanged models; contrast, code length and other statistics | Secs. 5.1 and 5.2, Tables A4 and A6 | `image_statistics.json` |
-| `learning.py` | networks read while they learn, with and without the arrangement | Figs. 6 and A2, Sec. 5.3 | `learning.json` |
+| `learning.py` | networks read while they learn, with and without the arrangement | Figs. 6 and A3, Secs. 5.3 and 5.4 | `learning.json` |
 | `rulers.py` | the same positions with other rulers | Table 1 | `rulers.json` |
-| `shared_benchmark.py` | one model for three in-distribution data sets | Sec. 6.3, Table A2 | `shared_benchmark.json` |
-| `../other_models/run.py`, `cfs.py`, `vae_bound.py` | other generative models | Table 3, Tables A9 and A10 | `other_models.json` |
-| `kinds.py` | kind, source and storage as the noise grows | Fig. 7 | `kinds.json` |
+| `breaks.py` | seventeen ways to break an image | Sec. 6.2, Table A14 | `breaks.json` |
+| `shared_benchmark.py` | one model for three in-distribution data sets | Sec. 7, Table A2 | `shared_benchmark.json` |
+| `../other_models/run.py`, `cfs.py`, `vae_bound.py` | other generative models | Table 3, Tables A10 and A11 | `other_models.json` |
+| `kinds.py` | kind, source and storage as the noise grows | Fig. 8 | `kinds.json` |
 | `storage.py` | traces of JPEG and of small files | Fig. 2, Sec. 6.5, Table A7 | `storage.json` |
-| `noise.py` | 16 times the noise of the rule | Sec. 6.5, Tables A3 and A17 | `noise_x16.json` |
-| `processed.py` | CIFAR-10-C, CIFAR-10.1, STL-10 | Table A14 | `processed.json` |
-| `contamination.py` | out-of-distribution images among the training images that are kept | Table 4 | `contamination.json` |
-| `breaks.py` | seventeen ways to break an image | Sec. 6.7, Table A13 | `breaks.json` |
-| `choices.py` | other numbers of a channel, distances, blocks | Sec. 6.7, Table A11 | `choices.json` |
-| `settings.py` | noise level, stage | Tables A16 and A18 | `settings.json` |
-| `train_images.py` | number of training images | Table A12 | `train_images.json` |
+| `noise.py` | 16 times the noise of the rule | Sec. 6.5, Tables A3 and A18 | `noise_x16.json` |
+| `processed.py` | CIFAR-10-C, CIFAR-10.1, STL-10 | Table A15 | `processed.json` |
+| `contamination.py` | out-of-distribution images among the training images that are kept | Sec. 6.6, Table A8 | `contamination.json` |
+| `choices.py` | every choice of BRD, replaced one at a time | Sec. 4.4, Table A12 | `choices.json` |
+| `settings.py` | noise level, stage | Tables A17 and A19 | `settings.json` |
+| `train_images.py` | number of training images | Table A13 | `train_images.json` |
 | `dinov2.py` | a network that has seen every kind of image | Sec. 7 | `dinov2.json` |
 | `time_per_image.py` | milliseconds per image | Table 2 | `time_per_image.json` |
 
-Every script says at its top how it is called, what it needs and what it writes. The 20 pairs of Table A15 come from the main scripts with `--split unused_sets --models edmc10,l6svhn,dpceleba,in64` (`unused_sets.json`).
+Every script says at its top how it is called, what it needs and what it writes. The 20 pairs of Table A16 come from the main scripts with `--split unused_sets --models edmc10,l6svhn,dpceleba,in64` (`unused_sets.json`).
 
-`python results/tables.py` prints the tables of the paper from `results/`; `python results/tables.py main rulers` prints some of them. The values of the eight slower detectors, for every pair, are in `results/comparison_500.json`.
+`python results/collect.py` gathers what the scripts have written under `$BRD_ROOT/runs` into the files of `results/`. `python results/tables.py` prints the tables of the paper from them; `python results/tables.py main rulers` prints some of them. The values of the eight slower detectors, for every pair, are in `results/comparison_500.json`.
 
-## Agreement with the code behind the paper
+## Where the numbers come from
 
-The scripts were written anew from the ones that produced the numbers of the paper. They were run again on the same images, and their output was compared with the stored output (noise seed 0, unless others are named):
+Everything about BRD in `results/` was written by the scripts of this folder. The images were read before the maps of a compiled network were laid out with the channels last (`Reader.layout` in `network.py`), which is faster; on the development images of the five models both give the same AUROC to 0.001. The times of `edmc10`, `l6svhn` and `dpceleba` were measured with the code as it is here, those of `in64` and `fmnist` before this change.
 
-| run again | on | largest difference (AUROC in points) |
-|---|---|---|
-| positions and widths of the 18 networks | the first images of training and evaluation sets | widths 0.13 %; positions 0.05 |
-| `extract.py`, `score.py` | all evaluation images, five models | mean AUROC 0.001 |
-| `cfs.py` | the same | mean AUROC 0.2; the noise images of CFS are drawn in another order here |
-| `evaluate.py` | the stored scores of the seeds 0, 1, 2 | none: Tables 2 and A19 with their intervals |
-| `rulers.py` | five models | mean AUROC 0.005; 0.9 for another image's width, since the other images are drawn anew |
-| `contamination.py` | five models | 0.006 |
-| `classes.py`, `image_statistics.py`, `train_images.py`, `kinds.py` (1 and 16 times the noise), `dinov2.py` | as in the paper | 0.012 |
-| `processed.py` | as in the paper | 0.005; 0.2 for the two sets with noise added, which is drawn anew |
-| `storage.py` | 30 images of every set (`--prepare`); the rule's noise (`--same`); `--example`, `--inside`, `--cifar10` | none for the images; 0.007 |
-| `shared_benchmark.py` | the CIFAR-10 model | 0.001 |
-| `noise.py` | ImageNet-64 with the images from other sources, FashionMNIST; seeds 0, 1, 2 | 0.002 |
-| `settings.py`, `shuffle_all.py`, `arrangement.py`, `choices.py`, `breaks.py` | FashionMNIST | 0.006 |
-| `learning.py` | the network `c000` before and after learning | 0.005 |
-| `other_models/run.py`, `vae_bound.py` | flow matching and VAE of FashionMNIST, seeds 0, 1, 2; U-ViT with 10,000 training images | 0.0005 |
-| `prep_64.py`, `prep_256.py`, `prep_latents.py` | 40 files of each set of `prep_64.py`; NINCO at 256 x 256; latents of 24 training images | none; latents 0.0001 |
+Not from these scripts, but from those that they were rewritten from:
 
-These are the values of BRD and its parts, for every pair where no mean is named. One value of `contamination.py` is an exception: with the width of the training image alone, notMNIST differs by 1.2. Of its 2,000 evaluated images, 28 are equal to one of the 500 images mixed in, since the data set holds equal images, and the logarithm of a distance of zero is decided by rounding.
+- CFS and CFS-kNN in `main.json`, `unused_sets.json`, `noise_x16.json` and `other_models.json`, and the likelihood bound of the VAEs. `cfs.py`, run again on all evaluation images, gives a mean AUROC that differs by 0.2 at most, since the noise images of CFS are drawn in another order here.
+- The eight slower detectors in `comparison_500.json`. The scripts of `prior_detectors/slower/` were only run briefly in this form.
+- The image arrays. `prep_64.py`, `prep_256.py` and `prep_latents.py` give the same images again (40 files of each set, latents of 24 images); the other scripts of `data_prep/` were not run in this form.
 
-Run only briefly: the training scripts and `prior_detectors/slower/`. Not run in this form: the other scripts of `data_prep/`, and `other_models/run.py` over all images of ADM, EDM2 and DiT.
+The training scripts were only run briefly in this form; the networks are those of the paper, trained with the scripts that they were rewritten from.

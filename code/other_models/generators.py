@@ -1,6 +1,6 @@
-"""The other generative models of the paper (Section 6.4), each as a reader of positions and widths.
+"""The other generative models of the paper (Section 6.4), each as a reader of images.
 
-    net = load(name, device);  v, tau = net(x)
+    net = load(name, device);  reading = net(x)          (brd/network.py)
 
 name            model                                                         files, third-party code (not included)
 --------------  ------------------------------------------------------------  --------------------------------------------------
@@ -16,7 +16,8 @@ Checkpoints: $BRD_ROOT/ckpt/<file>; for our networks $BRD_ROOT/ckpt/fm_<data>/fi
 
 Convolutional networks are read as in the main experiments (brd/network.py).  The transformers have one resolution: all blocks are read.
 Their blocks do not know the places of the tokens, except through the position code that is added at the entrance: the places are broken by
-shuffling the patches against this code (break S); so there are two breaks, T and S.
+shuffling the patches against this code (break S); so there are two breaks, T and S.  U-ViT has skip connections like a U-Net, so its blocks
+have two sides; DiT has none: its position has two parts, u and w.
 """
 
 import math
@@ -30,7 +31,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from brd import data
 from brd.data import CKPT
 from brd.models import load_edm2, third_party
-from brd.network import Reader, Stop, coordinates, output, shared_noise
+from brd.network import Reader, Reading, Stop, coordinates, mean_and_peak, output, shared_noise
 
 SETS = ("cifar10", "svhn", "celeba", "fashionmnist")
 TRAIN = dict(zip(SETS, ("cifar10_train", "svhn_train", "celeba_train", "g32_fmnist_train")))
@@ -96,48 +97,54 @@ def load_adm(file, device, fp16=True):
 
 
 class TokenReader:
-    """Reader for a transformer: v [n, D] and tau [n, 2] in the order T, S; three passes per image"""
+    """Reader for a transformer: three passes per image, the breaks in the order T, S"""
 
-    def __init__(self, run, blocks, get_code, set_code, extra, sigma, device, seed=0):
-        """run(y, sigma): a pass; blocks: modules whose outputs are tokens [n, extra + patches, C]; the position code: get_code, set_code"""
+    def __init__(self, run, sides, get_code, set_code, extra, sigma, device, seed=0):
+        """run(y, sigma): a pass; sides: lists of blocks whose outputs are tokens [n, extra + patches, C], every side with parts of its own;
+        the position code: get_code, set_code"""
         self.run, self.get_code, self.set_code, self.extra = run, get_code, set_code, extra
-        self.sigma, self.device, self.seed, self.v = sigma, device, seed, []
-        self.first, self.last, self.names = 0, len(blocks) - 1, [f"block {i + 1}" for i in range(len(blocks))]
-        for i, block in enumerate(blocks):
-            block.register_forward_hook(self._after(i))
+        self.sigma, self.device, self.seed = sigma, device, seed
+        self.sides, self.last = len(sides), sum(len(s) for s in sides) - 1
+        for i, (h, block) in enumerate((h, block) for h, side in enumerate(sides) for block in side):
+            block.register_forward_hook(self._after(i, h))
 
-    def _after(self, i):
+    def _after(self, i, side):
         def hook(module, inputs, out):
-            tokens = output(out)[:, self.extra :]
-            self.v.append(torch.cat(coordinates(tokens.transpose(1, 2)[..., None]), 1))
+            m, p = mean_and_peak(output(out)[:, self.extra :].transpose(1, 2)[..., None])
+            self.z.append(p.log().mean(1))
+            for part, c in enumerate(coordinates(m, p), 2 * side):
+                self.v[part].append(c)
             if i == self.last:
                 raise Stop()
 
         return hook
 
     def one_pass(self, y):
-        self.v = []
+        """the parts of the position, and the strengths"""
+        self.v, self.z = [[] for _ in range(2 * self.sides)], []
         try:
             self.run(y, self.sigma)
         except Stop:
             pass
-        return torch.cat(self.v, 1)
+        return [torch.cat(c, 1) for c in self.v], torch.stack(self.z, 1)
 
     @torch.no_grad()
-    def __call__(self, x):
+    def __call__(self, x, training=False):
         eps = self.sigma * shared_noise(x.shape[1:], self.seed, self.device)
-        v, turned = self.one_pass(x + eps), self.one_pass(x.transpose(2, 3) + eps)
+        (v, z), (turned, z_T) = self.one_pass(x + eps), self.one_pass(x.transpose(2, 3) + eps)
         code = self.get_code().clone()
         order = torch.from_numpy(np.random.RandomState(self.seed).permutation(code.shape[1] - self.extra)).to(
             self.device
         )
         self.set_code(torch.cat([code[:, : self.extra], code[:, self.extra :][:, order]], 1).contiguous())
         try:
-            shuffled = self.one_pass(x + eps)
+            shuffled, _ = self.one_pass(x + eps)
         finally:
             self.set_code(code)
-        self.D = v.shape[1]
-        return v, torch.stack([(v - turned).norm(dim=1), (v - shuffled).norm(dim=1)], 1)
+        tau = [torch.stack([(p - q).norm(dim=1) for p, q in zip(v, broken)], 1) for broken in (turned, shuffled)]
+        self.columns = [c.shape[1] for c in v]
+        self.D = sum(self.columns)
+        return Reading(torch.cat(v, 1), torch.cat(turned, 1), torch.stack(tau, 1), z, z_T, self.columns)
 
 
 def dit(device, fp16=True):
@@ -215,14 +222,12 @@ def load(name, device, seed=0):
     if name == "dit":
         run, net, levels = dit(device)
         get, put = lambda: net.pos_embed.pos_embed, lambda c: setattr(net.pos_embed, "pos_embed", c)
-        return TokenReader(run, net.transformer_blocks, get, put, 0, float(levels[0]), device, seed)
+        return TokenReader(run, [net.transformer_blocks], get, put, 0, float(levels[0]), device, seed)
     if name == "uvit":
         run, net = uvit(device)
         get, put = lambda: net.pos_embed.data, lambda c: setattr(net.pos_embed, "data", c)
-        blocks, sigma = [*net.in_blocks, net.mid_block, *net.out_blocks], data.noise_level(
-            dict(schedule="vp", b0=0.1, b1=20.0)
-        )
-        return TokenReader(run, blocks, get, put, 1, sigma, device, seed)
+        sides = [[*net.in_blocks], [net.mid_block, *net.out_blocks]]  # before and after the skip connections turn back
+        return TokenReader(run, sides, get, put, 1, data.noise_level(dict(schedule="vp", b0=0.1, b1=20.0)), device, seed)
     den, net, sigma = convolutional(name, device)
     reader = Reader(den, net, tensor(data.array(MODELS[name][0])[:2], device), sigma, seed)
     reader.noise = sigma > 0

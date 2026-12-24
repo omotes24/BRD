@@ -10,7 +10,8 @@ images, and noise seed 0.  --digits: the mean of the AUROC over the noise seeds,
 arrays cifar100_test_y and svhn_test_y.
 
 Similarity of an image to the training images: mean cosine similarity to its 10 nearest training images in the features (class token) of
-DINOv2 ViT-B/14, images enlarged to 224 x 224.  The intervals come from drawing the 100 classes anew.
+DINOv2 ViT-B/14, images enlarged to 224 x 224.  The intervals come from drawing the 100 classes anew.  'auroc': CIFAR-100 against the test
+images of CIFAR-10, by the scores of BRD and by this similarity.
 """
 
 import argparse
@@ -43,10 +44,10 @@ def cifar100_scores():
     key = "edmc10"
     net = reader(key, device, sigma=a.noise * sigma_of(key))
     if a.noise == 1:
-        bank = stored_bank(0, key, device)
+        bank = Bank(stored("bank", 0, key, "bank"), device)
     else:
-        bank = Bank(*read_images(net, take(CONFIG[key]["train"], some_kept(key))), device)
-    return [bank.score(*read_images(net, np.asarray(array(n)))) for n in ("cifar10_test", "cifar100_test")]
+        bank = Bank(read_images(net, take(CONFIG[key]["train"], some_kept(key)), training=True), device)
+    return [bank.score(read_images(net, np.asarray(array(n)))) for n in ("cifar10_test", "cifar100_test")]
 
 
 @torch.no_grad()
@@ -80,8 +81,8 @@ if a.classes:
     print("longest", longest[:10], "\nshortest", longest[:-11:-1])
 if a.similarity:
     train = dinov2(array("cifar10_train"))
-    f = dinov2(array("cifar100_test"))
-    similar = torch.cat([(q @ train.T).topk(10, 1)[0].mean(1) for q in f.split(1000)]).cpu().numpy()
+    similarity = lambda n: torch.cat([(q @ train.T).topk(10, 1)[0].mean(1) for q in dinov2(array(n)).split(1000)]).cpu().numpy()
+    similar = similarity("cifar100_test")
     of_class, draw, resampled = medians(similar), np.random.RandomState(0), []
     of_score = {k: medians(s[k]) for k in ("width", "position", "BRD")}
     for _ in range(2000):
@@ -92,7 +93,7 @@ if a.similarity:
     out = dict(
         classes={k: float(spearmanr(m, of_class)[0]) for k, m in of_score.items()},
         interval=dict(zip(("width", "position", "difference"), low_high)),
-        auroc={k: auroc(s_id[k], s[k]) for k in s},
+        auroc={**{k: auroc(s_id[k], s[k]) for k in s}, "similarity": auroc(similarity("cifar10_test"), similar)},
     )
     save(out, "similarity.json" if a.noise == 1 else f"similarity_x{a.noise:g}.json")
     log(out)

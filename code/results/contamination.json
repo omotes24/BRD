@@ -2,265 +2,373 @@
  "edmc10": {
   "0.05": {
    "clean": {
-    "celeba_test": {
-     "BRD": 93.5141,
-     "position": 58.6496,
-     "of the input": 94.2262,
-     "of the training image": 90.0663,
-     "CFS-kNN": 69.1672
-    },
     "cifar100_test": {
-     "BRD": 81.5566,
-     "position": 48.8158,
-     "of the input": 82.815,
-     "of the training image": 79.5079,
-     "CFS-kNN": 71.0483
-    },
-    "imagenet32_val": {
-     "BRD": 97.0891,
-     "position": 86.6654,
-     "of the input": 96.6531,
-     "of the training image": 97.2051,
-     "CFS-kNN": 88.6209
-    },
-    "imagenet_fix": {
-     "BRD": 99.2591,
-     "position": 88.5996,
-     "of the input": 99.1461,
-     "of the training image": 99.1269,
-     "CFS-kNN": 85.978
-    },
-    "lsun_fix": {
-     "BRD": 99.5576,
-     "position": 88.383,
-     "of the input": 99.5267,
-     "of the training image": 99.4176,
-     "CFS-kNN": 76.5539
-    },
-    "places365_val": {
-     "BRD": 98.7555,
-     "position": 88.8638,
-     "of the input": 98.6195,
-     "of the training image": 98.7598,
-     "CFS-kNN": 78.1523
+     "BRD": 87.12085,
+     "far": 78.2258,
+     "way": 89.76469999999999,
+     "position": 45.635325,
+     "width": 83.04175000000001,
+     "of the input": 77.3614125,
+     "of the training image": 70.906225,
+     "CFS-kNN": 71.0843
     },
     "svhn_test": {
-     "BRD": 98.7368,
-     "position": 96.1519,
-     "of the input": 98.7095,
-     "of the training image": 98.6303,
-     "CFS-kNN": 99.0687
+     "BRD": 99.43260000000001,
+     "far": 99.5194625,
+     "way": 96.20935,
+     "position": 95.896675,
+     "width": 95.1401625,
+     "of the input": 98.241275,
+     "of the training image": 97.328425,
+     "CFS-kNN": 99.0706
+    },
+    "celeba_test": {
+     "BRD": 93.1773,
+     "far": 89.57792500000001,
+     "way": 91.94615,
+     "position": 59.9294,
+     "width": 93.60730000000001,
+     "of the input": 93.350725,
+     "of the training image": 85.7804125,
+     "CFS-kNN": 69.39885
     },
     "textures": {
-     "BRD": 99.8372,
-     "position": 97.8943,
-     "of the input": 99.7876,
-     "of the training image": 99.8683,
-     "CFS-kNN": 96.9174
+     "BRD": 99.83505000000001,
+     "far": 99.8913,
+     "way": 98.66392499999999,
+     "position": 96.534025,
+     "width": 98.890575,
+     "of the input": 99.822,
+     "of the training image": 99.836,
+     "CFS-kNN": 96.916225
     },
     "tin_val": {
-     "BRD": 97.3668,
-     "position": 75.3701,
-     "of the input": 97.7418,
-     "of the training image": 95.1144,
-     "CFS-kNN": 76.2398
+     "BRD": 97.031075,
+     "far": 98.0505,
+     "way": 91.349525,
+     "position": 71.53371250000001,
+     "width": 97.122575,
+     "of the input": 98.0079,
+     "of the training image": 91.673425,
+     "CFS-kNN": 76.5171375
+    },
+    "lsun_fix": {
+     "BRD": 99.20495,
+     "far": 99.1765,
+     "way": 97.15065,
+     "position": 80.6079375,
+     "width": 99.082125,
+     "of the input": 99.543425,
+     "of the training image": 99.100425,
+     "CFS-kNN": 76.611225
+    },
+    "imagenet_fix": {
+     "BRD": 98.9939,
+     "far": 98.988175,
+     "way": 96.287675,
+     "position": 83.5483375,
+     "width": 98.42405,
+     "of the input": 99.2539,
+     "of the training image": 98.828675,
+     "CFS-kNN": 85.9856125
+    },
+    "imagenet32_val": {
+     "BRD": 96.15875,
+     "far": 97.14405000000001,
+     "way": 90.9304,
+     "position": 81.9698875,
+     "width": 95.597525,
+     "of the input": 97.36895,
+     "of the training image": 97.53462499999999,
+     "CFS-kNN": 88.659875
+    },
+    "places365_val": {
+     "BRD": 98.0828,
+     "far": 98.35815,
+     "way": 95.259175,
+     "position": 82.43785,
+     "width": 97.99974999999999,
+     "of the input": 98.9425,
+     "of the training image": 98.765625,
+     "CFS-kNN": 78.3174375
     }
    },
    "mixed": {
-    "celeba_test": {
-     "BRD": 71.8672,
-     "position": 1.7499,
-     "of the input": 72.2474,
-     "of the training image": 68.7931,
-     "CFS-kNN": 16.4052
-    },
     "cifar100_test": {
-     "BRD": 80.747,
-     "position": 42.5344,
-     "of the input": 81.9353,
-     "of the training image": 78.8986,
-     "CFS-kNN": 69.0237
-    },
-    "imagenet32_val": {
-     "BRD": 96.781,
-     "position": 60.3124,
-     "of the input": 95.9731,
-     "of the training image": 97.0952,
-     "CFS-kNN": 76.6677
-    },
-    "imagenet_fix": {
-     "BRD": 99.0653,
-     "position": 54.66,
-     "of the input": 98.6394,
-     "of the training image": 99.0934,
-     "CFS-kNN": 78.9637
-    },
-    "lsun_fix": {
-     "BRD": 99.14,
-     "position": 25.8018,
-     "of the input": 98.652,
-     "of the training image": 99.3064,
-     "CFS-kNN": 41.0296
-    },
-    "places365_val": {
-     "BRD": 98.4894,
-     "position": 44.817,
-     "of the input": 98.0201,
-     "of the training image": 98.6944,
-     "CFS-kNN": 58.9435
+     "BRD": 85.957,
+     "far": 77.89025000000001,
+     "way": 89.242675,
+     "position": 40.680225,
+     "width": 83.04175000000001,
+     "of the input": 76.3393875,
+     "of the training image": 70.1583,
+     "CFS-kNN": 69.05527500000001
     },
     "svhn_test": {
-     "BRD": 96.953,
-     "position": 44.1927,
-     "of the input": 95.9305,
-     "of the training image": 98.1561,
-     "CFS-kNN": 27.3466
+     "BRD": 95.26485,
+     "far": 98.4387,
+     "way": 70.538325,
+     "position": 45.023275,
+     "width": 95.1401625,
+     "of the input": 93.961975,
+     "of the training image": 95.87932500000001,
+     "CFS-kNN": 27.2997375
+    },
+    "celeba_test": {
+     "BRD": 73.091275,
+     "far": 57.640012500000005,
+     "way": 83.76245,
+     "position": 2.256275,
+     "width": 93.60730000000001,
+     "of the input": 67.306625,
+     "of the training image": 59.79025,
+     "CFS-kNN": 16.205225000000002
     },
     "textures": {
-     "BRD": 99.8088,
-     "position": 82.3142,
-     "of the input": 99.6418,
-     "of the training image": 99.8071,
-     "CFS-kNN": 90.2037
+     "BRD": 99.695725,
+     "far": 99.8758,
+     "way": 84.89987500000001,
+     "position": 79.728475,
+     "width": 98.890575,
+     "of the input": 99.63832500000001,
+     "of the training image": 99.76025,
+     "CFS-kNN": 90.185525
     },
     "tin_val": {
-     "BRD": 94.9868,
-     "position": 14.9153,
-     "of the input": 93.8723,
-     "of the training image": 94.4111,
-     "CFS-kNN": 54.3785
+     "BRD": 93.345025,
+     "far": 94.36909999999999,
+     "way": 85.358725,
+     "position": 13.3558,
+     "width": 97.122575,
+     "of the input": 92.10135000000001,
+     "of the training image": 90.10435,
+     "CFS-kNN": 54.6456
+    },
+    "lsun_fix": {
+     "BRD": 97.91505000000001,
+     "far": 98.4449,
+     "way": 88.844775,
+     "position": 23.12515,
+     "width": 99.082125,
+     "of the input": 98.5765875,
+     "of the training image": 98.89445,
+     "CFS-kNN": 41.2418
+    },
+    "imagenet_fix": {
+     "BRD": 98.52445,
+     "far": 98.7628,
+     "way": 90.89585,
+     "position": 50.744625,
+     "width": 98.42405,
+     "of the input": 98.737925,
+     "of the training image": 98.765275,
+     "CFS-kNN": 79.05646250000001
+    },
+    "imagenet32_val": {
+     "BRD": 93.73949999999999,
+     "far": 96.79027500000001,
+     "way": 79.03457499999999,
+     "position": 55.520675,
+     "width": 95.597525,
+     "of the input": 96.66550000000001,
+     "of the training image": 97.39862500000001,
+     "CFS-kNN": 76.715275
+    },
+    "places365_val": {
+     "BRD": 97.22235,
+     "far": 97.94403750000001,
+     "way": 89.048025,
+     "position": 40.2437,
+     "width": 97.99974999999999,
+     "of the input": 98.294125,
+     "of the training image": 98.67580000000001,
+     "CFS-kNN": 59.025312500000005
     }
    }
   },
   "0.1": {
    "clean": {
-    "celeba_test": {
-     "BRD": 93.3411,
-     "position": 56.4716,
-     "of the input": 94.162,
-     "of the training image": 88.9232,
-     "CFS-kNN": 65.5411
-    },
     "cifar100_test": {
-     "BRD": 81.1248,
-     "position": 47.1866,
-     "of the input": 82.5525,
-     "of the training image": 78.2932,
-     "CFS-kNN": 69.2387
-    },
-    "imagenet32_val": {
-     "BRD": 97.1115,
-     "position": 85.5722,
-     "of the input": 96.6667,
-     "of the training image": 97.2022,
-     "CFS-kNN": 87.9112
-    },
-    "imagenet_fix": {
-     "BRD": 99.2385,
-     "position": 87.2986,
-     "of the input": 99.1172,
-     "of the training image": 99.0763,
-     "CFS-kNN": 84.6932
-    },
-    "lsun_fix": {
-     "BRD": 99.5439,
-     "position": 86.9791,
-     "of the input": 99.5113,
-     "of the training image": 99.3735,
-     "CFS-kNN": 74.2283
-    },
-    "places365_val": {
-     "BRD": 98.7528,
-     "position": 87.8094,
-     "of the input": 98.6158,
-     "of the training image": 98.7368,
-     "CFS-kNN": 76.3622
+     "BRD": 87.13459999999999,
+     "far": 77.645725,
+     "way": 89.94387499999999,
+     "position": 44.1194625,
+     "width": 83.04175000000001,
+     "of the input": 77.0063375,
+     "of the training image": 69.20819999999999,
+     "CFS-kNN": 69.335775
     },
     "svhn_test": {
-     "BRD": 98.6159,
-     "position": 95.0831,
-     "of the input": 98.6023,
-     "of the training image": 98.4453,
-     "CFS-kNN": 98.9739
+     "BRD": 99.43935,
+     "far": 99.45125,
+     "way": 96.9336,
+     "position": 94.8501625,
+     "width": 95.1401625,
+     "of the input": 98.0865125,
+     "of the training image": 96.90965,
+     "CFS-kNN": 98.9963625
+    },
+    "celeba_test": {
+     "BRD": 93.2306,
+     "far": 88.9859375,
+     "way": 92.590625,
+     "position": 58.07481249999999,
+     "width": 93.60730000000001,
+     "of the input": 93.25505,
+     "of the training image": 84.0149,
+     "CFS-kNN": 65.378975
     },
     "textures": {
-     "BRD": 99.8382,
-     "position": 97.4988,
-     "of the input": 99.786,
-     "of the training image": 99.867,
-     "CFS-kNN": 97.0119
+     "BRD": 99.83715,
+     "far": 99.887775,
+     "way": 98.772075,
+     "position": 96.0792375,
+     "width": 98.890575,
+     "of the input": 99.82135,
+     "of the training image": 99.814025,
+     "CFS-kNN": 96.9213
     },
     "tin_val": {
-     "BRD": 97.173,
-     "position": 72.7372,
-     "of the input": 97.6063,
-     "of the training image": 94.5382,
-     "CFS-kNN": 74.76
+     "BRD": 96.968075,
+     "far": 97.8375125,
+     "way": 92.05602499999999,
+     "position": 68.79787499999999,
+     "width": 97.122575,
+     "of the input": 97.8505,
+     "of the training image": 90.334,
+     "CFS-kNN": 75.0106125
+    },
+    "lsun_fix": {
+     "BRD": 99.209625,
+     "far": 99.118,
+     "way": 97.372075,
+     "position": 79.6802125,
+     "width": 99.082125,
+     "of the input": 99.5215,
+     "of the training image": 98.92535,
+     "CFS-kNN": 74.26795
+    },
+    "imagenet_fix": {
+     "BRD": 98.99742499999999,
+     "far": 98.9275625,
+     "way": 96.5176,
+     "position": 82.3852,
+     "width": 98.42405,
+     "of the input": 99.21555,
+     "of the training image": 98.65555,
+     "CFS-kNN": 84.71235
+    },
+    "imagenet32_val": {
+     "BRD": 96.0795,
+     "far": 97.11657500000001,
+     "way": 90.958775,
+     "position": 80.9365125,
+     "width": 95.597525,
+     "of the input": 97.3584,
+     "of the training image": 97.3809,
+     "CFS-kNN": 87.9802875
+    },
+    "places365_val": {
+     "BRD": 98.0989,
+     "far": 98.296325,
+     "way": 95.571175,
+     "position": 81.601675,
+     "width": 97.99974999999999,
+     "of the input": 98.933675,
+     "of the training image": 98.612975,
+     "CFS-kNN": 76.4571875
     }
    },
    "mixed": {
-    "celeba_test": {
-     "BRD": 62.7176,
-     "position": 0.5854,
-     "of the input": 64.9243,
-     "of the training image": 57.4232,
-     "CFS-kNN": 11.5084
-    },
     "cifar100_test": {
-     "BRD": 79.5625,
-     "position": 36.7516,
-     "of the input": 80.9848,
-     "of the training image": 77.0019,
-     "CFS-kNN": 65.9145
-    },
-    "imagenet32_val": {
-     "BRD": 96.49,
-     "position": 43.227,
-     "of the input": 95.4156,
-     "of the training image": 96.9497,
-     "CFS-kNN": 70.724
-    },
-    "imagenet_fix": {
-     "BRD": 98.8563,
-     "position": 35.7668,
-     "of the input": 98.2469,
-     "of the training image": 98.9929,
-     "CFS-kNN": 74.0113
-    },
-    "lsun_fix": {
-     "BRD": 98.7154,
-     "position": 11.7277,
-     "of the input": 98.0523,
-     "of the training image": 99.1792,
-     "CFS-kNN": 33.9262
-    },
-    "places365_val": {
-     "BRD": 98.2036,
-     "position": 26.8109,
-     "of the input": 97.5531,
-     "of the training image": 98.5956,
-     "CFS-kNN": 52.027
+     "BRD": 84.99705,
+     "far": 77.0197125,
+     "way": 88.844325,
+     "position": 35.9119625,
+     "width": 83.04175000000001,
+     "of the input": 75.17535,
+     "of the training image": 67.6795625,
+     "CFS-kNN": 65.9753
     },
     "svhn_test": {
-     "BRD": 95.7128,
-     "position": 22.3577,
-     "of the input": 94.3889,
-     "of the training image": 97.536,
-     "CFS-kNN": 20.2385
+     "BRD": 92.29117500000001,
+     "far": 97.43452500000001,
+     "way": 63.251825,
+     "position": 24.315112499999998,
+     "width": 95.1401625,
+     "of the input": 91.60782499999999,
+     "of the training image": 94.16052499999999,
+     "CFS-kNN": 20.25425
+    },
+    "celeba_test": {
+     "BRD": 63.437625,
+     "far": 46.9680375,
+     "way": 77.8228,
+     "position": 0.7945249999999999,
+     "width": 93.60730000000001,
+     "of the input": 58.97163749999999,
+     "of the training image": 47.22945,
+     "CFS-kNN": 11.340925
     },
     "textures": {
-     "BRD": 99.7818,
-     "position": 68.1138,
-     "of the input": 99.5252,
-     "of the training image": 99.7954,
-     "CFS-kNN": 87.2733
+     "BRD": 99.615975,
+     "far": 99.859225,
+     "way": 76.887975,
+     "position": 66.5654375,
+     "width": 98.890575,
+     "of the input": 99.52465000000001,
+     "of the training image": 99.71335,
+     "CFS-kNN": 87.18825
     },
     "tin_val": {
-     "BRD": 93.297,
-     "position": 9.1794,
-     "of the input": 91.9077,
-     "of the training image": 93.0336,
-     "CFS-kNN": 47.3435
+     "BRD": 90.77065,
+     "far": 92.0286375,
+     "way": 81.655575,
+     "position": 8.193200000000001,
+     "width": 97.122575,
+     "of the input": 89.1508625,
+     "of the training image": 87.05985000000001,
+     "CFS-kNN": 47.6097875
+    },
+    "lsun_fix": {
+     "BRD": 96.423475,
+     "far": 97.71425,
+     "way": 81.4316,
+     "position": 11.0558125,
+     "width": 99.082125,
+     "of the input": 97.8528875,
+     "of the training image": 98.466025,
+     "CFS-kNN": 34.1894375
+    },
+    "imagenet_fix": {
+     "BRD": 98.00155000000001,
+     "far": 98.4677125,
+     "way": 85.788525,
+     "position": 33.7479125,
+     "width": 98.42405,
+     "of the input": 98.303275,
+     "of the training image": 98.489025,
+     "CFS-kNN": 74.1776875
+    },
+    "imagenet32_val": {
+     "BRD": 92.162925,
+     "far": 96.391125,
+     "way": 73.042825,
+     "position": 39.7948,
+     "width": 95.597525,
+     "of the input": 96.07635,
+     "of the training image": 97.0524,
+     "CFS-kNN": 70.83891249999999
+    },
+    "places365_val": {
+     "BRD": 96.31505,
+     "far": 97.4707,
+     "way": 83.53212500000001,
+     "position": 24.4399375,
+     "width": 97.99974999999999,
+     "of the input": 97.77472499999999,
+     "of the training image": 98.382025,
+     "CFS-kNN": 52.15105
     }
    }
   }
@@ -268,265 +376,373 @@
  "l6svhn": {
   "0.05": {
    "clean": {
-    "celeba_test": {
-     "BRD": 99.0553,
-     "position": 92.3348,
-     "of the input": 99.2064,
-     "of the training image": 96.506,
-     "CFS-kNN": 89.7173
+    "cifar10_test": {
+     "BRD": 99.60407500000001,
+     "far": 99.0607625,
+     "way": 96.67925000000001,
+     "position": 97.0593875,
+     "width": 85.102975,
+     "of the input": 98.745675,
+     "of the training image": 97.52165000000001,
+     "CFS-kNN": 89.96885
     },
     "cifar100_test": {
-     "BRD": 99.5103,
-     "position": 98.2015,
-     "of the input": 99.1624,
-     "of the training image": 99.1204,
-     "CFS-kNN": 90.308
+     "BRD": 99.565975,
+     "far": 99.0243,
+     "way": 96.2105,
+     "position": 97.09870000000001,
+     "width": 85.3105875,
+     "of the input": 98.53875,
+     "of the training image": 97.378225,
+     "CFS-kNN": 90.159975
     },
-    "cifar10_test": {
-     "BRD": 99.6254,
-     "position": 98.1037,
-     "of the input": 99.3769,
-     "of the training image": 99.1825,
-     "CFS-kNN": 90.0153
-    },
-    "imagenet32_val": {
-     "BRD": 99.6808,
-     "position": 98.7941,
-     "of the input": 99.4525,
-     "of the training image": 99.3331,
-     "CFS-kNN": 91.6149
-    },
-    "imagenet_fix": {
-     "BRD": 99.4903,
-     "position": 98.5748,
-     "of the input": 98.8649,
-     "of the training image": 99.2235,
-     "CFS-kNN": 91.7686
-    },
-    "lsun_fix": {
-     "BRD": 99.6173,
-     "position": 98.4374,
-     "of the input": 99.2559,
-     "of the training image": 99.4255,
-     "CFS-kNN": 91.4002
-    },
-    "places365_val": {
-     "BRD": 99.6415,
-     "position": 98.5299,
-     "of the input": 99.2308,
-     "of the training image": 99.4276,
-     "CFS-kNN": 90.5981
+    "celeba_test": {
+     "BRD": 99.53175,
+     "far": 98.81745,
+     "way": 96.862675,
+     "position": 92.9948625,
+     "width": 91.24409999999999,
+     "of the input": 98.5144,
+     "of the training image": 92.707875,
+     "CFS-kNN": 89.74656250000001
     },
     "textures": {
-     "BRD": 99.8308,
-     "position": 99.2096,
-     "of the input": 99.2886,
-     "of the training image": 99.764,
-     "CFS-kNN": 84.6893
+     "BRD": 99.818325,
+     "far": 99.47985,
+     "way": 96.56519999999999,
+     "position": 97.7383,
+     "width": 84.19685,
+     "of the input": 99.16215000000001,
+     "of the training image": 99.065225,
+     "CFS-kNN": 84.52844999999999
     },
     "tin_val": {
-     "BRD": 99.4486,
-     "position": 98.0232,
-     "of the input": 98.9633,
-     "of the training image": 99.0982,
-     "CFS-kNN": 90.3046
+     "BRD": 99.53472500000001,
+     "far": 98.893825,
+     "way": 96.71115,
+     "position": 96.79429999999999,
+     "width": 84.1719375,
+     "of the input": 98.4627625,
+     "of the training image": 97.555175,
+     "CFS-kNN": 90.2357
+    },
+    "lsun_fix": {
+     "BRD": 99.6054,
+     "far": 98.875525,
+     "way": 98.025725,
+     "position": 97.5129625,
+     "width": 83.9925375,
+     "of the input": 98.665275,
+     "of the training image": 98.371025,
+     "CFS-kNN": 91.3350375
+    },
+    "imagenet_fix": {
+     "BRD": 99.563475,
+     "far": 99.01495,
+     "way": 96.1755,
+     "position": 97.705175,
+     "width": 81.72695,
+     "of the input": 98.4018,
+     "of the training image": 97.84235,
+     "CFS-kNN": 91.689525
+    },
+    "imagenet32_val": {
+     "BRD": 99.70824999999999,
+     "far": 99.40299999999999,
+     "way": 96.128625,
+     "position": 97.89710000000001,
+     "width": 85.13708749999999,
+     "of the input": 98.93220000000001,
+     "of the training image": 97.818575,
+     "CFS-kNN": 91.50985
+    },
+    "places365_val": {
+     "BRD": 99.604775,
+     "far": 98.87515,
+     "way": 97.478025,
+     "position": 97.5637125,
+     "width": 81.9690875,
+     "of the input": 98.566525,
+     "of the training image": 98.315825,
+     "CFS-kNN": 90.5884875
     }
    },
    "mixed": {
-    "celeba_test": {
-     "BRD": 88.8426,
-     "position": 20.1803,
-     "of the input": 86.4355,
-     "of the training image": 86.3209,
-     "CFS-kNN": 23.1493
+    "cifar10_test": {
+     "BRD": 98.7577,
+     "far": 97.1073,
+     "way": 93.101425,
+     "position": 87.2316625,
+     "width": 85.102975,
+     "of the input": 95.8084,
+     "of the training image": 96.8051,
+     "CFS-kNN": 77.5697
     },
     "cifar100_test": {
-     "BRD": 99.0294,
-     "position": 90.1451,
-     "of the input": 97.7253,
-     "of the training image": 98.8304,
-     "CFS-kNN": 82.1484
+     "BRD": 99.06960000000001,
+     "far": 97.98101249999999,
+     "way": 92.68357499999999,
+     "position": 89.191275,
+     "width": 85.3105875,
+     "of the input": 96.451975,
+     "of the training image": 96.844425,
+     "CFS-kNN": 82.014825
     },
-    "cifar10_test": {
-     "BRD": 98.8028,
-     "position": 87.4301,
-     "of the input": 97.1923,
-     "of the training image": 98.73,
-     "CFS-kNN": 77.4591
-    },
-    "imagenet32_val": {
-     "BRD": 99.2748,
-     "position": 91.5721,
-     "of the input": 98.1161,
-     "of the training image": 99.0556,
-     "CFS-kNN": 84.42
-    },
-    "imagenet_fix": {
-     "BRD": 98.7342,
-     "position": 92.3034,
-     "of the input": 96.6916,
-     "of the training image": 98.7677,
-     "CFS-kNN": 85.4827
-    },
-    "lsun_fix": {
-     "BRD": 98.2318,
-     "position": 81.465,
-     "of the input": 95.9689,
-     "of the training image": 98.4451,
-     "CFS-kNN": 75.9251
-    },
-    "places365_val": {
-     "BRD": 98.5134,
-     "position": 87.8697,
-     "of the input": 96.3712,
-     "of the training image": 98.719,
-     "CFS-kNN": 77.3756
+    "celeba_test": {
+     "BRD": 92.55137500000001,
+     "far": 84.87091249999999,
+     "way": 92.024125,
+     "position": 23.6881625,
+     "width": 91.24409999999999,
+     "of the input": 77.040775,
+     "of the training image": 76.38235,
+     "CFS-kNN": 23.026075
     },
     "textures": {
-     "BRD": 99.7513,
-     "position": 97.3258,
-     "of the input": 98.7824,
-     "of the training image": 99.438,
-     "CFS-kNN": 61.1035
+     "BRD": 99.674375,
+     "far": 99.2487,
+     "way": 94.57124999999999,
+     "position": 94.8832,
+     "width": 84.19685,
+     "of the input": 98.5154625,
+     "of the training image": 98.68325,
+     "CFS-kNN": 60.718887499999994
     },
     "tin_val": {
-     "BRD": 98.9357,
-     "position": 89.0992,
-     "of the input": 97.3092,
-     "of the training image": 98.7947,
-     "CFS-kNN": 82.9225
+     "BRD": 98.948525,
+     "far": 97.5625,
+     "way": 93.53772500000001,
+     "position": 88.5565,
+     "width": 84.1719375,
+     "of the input": 96.20982500000001,
+     "of the training image": 97.12254999999999,
+     "CFS-kNN": 82.8450875
+    },
+    "lsun_fix": {
+     "BRD": 98.141,
+     "far": 95.1006625,
+     "way": 94.944425,
+     "position": 82.2706625,
+     "width": 83.9925375,
+     "of the input": 93.9514375,
+     "of the training image": 96.875875,
+     "CFS-kNN": 76.00308749999999
+    },
+    "imagenet_fix": {
+     "BRD": 98.887425,
+     "far": 97.42722499999999,
+     "way": 92.38199999999999,
+     "position": 91.8470375,
+     "width": 81.72695,
+     "of the input": 95.946575,
+     "of the training image": 97.264175,
+     "CFS-kNN": 85.31094999999999
+    },
+    "imagenet32_val": {
+     "BRD": 99.132425,
+     "far": 98.245,
+     "way": 91.76237499999999,
+     "position": 91.031525,
+     "width": 85.13708749999999,
+     "of the input": 97.011625,
+     "of the training image": 97.377975,
+     "CFS-kNN": 84.404275
+    },
+    "places365_val": {
+     "BRD": 98.49825,
+     "far": 95.87733750000001,
+     "way": 94.321825,
+     "position": 87.4800875,
+     "width": 81.9690875,
+     "of the input": 94.736475,
+     "of the training image": 97.262975,
+     "CFS-kNN": 77.5272875
     }
    }
   },
   "0.1": {
    "clean": {
-    "celeba_test": {
-     "BRD": 98.9631,
-     "position": 91.3831,
-     "of the input": 99.1349,
-     "of the training image": 96.1486,
-     "CFS-kNN": 86.6646
+    "cifar10_test": {
+     "BRD": 99.58455000000001,
+     "far": 99.0090875,
+     "way": 96.55815,
+     "position": 96.76034999999999,
+     "width": 85.102975,
+     "of the input": 98.679275,
+     "of the training image": 97.444925,
+     "CFS-kNN": 88.4491125
     },
     "cifar100_test": {
-     "BRD": 99.4836,
-     "position": 98.0626,
-     "of the input": 99.1227,
-     "of the training image": 99.0449,
-     "CFS-kNN": 88.9262
+     "BRD": 99.5448,
+     "far": 98.96452500000001,
+     "way": 96.098675,
+     "position": 96.7781,
+     "width": 85.3105875,
+     "of the input": 98.45582499999999,
+     "of the training image": 97.27495,
+     "CFS-kNN": 88.79327500000001
     },
-    "cifar10_test": {
-     "BRD": 99.5992,
-     "position": 97.942,
-     "of the input": 99.3378,
-     "of the training image": 99.1152,
-     "CFS-kNN": 88.4859
-    },
-    "imagenet32_val": {
-     "BRD": 99.6606,
-     "position": 98.7052,
-     "of the input": 99.4189,
-     "of the training image": 99.302,
-     "CFS-kNN": 90.3935
-    },
-    "imagenet_fix": {
-     "BRD": 99.458,
-     "position": 98.4571,
-     "of the input": 98.8145,
-     "of the training image": 99.1525,
-     "CFS-kNN": 90.4736
-    },
-    "lsun_fix": {
-     "BRD": 99.5822,
-     "position": 98.2857,
-     "of the input": 99.2031,
-     "of the training image": 99.343,
-     "CFS-kNN": 89.7741
-    },
-    "places365_val": {
-     "BRD": 99.6116,
-     "position": 98.3968,
-     "of the input": 99.1719,
-     "of the training image": 99.36,
-     "CFS-kNN": 88.985
+    "celeba_test": {
+     "BRD": 99.50505,
+     "far": 98.724525,
+     "way": 96.782275,
+     "position": 92.2556125,
+     "width": 91.24409999999999,
+     "of the input": 98.437225,
+     "of the training image": 92.268525,
+     "CFS-kNN": 86.8039125
     },
     "textures": {
-     "BRD": 99.8217,
-     "position": 99.1587,
-     "of the input": 99.2652,
-     "of the training image": 99.7307,
-     "CFS-kNN": 83.0658
+     "BRD": 99.8117,
+     "far": 99.44965,
+     "way": 96.787675,
+     "position": 97.570875,
+     "width": 84.19685,
+     "of the input": 99.12657499999999,
+     "of the training image": 98.956275,
+     "CFS-kNN": 82.9004875
     },
     "tin_val": {
-     "BRD": 99.4062,
-     "position": 97.8791,
-     "of the input": 98.8954,
-     "of the training image": 99.0133,
-     "CFS-kNN": 88.8398
+     "BRD": 99.512525,
+     "far": 98.822325,
+     "way": 96.6121,
+     "position": 96.50687500000001,
+     "width": 84.1719375,
+     "of the input": 98.383475,
+     "of the training image": 97.39675,
+     "CFS-kNN": 88.78325000000001
+    },
+    "lsun_fix": {
+     "BRD": 99.58555,
+     "far": 98.799775,
+     "way": 97.94532500000001,
+     "position": 97.194875,
+     "width": 83.9925375,
+     "of the input": 98.5706,
+     "of the training image": 98.208775,
+     "CFS-kNN": 89.7121875
+    },
+    "imagenet_fix": {
+     "BRD": 99.539575,
+     "far": 98.95435,
+     "way": 96.049875,
+     "position": 97.46884999999999,
+     "width": 81.72695,
+     "of the input": 98.32505,
+     "of the training image": 97.7471,
+     "CFS-kNN": 90.4029125
+    },
+    "imagenet32_val": {
+     "BRD": 99.685825,
+     "far": 99.3547875,
+     "way": 95.95264999999999,
+     "position": 97.6898,
+     "width": 85.13708749999999,
+     "of the input": 98.871525,
+     "of the training image": 97.773425,
+     "CFS-kNN": 90.277725
+    },
+    "places365_val": {
+     "BRD": 99.58405,
+     "far": 98.79565,
+     "way": 97.39045,
+     "position": 97.3033375,
+     "width": 81.9690875,
+     "of the input": 98.468375,
+     "of the training image": 98.17065000000001,
+     "CFS-kNN": 88.9954375
     }
    },
    "mixed": {
-    "celeba_test": {
-     "BRD": 81.8809,
-     "position": 11.01,
-     "of the input": 79.8131,
-     "of the training image": 78.9642,
-     "CFS-kNN": 16.8078
+    "cifar10_test": {
+     "BRD": 97.62292500000001,
+     "far": 95.5394,
+     "way": 89.236775,
+     "position": 78.0101875,
+     "width": 85.102975,
+     "of the input": 93.7886625,
+     "of the training image": 95.919675,
+     "CFS-kNN": 69.057
     },
     "cifar100_test": {
-     "BRD": 98.5509,
-     "position": 81.8907,
-     "of the input": 96.6082,
-     "of the training image": 98.422,
-     "CFS-kNN": 75.3833
+     "BRD": 98.434825,
+     "far": 97.0938375,
+     "way": 89.09685,
+     "position": 81.590975,
+     "width": 85.3105875,
+     "of the input": 94.8673875,
+     "of the training image": 96.177875,
+     "CFS-kNN": 75.29577499999999
     },
-    "cifar10_test": {
-     "BRD": 98.0138,
-     "position": 76.9862,
-     "of the input": 95.6309,
-     "of the training image": 98.1179,
-     "CFS-kNN": 68.8756
-    },
-    "imagenet32_val": {
-     "BRD": 98.8526,
-     "position": 83.8557,
-     "of the input": 97.0462,
-     "of the training image": 98.688,
-     "CFS-kNN": 78.0498
-    },
-    "imagenet_fix": {
-     "BRD": 98.0189,
-     "position": 85.6587,
-     "of the input": 95.2105,
-     "of the training image": 98.1827,
-     "CFS-kNN": 79.7502
-    },
-    "lsun_fix": {
-     "BRD": 96.8766,
-     "position": 66.7406,
-     "of the input": 93.7373,
-     "of the training image": 97.3428,
-     "CFS-kNN": 66.3872
-    },
-    "places365_val": {
-     "BRD": 97.474,
-     "position": 77.3388,
-     "of the input": 94.4786,
-     "of the training image": 97.8302,
-     "CFS-kNN": 68.5435
+    "celeba_test": {
+     "BRD": 85.61784999999999,
+     "far": 75.2207,
+     "way": 87.52957500000001,
+     "position": 14.0587875,
+     "width": 91.24409999999999,
+     "of the input": 68.3398125,
+     "of the training image": 66.95645,
+     "CFS-kNN": 16.74635
     },
     "textures": {
-     "BRD": 99.694,
-     "position": 95.4695,
-     "of the input": 98.5258,
-     "of the training image": 99.3513,
-     "CFS-kNN": 51.41
+     "BRD": 99.53902500000001,
+     "far": 99.05024999999999,
+     "way": 92.9388,
+     "position": 92.2132375,
+     "width": 84.19685,
+     "of the input": 98.1663375,
+     "of the training image": 98.471825,
+     "CFS-kNN": 51.149775
     },
     "tin_val": {
-     "BRD": 98.3971,
-     "position": 80.5161,
-     "of the input": 96.0471,
-     "of the training image": 98.3451,
-     "CFS-kNN": 76.3427
+     "BRD": 98.1709,
+     "far": 96.437575,
+     "way": 90.1314,
+     "position": 80.8368125,
+     "width": 84.1719375,
+     "of the input": 94.55510000000001,
+     "of the training image": 96.441,
+     "CFS-kNN": 76.34689999999999
+    },
+    "lsun_fix": {
+     "BRD": 96.0959,
+     "far": 92.07085000000001,
+     "way": 91.23725,
+     "position": 69.84745,
+     "width": 83.9925375,
+     "of the input": 91.0021125,
+     "of the training image": 95.258525,
+     "CFS-kNN": 66.518475
+    },
+    "imagenet_fix": {
+     "BRD": 98.03287499999999,
+     "far": 96.177025,
+     "way": 88.4509,
+     "position": 85.7584625,
+     "width": 81.72695,
+     "of the input": 94.2483125,
+     "of the training image": 96.54845,
+     "CFS-kNN": 79.6042375
+    },
+    "imagenet32_val": {
+     "BRD": 98.3604,
+     "far": 97.24617500000001,
+     "way": 87.489075,
+     "position": 84.0148375,
+     "width": 85.13708749999999,
+     "of the input": 95.517925,
+     "of the training image": 96.820975,
+     "CFS-kNN": 78.0823375
+    },
+    "places365_val": {
+     "BRD": 96.99210000000001,
+     "far": 93.567975,
+     "way": 90.66545,
+     "position": 78.1560375,
+     "width": 81.9690875,
+     "of the input": 92.3361125,
+     "of the training image": 96.02865,
+     "CFS-kNN": 68.75037499999999
     }
    }
   }
@@ -534,265 +750,373 @@
  "dpceleba": {
   "0.05": {
    "clean": {
-    "cifar100_test": {
-     "BRD": 99.999,
-     "position": 99.9884,
-     "of the input": 99.9993,
-     "of the training image": 99.9969,
-     "CFS-kNN": 99.749
-    },
     "cifar10_test": {
-     "BRD": 99.9998,
-     "position": 99.994,
-     "of the input": 99.9997,
-     "of the training image": 99.9991,
-     "CFS-kNN": 99.6879
+     "BRD": 99.999825,
+     "far": 99.919075,
+     "way": 99.9999,
+     "position": 99.92767500000001,
+     "width": 99.787,
+     "of the input": 99.99465,
+     "of the training image": 99.99065,
+     "CFS-kNN": 99.696575
     },
-    "imagenet32_val": {
-     "BRD": 100.0,
-     "position": 99.9954,
-     "of the input": 100.0,
-     "of the training image": 99.9995,
-     "CFS-kNN": 99.8469
-    },
-    "imagenet_fix": {
-     "BRD": 99.9999,
-     "position": 99.9951,
-     "of the input": 100.0,
-     "of the training image": 99.9993,
-     "CFS-kNN": 99.7751
-    },
-    "lsun_fix": {
-     "BRD": 100.0,
-     "position": 99.9945,
-     "of the input": 100.0,
-     "of the training image": 99.9995,
-     "CFS-kNN": 99.6191
-    },
-    "places365_val": {
-     "BRD": 100.0,
-     "position": 99.995,
-     "of the input": 100.0,
-     "of the training image": 99.9997,
-     "CFS-kNN": 99.7118
+    "cifar100_test": {
+     "BRD": 99.999725,
+     "far": 99.92269999999999,
+     "way": 99.99980000000001,
+     "position": 99.917275,
+     "width": 99.84134999999999,
+     "of the input": 99.9945,
+     "of the training image": 99.98715,
+     "CFS-kNN": 99.75444999999999
     },
     "svhn_test": {
      "BRD": 100.0,
-     "position": 99.9999,
-     "of the input": 100.0,
-     "of the training image": 100.0,
-     "CFS-kNN": 99.9932
+     "far": 99.9944,
+     "way": 99.9999,
+     "position": 99.9991,
+     "width": 99.6645,
+     "of the input": 99.99965,
+     "of the training image": 99.9999,
+     "CFS-kNN": 99.993625
     },
     "textures": {
-     "BRD": 99.9999,
-     "position": 99.9991,
-     "of the input": 100.0,
-     "of the training image": 99.9997,
-     "CFS-kNN": 99.9693
+     "BRD": 99.99997499999999,
+     "far": 99.99005,
+     "way": 100.0,
+     "position": 99.98812500000001,
+     "width": 99.42117499999999,
+     "of the input": 99.99962500000001,
+     "of the training image": 99.9979,
+     "CFS-kNN": 99.969425
     },
     "tin_val": {
-     "BRD": 99.9999,
-     "position": 99.995,
-     "of the input": 99.9999,
-     "of the training image": 99.9992,
-     "CFS-kNN": 99.7189
+     "BRD": 99.99995,
+     "far": 99.914625,
+     "way": 99.999925,
+     "position": 99.94392500000001,
+     "width": 99.792775,
+     "of the input": 99.99719999999999,
+     "of the training image": 99.99065,
+     "CFS-kNN": 99.72905
+    },
+    "lsun_fix": {
+     "BRD": 100.0,
+     "far": 99.961275,
+     "way": 100.0,
+     "position": 99.914725,
+     "width": 99.915525,
+     "of the input": 99.99895,
+     "of the training image": 99.992375,
+     "CFS-kNN": 99.62792499999999
+    },
+    "imagenet_fix": {
+     "BRD": 99.99997499999999,
+     "far": 99.966025,
+     "way": 99.99997499999999,
+     "position": 99.935,
+     "width": 99.769125,
+     "of the input": 99.99749999999999,
+     "of the training image": 99.991325,
+     "CFS-kNN": 99.7811
+    },
+    "imagenet32_val": {
+     "BRD": 100.0,
+     "far": 99.983175,
+     "way": 100.0,
+     "position": 99.949825,
+     "width": 99.90355,
+     "of the input": 99.99934999999999,
+     "of the training image": 99.9955,
+     "CFS-kNN": 99.85265
+    },
+    "places365_val": {
+     "BRD": 99.99997499999999,
+     "far": 99.96197500000001,
+     "way": 99.99997499999999,
+     "position": 99.93712500000001,
+     "width": 99.860275,
+     "of the input": 99.9985,
+     "of the training image": 99.993825,
+     "CFS-kNN": 99.7236
     }
    },
    "mixed": {
-    "cifar100_test": {
-     "BRD": 99.999,
-     "position": 99.2987,
-     "of the input": 99.9988,
-     "of the training image": 99.9969,
-     "CFS-kNN": 94.411
-    },
     "cifar10_test": {
-     "BRD": 99.9997,
-     "position": 98.9685,
-     "of the input": 99.9984,
-     "of the training image": 99.999,
-     "CFS-kNN": 89.5668
+     "BRD": 99.997675,
+     "far": 99.8466,
+     "way": 99.96724999999999,
+     "position": 96.970075,
+     "width": 99.787,
+     "of the input": 99.9568,
+     "of the training image": 99.990325,
+     "CFS-kNN": 89.5873
     },
-    "imagenet32_val": {
-     "BRD": 100.0,
-     "position": 99.0194,
-     "of the input": 99.9996,
-     "of the training image": 99.9995,
-     "CFS-kNN": 92.6504
-    },
-    "imagenet_fix": {
-     "BRD": 99.9999,
-     "position": 99.3063,
-     "of the input": 99.9994,
-     "of the training image": 99.9992,
-     "CFS-kNN": 95.5047
-    },
-    "lsun_fix": {
-     "BRD": 100.0,
-     "position": 96.5504,
-     "of the input": 99.9484,
-     "of the training image": 99.9494,
-     "CFS-kNN": 77.491
-    },
-    "places365_val": {
-     "BRD": 100.0,
-     "position": 98.3078,
-     "of the input": 99.9988,
-     "of the training image": 99.9996,
-     "CFS-kNN": 86.5439
+    "cifar100_test": {
+     "BRD": 99.9965,
+     "far": 99.88749999999999,
+     "way": 99.951175,
+     "position": 98.02340000000001,
+     "width": 99.84134999999999,
+     "of the input": 99.9781,
+     "of the training image": 99.98685,
+     "CFS-kNN": 94.367175
     },
     "svhn_test": {
-     "BRD": 99.9999,
-     "position": 99.334,
-     "of the input": 99.9973,
-     "of the training image": 100.0,
-     "CFS-kNN": 50.876
+     "BRD": 99.07350000000001,
+     "far": 99.857575,
+     "way": 89.749625,
+     "position": 98.40474999999999,
+     "width": 99.6645,
+     "of the input": 99.952225,
+     "of the training image": 99.9999,
+     "CFS-kNN": 50.604462500000004
     },
     "textures": {
-     "BRD": 99.9999,
-     "position": 99.7019,
-     "of the input": 99.9487,
-     "of the training image": 99.9493,
-     "CFS-kNN": 93.8094
+     "BRD": 99.99862499999999,
+     "far": 99.989025,
+     "way": 93.60865000000001,
+     "position": 99.59852500000001,
+     "width": 99.42117499999999,
+     "of the input": 99.973925,
+     "of the training image": 99.937225,
+     "CFS-kNN": 93.76755
     },
     "tin_val": {
-     "BRD": 99.9999,
-     "position": 99.3061,
-     "of the input": 99.999,
-     "of the training image": 99.9992,
-     "CFS-kNN": 91.1489
+     "BRD": 99.99584999999999,
+     "far": 99.86262500000001,
+     "way": 99.93175,
+     "position": 97.904275,
+     "width": 99.792775,
+     "of the input": 99.97297499999999,
+     "of the training image": 99.990325,
+     "CFS-kNN": 91.0934
+    },
+    "lsun_fix": {
+     "BRD": 99.99525,
+     "far": 99.83515,
+     "way": 99.94557499999999,
+     "position": 90.37745000000001,
+     "width": 99.915525,
+     "of the input": 99.889075,
+     "of the training image": 99.924075,
+     "CFS-kNN": 77.480975
+    },
+    "imagenet_fix": {
+     "BRD": 99.99862499999999,
+     "far": 99.940725,
+     "way": 99.8567,
+     "position": 97.93674999999999,
+     "width": 99.769125,
+     "of the input": 99.980925,
+     "of the training image": 99.99090000000001,
+     "CFS-kNN": 95.5613375
+    },
+    "imagenet32_val": {
+     "BRD": 99.980825,
+     "far": 99.9624,
+     "way": 98.80822500000001,
+     "position": 97.0562125,
+     "width": 99.90355,
+     "of the input": 99.99065,
+     "of the training image": 99.99527499999999,
+     "CFS-kNN": 92.623875
+    },
+    "places365_val": {
+     "BRD": 99.99615,
+     "far": 99.8866125,
+     "way": 99.81945,
+     "position": 95.123125,
+     "width": 99.860275,
+     "of the input": 99.96577500000001,
+     "of the training image": 99.993475,
+     "CFS-kNN": 86.48927499999999
     }
    }
   },
   "0.1": {
    "clean": {
-    "cifar100_test": {
-     "BRD": 99.999,
-     "position": 99.987,
-     "of the input": 99.9992,
-     "of the training image": 99.9968,
-     "CFS-kNN": 99.7085
-    },
     "cifar10_test": {
+     "BRD": 99.99980000000001,
+     "far": 99.909,
+     "way": 99.9999,
+     "position": 99.921675,
+     "width": 99.787,
+     "of the input": 99.99425,
+     "of the training image": 99.989425,
+     "CFS-kNN": 99.6571
+    },
+    "cifar100_test": {
      "BRD": 99.9997,
-     "position": 99.9933,
-     "of the input": 99.9997,
-     "of the training image": 99.999,
-     "CFS-kNN": 99.6423
-    },
-    "imagenet32_val": {
-     "BRD": 99.9999,
-     "position": 99.9949,
-     "of the input": 100.0,
-     "of the training image": 99.9993,
-     "CFS-kNN": 99.8198
-    },
-    "imagenet_fix": {
-     "BRD": 99.9999,
-     "position": 99.9946,
-     "of the input": 99.9999,
-     "of the training image": 99.9991,
-     "CFS-kNN": 99.7357
-    },
-    "lsun_fix": {
-     "BRD": 100.0,
-     "position": 99.9934,
-     "of the input": 100.0,
-     "of the training image": 99.9994,
-     "CFS-kNN": 99.5431
-    },
-    "places365_val": {
-     "BRD": 100.0,
-     "position": 99.9944,
-     "of the input": 100.0,
-     "of the training image": 99.9994,
-     "CFS-kNN": 99.6527
+     "far": 99.9139,
+     "way": 99.999775,
+     "position": 99.909625,
+     "width": 99.84134999999999,
+     "of the input": 99.99442499999999,
+     "of the training image": 99.98502500000001,
+     "CFS-kNN": 99.721
     },
     "svhn_test": {
-     "BRD": 100.0,
-     "position": 99.9998,
-     "of the input": 100.0,
-     "of the training image": 100.0,
-     "CFS-kNN": 99.9933
+     "BRD": 99.99997499999999,
+     "far": 99.9938,
+     "way": 99.9999,
+     "position": 99.99884999999999,
+     "width": 99.6645,
+     "of the input": 99.9996,
+     "of the training image": 99.999925,
+     "CFS-kNN": 99.993425
     },
     "textures": {
-     "BRD": 99.9999,
-     "position": 99.9989,
-     "of the input": 99.9999,
-     "of the training image": 99.9997,
-     "CFS-kNN": 99.9663
+     "BRD": 99.99997499999999,
+     "far": 99.98905,
+     "way": 100.0,
+     "position": 99.9873,
+     "width": 99.42117499999999,
+     "of the input": 99.999675,
+     "of the training image": 99.997675,
+     "CFS-kNN": 99.966625
     },
     "tin_val": {
      "BRD": 99.9999,
-     "position": 99.9946,
-     "of the input": 99.9999,
-     "of the training image": 99.999,
-     "CFS-kNN": 99.6713
+     "far": 99.90435,
+     "way": 99.999925,
+     "position": 99.94127499999999,
+     "width": 99.792775,
+     "of the input": 99.99715,
+     "of the training image": 99.98905,
+     "CFS-kNN": 99.68915
+    },
+    "lsun_fix": {
+     "BRD": 100.0,
+     "far": 99.955875,
+     "way": 100.0,
+     "position": 99.910025,
+     "width": 99.915525,
+     "of the input": 99.9988,
+     "of the training image": 99.99034999999999,
+     "CFS-kNN": 99.56685
+    },
+    "imagenet_fix": {
+     "BRD": 99.99997499999999,
+     "far": 99.9618,
+     "way": 99.99997499999999,
+     "position": 99.9336,
+     "width": 99.769125,
+     "of the input": 99.99725000000001,
+     "of the training image": 99.9896,
+     "CFS-kNN": 99.7458
+    },
+    "imagenet32_val": {
+     "BRD": 100.0,
+     "far": 99.981325,
+     "way": 100.0,
+     "position": 99.94822500000001,
+     "width": 99.90355,
+     "of the input": 99.9992,
+     "of the training image": 99.99455,
+     "CFS-kNN": 99.82725
+    },
+    "places365_val": {
+     "BRD": 99.99997499999999,
+     "far": 99.95722500000001,
+     "way": 99.99997499999999,
+     "position": 99.9350625,
+     "width": 99.860275,
+     "of the input": 99.9983,
+     "of the training image": 99.99235,
+     "CFS-kNN": 99.6722
     }
    },
    "mixed": {
-    "cifar100_test": {
-     "BRD": 99.9989,
-     "position": 98.1895,
-     "of the input": 99.9975,
-     "of the training image": 99.9967,
-     "CFS-kNN": 92.1537
-    },
     "cifar10_test": {
-     "BRD": 99.9997,
-     "position": 97.2505,
-     "of the input": 99.9964,
-     "of the training image": 99.9989,
-     "CFS-kNN": 85.9042
+     "BRD": 99.98772500000001,
+     "far": 99.78829999999999,
+     "way": 98.81365,
+     "position": 93.4762375,
+     "width": 99.787,
+     "of the input": 99.92472500000001,
+     "of the training image": 99.988275,
+     "CFS-kNN": 85.90685
     },
-    "imagenet32_val": {
-     "BRD": 99.9999,
-     "position": 97.3214,
-     "of the input": 99.9992,
-     "of the training image": 99.9993,
-     "CFS-kNN": 89.8097
-    },
-    "imagenet_fix": {
-     "BRD": 99.9999,
-     "position": 98.1998,
-     "of the input": 99.9985,
-     "of the training image": 99.9991,
-     "CFS-kNN": 93.6021
-    },
-    "lsun_fix": {
-     "BRD": 99.9999,
-     "position": 91.0824,
-     "of the input": 99.9443,
-     "of the training image": 99.9486,
-     "CFS-kNN": 71.88
-    },
-    "places365_val": {
-     "BRD": 99.9999,
-     "position": 95.4457,
-     "of the input": 99.9965,
-     "of the training image": 99.9994,
-     "CFS-kNN": 82.4298
+    "cifar100_test": {
+     "BRD": 99.987075,
+     "far": 99.852325,
+     "way": 98.91839999999999,
+     "position": 95.811425,
+     "width": 99.84134999999999,
+     "of the input": 99.96205,
+     "of the training image": 99.983725,
+     "CFS-kNN": 92.08955
     },
     "svhn_test": {
-     "BRD": 99.9998,
-     "position": 97.2797,
-     "of the input": 99.9913,
-     "of the training image": 100.0,
-     "CFS-kNN": 44.6207
+     "BRD": 97.34315,
+     "far": 99.7196,
+     "way": 77.656475,
+     "position": 94.58561250000001,
+     "width": 99.6645,
+     "of the input": 99.883725,
+     "of the training image": 99.999925,
+     "CFS-kNN": 44.337650000000004
     },
     "textures": {
-     "BRD": 99.9999,
-     "position": 99.557,
-     "of the input": 99.9464,
-     "of the training image": 99.948,
-     "CFS-kNN": 91.9206
+     "BRD": 99.995125,
+     "far": 99.98675,
+     "way": 84.816575,
+     "position": 99.362375,
+     "width": 99.42117499999999,
+     "of the input": 99.91835,
+     "of the training image": 99.91535,
+     "CFS-kNN": 91.879775
     },
     "tin_val": {
-     "BRD": 99.9998,
-     "position": 98.1223,
-     "of the input": 99.9978,
-     "of the training image": 99.9988,
-     "CFS-kNN": 88.1253
+     "BRD": 99.978825,
+     "far": 99.81415,
+     "way": 98.59462500000001,
+     "position": 95.43804999999999,
+     "width": 99.792775,
+     "of the input": 99.95115,
+     "of the training image": 99.988225,
+     "CFS-kNN": 88.04675
+    },
+    "lsun_fix": {
+     "BRD": 99.95049999999999,
+     "far": 99.75335,
+     "way": 97.9963,
+     "position": 81.22621249999999,
+     "width": 99.915525,
+     "of the input": 99.829625,
+     "of the training image": 99.90639999999999,
+     "CFS-kNN": 71.8381125
+    },
+    "imagenet_fix": {
+     "BRD": 99.991675,
+     "far": 99.91544999999999,
+     "way": 98.100125,
+     "position": 95.6918125,
+     "width": 99.769125,
+     "of the input": 99.964475,
+     "of the training image": 99.9886,
+     "CFS-kNN": 93.660775
+    },
+    "imagenet32_val": {
+     "BRD": 99.91664999999999,
+     "far": 99.94005,
+     "way": 92.07805,
+     "position": 93.636175,
+     "width": 99.90355,
+     "of the input": 99.9813875,
+     "of the training image": 99.9939,
+     "CFS-kNN": 89.7639375
+    },
+    "places365_val": {
+     "BRD": 99.97222500000001,
+     "far": 99.8275,
+     "way": 97.08285,
+     "position": 89.7992625,
+     "width": 99.860275,
+     "of the input": 99.9319,
+     "of the training image": 99.9915,
+     "CFS-kNN": 82.3405
     }
    }
   }
@@ -800,209 +1124,293 @@
  "in64": {
   "0.05": {
    "clean": {
-    "in64_celeba_test": {
-     "BRD": 99.5776,
-     "position": 73.3757,
-     "of the input": 99.4985,
-     "of the training image": 99.4856,
-     "CFS-kNN": 48.3067
-    },
-    "in64_inaturalist": {
-     "BRD": 91.4655,
-     "position": 81.7863,
-     "of the input": 92.0611,
-     "of the training image": 87.0745,
-     "CFS-kNN": 53.9422
+    "in64_ssb_hard": {
+     "BRD": 81.42355,
+     "far": 82.080975,
+     "way": 62.775150000000004,
+     "position": 72.58783749999999,
+     "width": 61.7831125,
+     "of the input": 68.665825,
+     "of the training image": 73.1137875,
+     "CFS-kNN": 52.413
     },
     "in64_ninco": {
-     "BRD": 78.166,
-     "position": 69.2945,
-     "of the input": 76.4446,
-     "of the training image": 76.8085,
-     "CFS-kNN": 59.896
+     "BRD": 78.899975,
+     "far": 77.7916875,
+     "way": 72.596175,
+     "position": 69.422675,
+     "width": 71.2767625,
+     "of the input": 75.95228750000001,
+     "of the training image": 76.474075,
+     "CFS-kNN": 59.8149375
     },
-    "in64_openimage_o": {
-     "BRD": 89.3405,
-     "position": 72.4182,
-     "of the input": 88.6624,
-     "of the training image": 86.079,
-     "CFS-kNN": 67.5865
-    },
-    "in64_places365": {
-     "BRD": 99.119,
-     "position": 41.5973,
-     "of the input": 98.9163,
-     "of the training image": 98.9786,
-     "CFS-kNN": 62.972
-    },
-    "in64_ssb_hard": {
-     "BRD": 73.908,
-     "position": 72.5585,
-     "of the input": 69.8483,
-     "of the training image": 73.1209,
-     "CFS-kNN": 52.4972
+    "in64_inaturalist": {
+     "BRD": 92.15060000000001,
+     "far": 90.641725,
+     "way": 90.76650000000001,
+     "position": 81.11631249999999,
+     "width": 89.65195,
+     "of the input": 92.3442375,
+     "of the training image": 87.31315,
+     "CFS-kNN": 53.79367499999999
     },
     "in64_textures": {
-     "BRD": 96.3562,
-     "position": 88.6498,
-     "of the input": 95.6736,
-     "of the training image": 96.5735,
-     "CFS-kNN": 90.7583
+     "BRD": 96.7618373493976,
+     "far": 96.30192771084337,
+     "way": 80.85813253012049,
+     "position": 88.25638554216867,
+     "width": 84.77751506024096,
+     "of the input": 95.47097891566266,
+     "of the training image": 96.46072289156626,
+     "CFS-kNN": 90.80560240963855
+    },
+    "in64_openimage_o": {
+     "BRD": 90.6779,
+     "far": 89.52029999999999,
+     "way": 83.12644999999999,
+     "position": 72.2663625,
+     "width": 85.0689,
+     "of the input": 88.0280125,
+     "of the training image": 85.50394999999999,
+     "CFS-kNN": 67.558325
+    },
+    "in64_places365": {
+     "BRD": 98.574325,
+     "far": 98.903425,
+     "way": 41.014725,
+     "position": 42.508625,
+     "width": 98.951325,
+     "of the input": 98.8893,
+     "of the training image": 99.003225,
+     "CFS-kNN": 63.10447500000001
+    },
+    "in64_celeba_test": {
+     "BRD": 99.571775,
+     "far": 99.55182500000001,
+     "way": 79.924425,
+     "position": 73.753075,
+     "width": 99.3821625,
+     "of the input": 99.52012500000001,
+     "of the training image": 99.5722,
+     "CFS-kNN": 48.04345
     }
    },
    "mixed": {
-    "in64_celeba_test": {
-     "BRD": 94.0257,
-     "position": 1.07042,
-     "of the input": 93.8228,
-     "of the training image": 94.5454,
-     "CFS-kNN": 1.72064
-    },
-    "in64_inaturalist": {
-     "BRD": 89.9159,
-     "position": 64.9104,
-     "of the input": 89.8101,
-     "of the training image": 86.8496,
-     "CFS-kNN": 36.7381
+    "in64_ssb_hard": {
+     "BRD": 77.371075,
+     "far": 77.98615,
+     "way": 62.42805,
+     "position": 65.115975,
+     "width": 61.7831125,
+     "of the input": 65.5484,
+     "of the training image": 69.204875,
+     "CFS-kNN": 50.7469
     },
     "in64_ninco": {
-     "BRD": 77.4078,
-     "position": 65.3957,
-     "of the input": 75.4801,
-     "of the training image": 76.5456,
-     "CFS-kNN": 56.0008
+     "BRD": 77.77245,
+     "far": 76.590575,
+     "way": 71.97085,
+     "position": 65.65871250000001,
+     "width": 71.2767625,
+     "of the input": 74.9276375,
+     "of the training image": 76.18022500000001,
+     "CFS-kNN": 55.909825000000005
     },
-    "in64_openimage_o": {
-     "BRD": 88.526,
-     "position": 63.8504,
-     "of the input": 87.4126,
-     "of the training image": 85.9152,
-     "CFS-kNN": 64.5683
-    },
-    "in64_places365": {
-     "BRD": 96.9082,
-     "position": 5.01781,
-     "of the input": 96.2751,
-     "of the training image": 96.3349,
-     "CFS-kNN": 39.7747
-    },
-    "in64_ssb_hard": {
-     "BRD": 71.2192,
-     "position": 64.6466,
-     "of the input": 66.9359,
-     "of the training image": 69.8096,
-     "CFS-kNN": 50.8603
+    "in64_inaturalist": {
+     "BRD": 89.70205,
+     "far": 88.396025,
+     "way": 84.38465000000001,
+     "position": 64.1648125,
+     "width": 89.65195,
+     "of the input": 90.099575,
+     "of the training image": 87.07804999999999,
+     "CFS-kNN": 36.64465
     },
     "in64_textures": {
-     "BRD": 96.154,
-     "position": 85.7189,
-     "of the input": 95.3645,
-     "of the training image": 96.478,
-     "CFS-kNN": 88.6119
+     "BRD": 96.40722891566264,
+     "far": 96.0114156626506,
+     "way": 73.49114457831325,
+     "position": 85.3083734939759,
+     "width": 84.77751506024096,
+     "of the input": 95.14605421686747,
+     "of the training image": 96.35509036144579,
+     "CFS-kNN": 88.6060843373494
+    },
+    "in64_openimage_o": {
+     "BRD": 89.39535,
+     "far": 88.2033125,
+     "way": 81.422225,
+     "position": 64.1090375,
+     "width": 85.0689,
+     "of the input": 86.72215,
+     "of the training image": 85.310525,
+     "CFS-kNN": 64.499725
+    },
+    "in64_places365": {
+     "BRD": 91.7376,
+     "far": 93.48815,
+     "way": 45.148875,
+     "position": 5.045525,
+     "width": 98.951325,
+     "of the input": 96.16397500000001,
+     "of the training image": 96.22665,
+     "CFS-kNN": 39.68125
+    },
+    "in64_celeba_test": {
+     "BRD": 84.34342500000001,
+     "far": 84.8528375,
+     "way": 64.294425,
+     "position": 1.0807375,
+     "width": 99.3821625,
+     "of the input": 93.53202499999999,
+     "of the training image": 94.31645,
+     "CFS-kNN": 1.7297
     }
    }
   },
   "0.1": {
    "clean": {
-    "in64_celeba_test": {
-     "BRD": 99.5994,
-     "position": 80.4011,
-     "of the input": 99.5325,
-     "of the training image": 99.5128,
-     "CFS-kNN": 51.5879
-    },
-    "in64_inaturalist": {
-     "BRD": 91.2974,
-     "position": 81.7868,
-     "of the input": 92.001,
-     "of the training image": 86.9482,
-     "CFS-kNN": 56.7407
+    "in64_ssb_hard": {
+     "BRD": 81.7282,
+     "far": 82.4415625,
+     "way": 62.395250000000004,
+     "position": 73.8705875,
+     "width": 61.7831125,
+     "of the input": 69.5859,
+     "of the training image": 74.92360000000001,
+     "CFS-kNN": 53.60745
     },
     "in64_ninco": {
-     "BRD": 78.2156,
-     "position": 69.6869,
-     "of the input": 76.6432,
-     "of the training image": 77.0857,
-     "CFS-kNN": 61.2671
+     "BRD": 79.055425,
+     "far": 77.7908,
+     "way": 73.02605,
+     "position": 69.77646250000001,
+     "width": 71.2767625,
+     "of the input": 76.1713625,
+     "of the training image": 76.72515,
+     "CFS-kNN": 61.18846249999999
     },
-    "in64_openimage_o": {
-     "BRD": 89.1553,
-     "position": 72.6414,
-     "of the input": 88.6331,
-     "of the training image": 86.0684,
-     "CFS-kNN": 67.878
-    },
-    "in64_places365": {
-     "BRD": 99.1641,
-     "position": 53.8368,
-     "of the input": 98.9722,
-     "of the training image": 99.0259,
-     "CFS-kNN": 60.5244
-    },
-    "in64_ssb_hard": {
-     "BRD": 74.392,
-     "position": 73.9203,
-     "of the input": 70.6424,
-     "of the training image": 74.6775,
-     "CFS-kNN": 53.6994
+    "in64_inaturalist": {
+     "BRD": 91.9932,
+     "far": 90.3242,
+     "way": 90.96015,
+     "position": 81.1799875,
+     "width": 89.65195,
+     "of the input": 92.2761125,
+     "of the training image": 87.09322499999999,
+     "CFS-kNN": 56.57982499999999
     },
     "in64_textures": {
-     "BRD": 96.2384,
-     "position": 89.4298,
-     "of the input": 95.5787,
-     "of the training image": 96.4986,
-     "CFS-kNN": 90.9686
+     "BRD": 96.62313253012049,
+     "far": 96.0882530120482,
+     "way": 80.24518072289156,
+     "position": 89.09510542168675,
+     "width": 84.77751506024096,
+     "of the input": 95.38310240963855,
+     "of the training image": 96.36861445783133,
+     "CFS-kNN": 91.01573795180722
+    },
+    "in64_openimage_o": {
+     "BRD": 90.4953,
+     "far": 89.2465,
+     "way": 83.076075,
+     "position": 72.576475,
+     "width": 85.0689,
+     "of the input": 88.0283125,
+     "of the training image": 85.489225,
+     "CFS-kNN": 67.7767125
+    },
+    "in64_places365": {
+     "BRD": 98.675675,
+     "far": 98.98645,
+     "way": 39.559775,
+     "position": 54.953087499999995,
+     "width": 98.951325,
+     "of the input": 98.956475,
+     "of the training image": 99.05659999999999,
+     "CFS-kNN": 60.53530000000001
+    },
+    "in64_celeba_test": {
+     "BRD": 99.627475,
+     "far": 99.6074875,
+     "way": 79.406825,
+     "position": 80.83415000000001,
+     "width": 99.3821625,
+     "of the input": 99.5537,
+     "of the training image": 99.59599999999999,
+     "CFS-kNN": 49.1326125
     }
    },
    "mixed": {
-    "in64_celeba_test": {
-     "BRD": 90.276,
-     "position": 0.585175,
-     "of the input": 90.4258,
-     "of the training image": 92.8321,
-     "CFS-kNN": 1.2147
-    },
-    "in64_inaturalist": {
-     "BRD": 88.8405,
-     "position": 55.6199,
-     "of the input": 88.6503,
-     "of the training image": 86.502,
-     "CFS-kNN": 31.9807
+    "in64_ssb_hard": {
+     "BRD": 75.17342500000001,
+     "far": 75.7062,
+     "way": 61.893275,
+     "position": 61.75642500000001,
+     "width": 61.7831125,
+     "of the input": 64.65809999999999,
+     "of the training image": 68.9322,
+     "CFS-kNN": 50.425774999999994
     },
     "in64_ninco": {
-     "BRD": 77.0624,
-     "position": 63.5218,
-     "of the input": 75.1753,
-     "of the training image": 76.683,
-     "CFS-kNN": 55.1133
+     "BRD": 77.300625,
+     "far": 75.9706,
+     "way": 71.87957499999999,
+     "position": 63.874437500000006,
+     "width": 71.2767625,
+     "of the input": 74.62457500000001,
+     "of the training image": 76.2784,
+     "CFS-kNN": 55.021775
     },
-    "in64_openimage_o": {
-     "BRD": 87.8426,
-     "position": 58.8777,
-     "of the input": 86.7006,
-     "of the training image": 85.756,
-     "CFS-kNN": 63.0647
-    },
-    "in64_places365": {
-     "BRD": 95.0677,
-     "position": 4.38125,
-     "of the input": 94.4224,
-     "of the training image": 95.0629,
-     "CFS-kNN": 33.5534
-    },
-    "in64_ssb_hard": {
-     "BRD": 70.1669,
-     "position": 61.0859,
-     "of the input": 66.0791,
-     "of the training image": 69.6067,
-     "CFS-kNN": 50.6088
+    "in64_inaturalist": {
+     "BRD": 87.6255,
+     "far": 86.51442499999999,
+     "way": 79.220375,
+     "position": 55.028025,
+     "width": 89.65195,
+     "of the input": 88.9169,
+     "of the training image": 86.625975,
+     "CFS-kNN": 31.8175
     },
     "in64_textures": {
-     "BRD": 95.8905,
-     "position": 84.0689,
-     "of the input": 95.0752,
-     "of the training image": 96.3394,
-     "CFS-kNN": 87.706
+     "BRD": 95.94960843373495,
+     "far": 95.52231927710844,
+     "way": 70.12948795180722,
+     "position": 83.71981927710843,
+     "width": 84.77751506024096,
+     "of the input": 94.85725903614458,
+     "of the training image": 96.19027108433735,
+     "CFS-kNN": 87.69557228915663
+    },
+    "in64_openimage_o": {
+     "BRD": 88.203475,
+     "far": 86.99719999999999,
+     "way": 79.70564999999999,
+     "position": 59.422425000000004,
+     "width": 85.0689,
+     "of the input": 85.97727499999999,
+     "of the training image": 85.12765,
+     "CFS-kNN": 62.922962500000004
+    },
+    "in64_places365": {
+     "BRD": 84.103425,
+     "far": 86.8198125,
+     "way": 45.93665,
+     "position": 4.402375,
+     "width": 98.951325,
+     "of the input": 94.15145,
+     "of the training image": 94.818725,
+     "CFS-kNN": 33.430625000000006
+    },
+    "in64_celeba_test": {
+     "BRD": 70.25725,
+     "far": 71.00735,
+     "way": 58.93235,
+     "position": 0.5944750000000001,
+     "width": 99.3821625,
+     "of the input": 89.6342375,
+     "of the training image": 92.173525,
+     "CFS-kNN": 1.216525
     }
    }
   }
@@ -1010,125 +1418,173 @@
  "fmnist": {
   "0.05": {
    "clean": {
-    "g32_kmnist_test": {
-     "BRD": 99.9628,
-     "position": 99.9199,
-     "of the input": 99.9751,
-     "of the training image": 99.929,
-     "CFS-kNN": 99.7033
-    },
     "g32_mnist_test": {
-     "BRD": 99.9978,
-     "position": 99.9981,
-     "of the input": 99.9982,
-     "of the training image": 99.9906,
-     "CFS-kNN": 99.8357
+     "BRD": 99.997925,
+     "far": 99.991975,
+     "way": 99.916325,
+     "position": 99.9985,
+     "width": 99.96535,
+     "of the input": 99.99845,
+     "of the training image": 99.99195,
+     "CFS-kNN": 99.83670000000001
     },
-    "g32_notmnist": {
-     "BRD": 99.9453,
-     "position": 99.937,
-     "of the input": 99.9453,
-     "of the training image": 99.8633,
-     "CFS-kNN": 99.8969
+    "g32_kmnist_test": {
+     "BRD": 99.897475,
+     "far": 99.866425,
+     "way": 99.60510000000001,
+     "position": 99.888525,
+     "width": 99.9367,
+     "of the input": 99.970925,
+     "of the training image": 99.89595,
+     "CFS-kNN": 99.696425
     },
     "g32_omniglot_eval": {
-     "BRD": 99.9388,
-     "position": 99.9628,
-     "of the input": 99.9489,
-     "of the training image": 99.9046,
-     "CFS-kNN": 99.3506
+     "BRD": 99.971275,
+     "far": 99.917975,
+     "way": 99.87582499999999,
+     "position": 99.95585,
+     "width": 99.73530000000001,
+     "of the input": 99.9368,
+     "of the training image": 99.875175,
+     "CFS-kNN": 99.337125
+    },
+    "g32_notmnist": {
+     "BRD": 99.9059,
+     "far": 99.889175,
+     "way": 99.589875,
+     "position": 99.923825,
+     "width": 99.7592,
+     "of the input": 99.933275,
+     "of the training image": 99.792825,
+     "CFS-kNN": 99.8941
     }
    },
    "mixed": {
-    "g32_kmnist_test": {
-     "BRD": 99.737,
-     "position": 92.9241,
-     "of the input": 99.651,
-     "of the training image": 99.7928,
-     "CFS-kNN": 57.9945
-    },
     "g32_mnist_test": {
-     "BRD": 99.7502,
-     "position": 83.1461,
-     "of the input": 99.453,
-     "of the training image": 99.7519,
-     "CFS-kNN": 39.9221
+     "BRD": 98.170225,
+     "far": 99.62417500000001,
+     "way": 89.71415,
+     "position": 81.7590375,
+     "width": 99.96535,
+     "of the input": 99.3845,
+     "of the training image": 99.6951,
+     "CFS-kNN": 39.846275
     },
-    "g32_notmnist": {
-     "BRD": 99.4323,
-     "position": 74.265,
-     "of the input": 98.8376,
-     "of the training image": 98.319,
-     "CFS-kNN": 62.0507
+    "g32_kmnist_test": {
+     "BRD": 98.41539999999999,
+     "far": 99.4517,
+     "way": 92.762625,
+     "position": 91.8027,
+     "width": 99.9367,
+     "of the input": 99.603875,
+     "of the training image": 99.73195,
+     "CFS-kNN": 58.13739999999999
     },
     "g32_omniglot_eval": {
-     "BRD": 99.839,
-     "position": 94.5983,
-     "of the input": 99.7347,
-     "of the training image": 99.8586,
-     "CFS-kNN": 45.9957
+     "BRD": 99.2756,
+     "far": 99.73767500000001,
+     "way": 94.61215,
+     "position": 94.214275,
+     "width": 99.73530000000001,
+     "of the input": 99.676375,
+     "of the training image": 99.80175,
+     "CFS-kNN": 46.0963
+    },
+    "g32_notmnist": {
+     "BRD": 98.35755,
+     "far": 99.19692500000001,
+     "way": 92.52805,
+     "position": 72.433425,
+     "width": 99.7592,
+     "of the input": 98.5536,
+     "of the training image": 50.0,
+     "CFS-kNN": 62.2453375
     }
    }
   },
   "0.1": {
    "clean": {
-    "g32_kmnist_test": {
-     "BRD": 99.9527,
-     "position": 99.8719,
-     "of the input": 99.9678,
-     "of the training image": 99.9043,
-     "CFS-kNN": 99.6714
-    },
     "g32_mnist_test": {
-     "BRD": 99.9972,
-     "position": 99.992,
-     "of the input": 99.9976,
-     "of the training image": 99.9852,
-     "CFS-kNN": 99.7899
+     "BRD": 99.996675,
+     "far": 99.989225,
+     "way": 99.890625,
+     "position": 99.991625,
+     "width": 99.96535,
+     "of the input": 99.99785,
+     "of the training image": 99.985625,
+     "CFS-kNN": 99.788425
     },
-    "g32_notmnist": {
-     "BRD": 99.938,
-     "position": 99.8951,
-     "of the input": 99.9378,
-     "of the training image": 99.8394,
-     "CFS-kNN": 99.8622
+    "g32_kmnist_test": {
+     "BRD": 99.8746,
+     "far": 99.848125,
+     "way": 99.56365000000001,
+     "position": 99.83415,
+     "width": 99.9367,
+     "of the input": 99.96055,
+     "of the training image": 99.871475,
+     "CFS-kNN": 99.65695
     },
     "g32_omniglot_eval": {
-     "BRD": 99.9372,
-     "position": 99.9498,
-     "of the input": 99.9459,
-     "of the training image": 99.8985,
-     "CFS-kNN": 99.2075
+     "BRD": 99.965125,
+     "far": 99.9124,
+     "way": 99.84775,
+     "position": 99.94125,
+     "width": 99.73530000000001,
+     "of the input": 99.933,
+     "of the training image": 99.865425,
+     "CFS-kNN": 99.18775
+    },
+    "g32_notmnist": {
+     "BRD": 99.90525,
+     "far": 99.870525,
+     "way": 99.645925,
+     "position": 99.876525,
+     "width": 99.7592,
+     "of the input": 99.924575,
+     "of the training image": 99.76965,
+     "CFS-kNN": 99.863675
     }
    },
    "mixed": {
-    "g32_kmnist_test": {
-     "BRD": 99.5599,
-     "position": 83.2688,
-     "of the input": 99.4605,
-     "of the training image": 99.6929,
-     "CFS-kNN": 44.6331
-    },
     "g32_mnist_test": {
-     "BRD": 99.468,
-     "position": 62.1037,
-     "of the input": 99.0008,
-     "of the training image": 99.5273,
-     "CFS-kNN": 27.8612
+     "BRD": 95.61070000000001,
+     "far": 99.193325,
+     "way": 77.845475,
+     "position": 60.7866375,
+     "width": 99.96535,
+     "of the input": 98.861875,
+     "of the training image": 99.38425,
+     "CFS-kNN": 27.9286
     },
-    "g32_notmnist": {
-     "BRD": 99.0916,
-     "position": 59.104,
-     "of the input": 98.1421,
-     "of the training image": 97.2021,
-     "CFS-kNN": 53.2031
+    "g32_kmnist_test": {
+     "BRD": 96.338475,
+     "far": 99.10917500000001,
+     "way": 82.961425,
+     "position": 81.3673,
+     "width": 99.9367,
+     "of the input": 99.3832,
+     "of the training image": 99.604,
+     "CFS-kNN": 44.811675
     },
     "g32_omniglot_eval": {
-     "BRD": 99.7331,
-     "position": 86.0202,
-     "of the input": 99.5624,
-     "of the training image": 99.8027,
-     "CFS-kNN": 33.2206
+     "BRD": 97.86749999999999,
+     "far": 99.594025,
+     "way": 86.79322499999999,
+     "position": 85.3405125,
+     "width": 99.73530000000001,
+     "of the input": 99.465975,
+     "of the training image": 99.7319,
+     "CFS-kNN": 33.4698875
+    },
+    "g32_notmnist": {
+     "BRD": 95.99415,
+     "far": 98.698225,
+     "way": 83.756575,
+     "position": 57.4798625,
+     "width": 99.7592,
+     "of the input": 97.601325,
+     "of the training image": 50.0,
+     "CFS-kNN": 53.41264999999999
     }
    }
   }

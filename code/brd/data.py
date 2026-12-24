@@ -8,14 +8,13 @@ splits/<split>/<key>.json       image lists: rows [set, array, indices, transfor
 
 import json
 import math
-import os
 from statistics import NormalDist
 
 import numpy as np
 import torch
 
 from . import models
-from .network import Reader
+from .network import Reader, Reading
 
 CODE, ROOT = models.CODE, models.ROOT
 NPY = f"{ROOT}/data/npy"
@@ -60,7 +59,9 @@ def array(name):
 
 
 def split(name, key):
-    return json.load(open(f"{CODE}/splits/{name}/{key}.json"))
+    """rows [set, array, indices, transform]; in the files, null stands for all images of the array"""
+    with open(f"{CODE}/splits/{name}/{key}.json") as f:
+        return [[n, a, list(range(len(array(a)))) if i is None else i, t] for n, a, i, t in json.load(f)]
 
 
 def to_tensor(images, device):
@@ -90,20 +91,19 @@ def reader(key, device, seed=0, sigma=None, checkpoint=None, kind=Reader, **opti
 
 
 @torch.no_grad()
-def read_images(net, images, transform="none", batch=200):
-    """positions (float16) and widths (float32), on the CPU, of images in memory"""
-    v, tau = [], []
+def read_images(net, images, transform="none", batch=200, training=False):
+    """the Reading, on the CPU, of images in memory; training=True for the training images"""
+    parts = []
     for a in range(0, len(images), batch):
-        p, t = net(TRANSFORMS[transform](to_tensor(images[a : a + batch], net.device)))
-        v.append(p.half().cpu())
-        tau.append(t.cpu())
-    return torch.cat(v), torch.cat(tau)
+        x = TRANSFORMS[transform](to_tensor(images[a : a + batch], net.device))
+        parts.append(net(x, training).stored())
+    return Reading.cat(parts)
 
 
-def read(net, name, indices, transform="none", batch=200):
+def read(net, name, indices, transform="none", batch=200, training=False):
     """the same for images of an array"""
-    images, out = array(name), []
+    images, parts = array(name), []
     for a in range(0, len(indices), batch):
-        part = np.stack([images[int(i)] for i in indices[a : a + batch]])
-        out.append(read_images(net, part, transform, batch))
-    return tuple(torch.cat(x) for x in zip(*out))
+        chosen = np.stack([images[int(i)] for i in indices[a : a + batch]])
+        parts.append(read_images(net, chosen, transform, batch, training))
+    return Reading.cat(parts)

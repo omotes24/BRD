@@ -89,13 +89,13 @@ if __name__ == "__main__":
     sets["CIFAR-10.1"] = np.asarray(array("cifar10.1_v6_data"))
     sets.update({n: take(images, indices) for n, images, indices, _ in rows("other_sources", key)})
 
-    net, bank = reader(key, device), stored_bank(0, key, device)
+    net, bank = reader(key, device), Bank(stored("bank", 0, key, "bank"), device)
     cfs, train = CFS(key, device), CONFIG[key]["train"]
     cfs.fit(cfs.features(take(train, kept(len(array(train)))), zlib.crc32(b"bank")))
 
     def score(x, name):
         return {
-            **bank.score(*read_images(net, x)),
+            **bank.score(read_images(net, x)),
             **cfs.score(cfs.features(x, 100 + zlib.crc32(name.encode()) % 9973)),
         }
 

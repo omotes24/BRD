@@ -19,6 +19,7 @@ import torch
 from generators import GROUPS, MODELS, lists, load, tensor
 
 from brd import data
+from brd.network import Reading
 from brd.score import Bank, auroc, fpr95
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -36,15 +37,12 @@ net = load(a.model, device)
 net.sigma, name = a.times * net.sigma, a.model + ("" if a.times == 1 else f"_x{a.times:g}")
 
 
-@torch.no_grad()
-def read(array, indices, transform="none"):
-    images, v, tau = data.array(array), [], []
+def read(array, indices, transform="none", training=False):
+    images, parts = data.array(array), []
     for i in range(0, len(indices), batch):
         x = tensor(np.stack([images[int(j)] for j in indices[i : i + batch]]), device)
-        q, t = net(data.TRANSFORMS[transform](x))
-        v.append(q.half().cpu())
-        tau.append(t.cpu())
-    return torch.cat(v), torch.cat(tau)
+        parts.append(net(data.TRANSFORMS[transform](x), training).stored())
+    return Reading.cat(parts)
 
 
 kept = data.kept(len(data.array(train)))
@@ -53,7 +51,7 @@ if a.kept:
 values, first = {}, rows[0][0]
 for seed in [int(s) for s in a.seeds.split(",")]:
     net.seed = seed
-    bank = Bank(*read(train, kept), device)
+    bank = Bank(read(train, kept, training=True), device)
     print(
         a.model,
         "seed",
@@ -67,7 +65,7 @@ for seed in [int(s) for s in a.seeds.split(",")]:
         f"{time.time() - start:.0f}s",
         flush=True,
     )
-    scores = {n: bank.score(*read(images, i, t), batch=100) for n, images, i, t in rows}
+    scores = {n: bank.score(read(images, i, t), batch=100) for n, images, i, t in rows}
     np.savez(f"{folder}/{name}_s{seed}.npz", **{f"{n}|{k}": x for n, s in scores.items() for k, x in s.items()})
     for n in list(scores)[1:]:
         for k, x in scores[n].items():

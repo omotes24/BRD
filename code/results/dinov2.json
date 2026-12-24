@@ -1,43 +1,65 @@
 {
  "BRD": [
-  73.29,
-  68.58,
+  76.81588,
+  58.52,
   {
-   "ninco": 72.2051,
-   "inaturalist": 82.8766,
-   "textures": 93.7813,
-   "openimage_o": 78.0683,
-   "places365": 39.5189
+   "ninco": 77.90350000000001,
+   "inaturalist": 92.6713,
+   "textures": 96.0668,
+   "openimage_o": 83.6056,
+   "places365": 33.8322
+  }
+ ],
+ "far": [
+  74.27853,
+  63.48,
+  {
+   "ninco": 75.7342,
+   "inaturalist": 90.6798,
+   "textures": 93.414,
+   "openimage_o": 81.2205,
+   "places365": 30.34415
+  }
+ ],
+ "way": [
+  79.4374,
+  57.84000000000001,
+  {
+   "ninco": 75.847,
+   "inaturalist": 89.38279999999999,
+   "textures": 97.9315,
+   "openimage_o": 82.0248,
+   "places365": 52.00090000000001
   }
  ],
  "position": [
-  68.8551,
+  68.85405,
   77.0,
   {
-   "ninco": 66.8763,
-   "inaturalist": 65.8353,
-   "textures": 95.9861,
-   "openimage_o": 71.7985,
-   "places365": 43.7794
+   "ninco": 66.87565,
+   "inaturalist": 65.833,
+   "textures": 95.9857,
+   "openimage_o": 71.79715,
+   "places365": 43.77875
   }
  ],
  "width": [
-  61.0678,
-  77.5,
+  61.06779,
+  77.49999999999999,
   {
-   "ninco": 59.0589,
+   "ninco": 59.058949999999996,
    "inaturalist": 83.4349,
-   "textures": 50.9361,
-   "openimage_o": 65.7827,
-   "places365": 46.1264
+   "textures": 50.936099999999996,
+   "openimage_o": 65.78265,
+   "places365": 46.12635
   }
  ],
  "relative width": {
   "imagenet": 1.0,
-  "ninco": 0.980546,
-  "inaturalist": 0.889578,
-  "textures": 1.00411,
-  "openimage_o": 0.956151,
-  "places365": 1.01279
+  "ninco": 0.9805464148521423,
+  "inaturalist": 0.8895783424377441,
+  "textures": 1.0041134357452393,
+  "openimage_o": 0.9561505317687988,
+  "places365": 1.0127900838851929
  }
 }

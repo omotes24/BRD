@@ -4,12 +4,14 @@
 
 Reads the features of scripts/extract.py (bank and split) -> <out>/scores/<split>/<model>_s<seed>.npz with the keys '<set>|<score>':
 
-    BRD                              the score of the paper (Eq. 11)
+    BRD                              the score of the paper (Eq. 13)
+    far, way                         its two terms
     position                         no ruler: - sum_k w_k log |v - v_(k)|
-    width                            no training image: the mean of log tau_B(x) over the breaks
-    T, S16, S8, T+S16, T+S8, S16+S8  BRD with these breaks alone
+    width                            no training image: the mean over the breaks of log |v - v_B|
+    T, S16, S8, T+S16, T+S8, S16+S8  BRD with the distance of these breaks alone;  '<breaks>, far': this distance alone
+    one part                         BRD with one width for the whole position
+    x alone                          BRD without the position of T(x)
     nearest, nearest 10, nearest 100, all alike   BRD with other weights: the nearest k training images, or all, alike
-    nearest position                 - |v - v_(1)|
 """
 
 import argparse
@@ -22,37 +24,35 @@ import torch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from brd import data
+from brd.network import BREAKS, Reading
 from brd.score import Bank
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 p.add_argument("--model", required=True, choices=data.KEYS)
 p.add_argument("--split", required=True)
 p.add_argument("--seeds", default="0,1,2")
+p.add_argument("--only", action="store_true", help="BRD and its two terms alone")
 p.add_argument("--out", default=f"{data.ROOT}/runs")
 p.add_argument("--device", default="cuda:0")
 a = p.parse_args()
-
-SOME = {"T": [0], "S16": [1], "S8": [2], "T+S16": [0, 1], "T+S8": [0, 2], "S16+S8": [1, 2]}
 device, start = torch.device(a.device), time.time()
+WEIGHTS = {"nearest": 1, "nearest 10": 10, "nearest 100": 100, "all alike": None}
 
 
-@torch.no_grad()
-def variants(bank, v, tau, batch=200):
+def joined(r):
+    """one part: the whole position with one width"""
+    return Reading(r.v, r.v_T, r.width[:, :, None], r.z, r.z_T, [sum(r.columns)])
+
+
+def with_weights(training, bank, sets, batch=200):
+    """the score with the mean over the nearest k training images; d as before"""
     out = {}
-
-    def add(name, s):
-        out.setdefault(name, []).append(s.float().cpu())
-
-    for i in range(0, len(v), batch):
-        l2, t = bank.l2(v[i : i + batch]), tau[i : i + batch].to(device)
-        for name, breaks in SOME.items():
-            add(name, bank.nearest_first(bank.distance(l2, t, breaks)))
-        rho = bank.distance(l2, t).sort(1)[0]
-        add("nearest", -rho[:, 0])
-        add("nearest 10", -rho[:, :10].mean(1))
-        add("nearest 100", -rho[:, :100].mean(1))
-        add("all alike", -rho.mean(1))
-        add("nearest position", -l2.min(1)[0].sqrt())
+    for name, r in sets.items():
+        for i in range(0, len(r), batch):
+            q = r[i : i + batch]
+            rho, way = bank.distance(q).sort(1)[0], bank.which_way(q)
+            for k, n in WEIGHTS.items():
+                out.setdefault(f"{name}|{k}", []).append((way - bank.d * rho[:, :n].mean(1)).cpu())
     return {k: torch.cat(s).numpy() for k, s in out.items()}
 
 
@@ -61,15 +61,30 @@ for seed in [int(s) for s in a.seeds.split(",")]:
     if os.path.exists(file):
         continue
     folder = f"{a.out}/features/%s/s{seed}/{a.model}"
-    b = np.load(f"{folder % 'bank'}/bank.npz")
-    bank, scores = Bank(torch.from_numpy(b["v"]), torch.from_numpy(b["tau"]), device), {}
-    for name, *_ in data.split(a.split, a.model):
-        f = np.load(f"{folder % a.split}/{name}.npz")
-        v, tau = torch.from_numpy(f["v"]), torch.from_numpy(f["tau"])
-        for k, s in {**bank.score(v, tau), **variants(bank, v, tau)}.items():
-            scores[f"{name}|{k}"] = s
+    training = Reading.load(f"{folder % 'bank'}/bank.npz")
+    sets = {name: Reading.load(f"{folder % a.split}/{name}.npz") for name, *_ in data.split(a.split, a.model)}
+    scores = {}
+
+    def add(score, bank, r=lambda q: q):
+        for name, q in sets.items():
+            s = bank.score(r(q))
+            scores[f"{name}|{score}"], scores[f"{name}|{score}, far"] = s["BRD"], s["far"]
+        return s
+
+    bank = Bank(training, device)
+    for name, q in sets.items():
+        scores.update({f"{name}|{k}": s for k, s in bank.score(q).items()})
+    print(f"{a.model} seed {seed}: N {bank.N}, d {bank.d:.1f}, {time.time() - start:.0f}s", flush=True)
+    if not a.only:
+        scores.update(with_weights(training, bank, sets))
+        del bank
+        for j, name in enumerate(BREAKS):
+            add(name, Bank(training, device, breaks=[j]))
+            add("+".join(b for b in BREAKS if b != name), Bank(training, device, breaks=[i for i in range(3) if i != j]))
+        add("x alone", Bank(training, device, versions=[0]))
+        add("one part", Bank(joined(training), device), joined)
     os.makedirs(os.path.dirname(file), exist_ok=True)
     np.savez(file, **scores)
-    print(f"{a.model} seed {seed}: {bank.N} training images kept, {time.time() - start:.0f}s", flush=True)
-    del bank
+    print(f"{a.model} seed {seed}: {len(scores) // len(sets)} scores of {len(sets)} sets, {time.time() - start:.0f}s", flush=True)
+    bank = None
     torch.cuda.empty_cache()

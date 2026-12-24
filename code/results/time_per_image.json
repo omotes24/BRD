@@ -2,92 +2,92 @@
  "GPU": "NVIDIA GeForce RTX 2080 Ti",
  "edmc10": {
   "BRD": {
-   "median": 2.04199,
-   "smallest": 2.03012
+   "median": 1.128,
+   "smallest": 1.061
   },
   "one pass": {
-   "median": 0.891001,
-   "smallest": 0.883515
+   "median": 0.543,
+   "smallest": 0.523
   },
   "CFS": {
-   "median": 2.51606,
-   "smallest": 1.9122
+   "median": 0.617,
+   "smallest": 0.609
   },
   "CFS-kNN": {
-   "median": 3.05579,
-   "smallest": 2.3836
+   "median": 0.644,
+   "smallest": 0.64
   }
  },
  "l6svhn": {
   "BRD": {
-   "median": 1.26199,
-   "smallest": 0.773883
+   "median": 0.395,
+   "smallest": 0.376
   },
   "one pass": {
-   "median": 0.495801,
-   "smallest": 0.279924
+   "median": 0.163,
+   "smallest": 0.153
   },
   "CFS": {
-   "median": 0.521359,
-   "smallest": 0.517146
+   "median": 0.142,
+   "smallest": 0.137
   },
   "CFS-kNN": {
-   "median": 0.936844,
-   "smallest": 0.537566
+   "median": 0.167,
+   "smallest": 0.16
   }
  },
  "dpceleba": {
   "BRD": {
-   "median": 1.49684,
-   "smallest": 1.22519
+   "median": 0.653,
+   "smallest": 0.623
   },
   "one pass": {
-   "median": 0.532676,
-   "smallest": 0.52912
+   "median": 0.289,
+   "smallest": 0.276
   },
   "CFS": {
-   "median": 1.74105,
-   "smallest": 1.07352
+   "median": 0.334,
+   "smallest": 0.322
   },
   "CFS-kNN": {
-   "median": 1.83988,
-   "smallest": 1.08955
+   "median": 0.362,
+   "smallest": 0.351
   }
  },
  "in64": {
   "BRD": {
-   "median": 3.02179,
-   "smallest": 2.97507
+   "smallest": 2.603,
+   "median": 2.603
   },
   "one pass": {
-   "median": 1.20286,
-   "smallest": 1.19563
+   "smallest": 1.074,
+   "median": 1.074
   },
   "CFS": {
-   "median": 3.02076,
-   "smallest": 2.99285
+   "smallest": 1.682,
+   "median": 1.682
   },
   "CFS-kNN": {
-   "median": 3.02411,
-   "smallest": 2.99715
+   "smallest": 1.685,
+   "median": 1.685
   }
  },
  "fmnist": {
   "BRD": {
-   "median": 1.14907,
-   "smallest": 0.719204
+   "smallest": 0.346,
+   "median": 0.346
   },
   "one pass": {
-   "median": 0.288761,
-   "smallest": 0.286424
+   "smallest": 0.158,
+   "median": 0.158
   },
   "CFS": {
-   "median": 0.580329,
-   "smallest": 0.577529
+   "smallest": 0.106,
+   "median": 0.106
   },
   "CFS-kNN": {
-   "median": 0.913318,
-   "smallest": 0.590934
+   "smallest": 0.121,
+   "median": 0.121
   }
  }
 }

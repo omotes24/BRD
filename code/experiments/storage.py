@@ -85,9 +85,9 @@ def same(seed, times, device):
     scores = {}
     net = reader(KEY, device, seed=seed, sigma=times * sigma_of(KEY))
     for j, kind in enumerate(("usual", "same")):
-        bank = Bank(*read_images(net, images["bank"][:, j], batch=50), device)
+        bank = Bank(read_images(net, images["bank"][:, j], batch=50, training=True), device)
         for n in names:
-            scores[kind, n] = bank.score(*read_images(net, images[n][:, j], batch=50))
+            scores[kind, n] = bank.score(read_images(net, images[n][:, j], batch=50))
         log(kind)
     del net, bank
     torch.cuda.empty_cache()
@@ -125,27 +125,26 @@ def example(seeds, device):
     classes = np.unique(folder, return_inverse=True)[1][kept(len(folder))]
     out = {"auroc": {}, "nearest training image": {}, "relative width": [], "short training images": []}
     for seed in seeds:
-        net, bank = reader(KEY, device, seed=seed), stored_bank(seed, KEY, device)
-        width = bank.tau.log().mean(1).cpu().numpy()
+        net, training = reader(KEY, device, seed=seed), stored("bank", seed, KEY, "bank")
+        bank, width = Bank(training, device), training.width.log().mean(1).numpy()
         width = np.exp(width - np.median(width))
         out["short training images"].append(float((width < 0.7).mean()))
         scores = {}
         for j, kind in enumerate(("usual", "jpeg")):
-            v, tau = read_images(net, images[:, j], batch=50)
-            s, by_position, by_rho = bank.score(v, tau), [], []
-            near = []
-            for a in range(0, len(v), 200):
-                l2 = bank.l2(v[a : a + 200])
-                near.append(l2.min(1)[0].sqrt().cpu())
-                by_position.append(l2.argmin(1).cpu())
-                by_rho.append(bank.distance(l2, tau[a : a + 200].to(device).clamp_min(1e-6)).argmin(1).cpu())
+            r = read_images(net, images[:, j], batch=50)
+            s, by_position, by_rho, near = bank.score(r), [], [], []
+            for a in range(0, len(r), 200):
+                gap = bank.gap(r[a : a + 200])
+                near.append(gap.min(1)[0].cpu())
+                by_position.append(gap.argmin(1).cpu())
+                by_rho.append(bank.distance(r[a : a + 200]).argmin(1).cpu())
             s["nearest position"] = -torch.cat(near).numpy()
             for name, i in (("position", torch.cat(by_position).numpy()), ("BRD", torch.cat(by_rho).numpy())):
                 r = {"same class": float((classes[i] == y).mean()), "short": float((width[i] < 0.7).mean())}
                 r["distinct"] = len(np.unique(i))
                 out["nearest training image"].setdefault(f"{kind}, {name}", []).append(r)
             scores[kind] = s
-        del net, bank
+        del net, bank, training
         torch.cuda.empty_cache()
         cfs = CFS(KEY, device)
         cfs.fit(cfs.features(take(train, kept(len(folder))), 1000003 * seed + zlib.crc32(b"bank")))
@@ -177,10 +176,10 @@ def inside(device):
     for j, kind in enumerate(("usual", "jpeg")):
         width2, floor2 = {b: [] for b in groups}, {b: [] for b in groups}
         for a in range(0, 1000, 20):
-            v = net.run(to_tensor(images[a : a + 20, j], device), versions)
+            v, _ = net.run(to_tensor(images[a : a + 20, j], device), versions)
             for b, g in groups.items():
-                width2[b].append(torch.stack([apart(v, k, 0) ** 2 for k in g]).mean(0).cpu())
-                floor2[b].append(torch.stack([apart(v, k, m) ** 2 for k in g for m in g if k < m]).mean(0).cpu())
+                width2[b].append(torch.stack([(v[k] - v[0]).pow(2).sum(1) for k in g]).mean(0).cpu())
+                floor2[b].append(torch.stack([(v[k] - v[m]).pow(2).sum(1) for k in g for m in g if k < m]).mean(0).cpu())
         out[kind] = {}
         for b in groups:
             w2, f2 = torch.cat(width2[b]).numpy(), torch.cat(floor2[b]).numpy()
@@ -197,16 +196,16 @@ def cifar10(device):
     """1,000 photographs each of Places and SUN, shrunk to 32 x 32 from the distributed file and from a 256 x 256 JPEG of it, against 1,000
     in-distribution images of the evaluation split"""
     key = "edmc10"
-    net, bank, out = reader(key, device), stored_bank(0, key, device), {}
+    net, bank, out = reader(key, device), Bank(stored("bank", 0, key, "bank"), device), {}
     _, images, indices, _ = split("evaluation", key)[0]
-    s_id = bank.score(*read(net, images, indices[:1000]))
+    s_id = bank.score(read(net, images, indices[:1000]))
     draw = np.random.RandomState(20261224)
     for name in ("places_large", "sun"):
         paths = photographs(name)
         paths = [paths[i] for i in draw.choice(len(paths), 1000, replace=False)]
         for kind, change in (("usual", lambda x: x), ("jpeg", lambda x: as_jpeg(x.convert("RGB"), cropped=False))):
             x = np.stack([resize_cc(change(Image.open(p))) for p in paths])
-            s = bank.score(*read_images(net, x))
+            s = bank.score(read_images(net, x))
             out[f"{name}, {kind}"] = {
                 **{m: auroc(s_id[m], s[m]) for m in s},
                 "relative width": relative_width(s["width"], s_id["width"]),

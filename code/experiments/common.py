@@ -29,8 +29,8 @@ from brd.data import (
     split,
     to_tensor,
 )
-from brd.network import Reader, Stop, coordinates, on_maps, output, shared_noise
-from brd.score import Bank, auroc, fpr95, rank_weights, rho2
+from brd.network import Reader, Reading, Stop, coordinates, mean_and_peak, on_maps, output, shared_noise
+from brd.score import Bank, auroc, fpr95, rank_weights
 
 RUNS = f"{ROOT}/runs"
 OUT = f"{RUNS}/experiments"
@@ -67,11 +67,7 @@ def natural(name):
 
 def rows(split_name, key, most=None):
     """[set, array, indices, transform] of the natural sets of a split, the first `most` images of each"""
-    return [
-        [n, a, i[:most] if i else list(range(len(array(a))))[:most], t]
-        for n, a, i, t in split(split_name, key)
-        if natural(n)
-    ]
+    return [[n, a, i[:most], t] for n, a, i, t in split(split_name, key) if natural(n)]
 
 
 def take(name, indices):
@@ -85,14 +81,9 @@ def some_kept(key, n=10000):
     return np.sort(np.random.RandomState(0).permutation(kept(len(array(CONFIG[key]["train"]))))[:n])
 
 
-def features(split_name, seed, key, name):
-    """stored positions and widths"""
-    f = np.load(f"{RUNS}/features/{split_name}/s{seed}/{key}/{name}.npz")
-    return torch.from_numpy(f["v"]), torch.from_numpy(f["tau"])
-
-
-def stored_bank(seed, key, device):
-    return Bank(*features("bank", seed, key, "bank"), device)
+def stored(split_name, seed, key, name):
+    """a Reading that scripts/extract.py has written"""
+    return Reading.load(f"{RUNS}/features/{split_name}/s{seed}/{key}/{name}.npz")
 
 
 def summary(scores, id_set):
@@ -125,9 +116,9 @@ def jigsaw(x, patch, seed=0, share=1.0):
 
 
 class Versions(Reader):
-    """Any number of versions of an image, or of a map inside the network, in one batch.
+    """Any number of versions of an image, or of a map inside the network, in one batch; all of them go through the whole pass.
 
-    v = net.run(x, versions)          [versions, n, D]
+    v, z = net.run(x, versions)          positions [versions, n, D], the columns in the order of PARTS, and strengths [versions, n, blocks]
     A version is (name, change of the input or None, place or None, change of the map or None); places: "into" = the map that enters the
     stage (where S16 shuffles), "first" = the first map of the stage (where S8 shuffles).
     """
@@ -140,8 +131,12 @@ class Versions(Reader):
 
     def _after(self, b):
         def hook(module, inputs, out):
-            if b in self.read:
-                self.v.append(torch.cat(coordinates(output(out)), 1))
+            if self.resolution[b] > 1:
+                m, p = mean_and_peak(output(out))
+                self.z.append(p.log().mean(1))
+                if b in self.half:
+                    for part, c in enumerate(coordinates(m, p), 2 * self.half[b]):
+                        self.v[part].append(c)
             if b == self.last:
                 raise Stop()
             if b in self.edits:
@@ -158,17 +153,19 @@ class Versions(Reader):
 
     @torch.no_grad()
     def run(self, x, versions):
-        n, self.edits, self.v = len(x), {}, []
+        n, self.edits, self.v, self.z = len(x), {}, [[] for _ in self.columns], []
         for j, (_, _, place, change) in enumerate(versions):
             if place:
                 self.edits.setdefault(self.places[place], []).append((slice(j * n, (j + 1) * n), change))
         inputs = torch.cat([change(x) if change else x for _, change, _, _ in versions])
+        noise = self.sigma * self.noise_image(tuple(x.shape[1:])) if self.noise else 0
         try:
-            self.den(inputs + self.sigma * shared_noise(x.shape[1:], self.seed, self.device), self.sigma)
+            self.den(inputs + noise, self.sigma)
         except Stop:
             pass
-        v, self.v, self.edits = torch.cat(self.v, 1), [], {}
-        return v.view(len(versions), n, -1)
+        v, z = torch.cat([torch.cat(c, 1) for c in self.v], 1), torch.stack(self.z, 1)
+        self.v, self.z, self.edits = None, None, {}
+        return v.view(len(versions), n, -1), z.view(len(versions), n, -1)
 
     def shuffled(self, seed):
         return lambda h: self.shuffle(h, seed)
@@ -183,18 +180,18 @@ class Versions(Reader):
             ("S8", None, "first", s),
         ]
 
+    def apart(self, a, b):
+        """how far two versions of every image lie from one another, in every part: [n, parts]"""
+        return torch.stack([c.norm(dim=1) for c in (a - b).split(self.columns, 1)], 1)
 
-def apart(v, a, b):
-    """how far versions a and b of every image lie from one another"""
-    return (v[a] - v[b]).norm(dim=1)
 
-
-def read_versions(net, images, versions, transform="none", change=None, batch=100):
-    """positions of the first version (float16) and distances of the others from it; change: applied to all images beforehand"""
-    v, tau = [], []
+def read_versions(net, images, versions, transform="none", change=None, batch=100, turned=1):
+    """a Reading of the first version, on the CPU; its widths are the distances of the others from it.  turned: the version whose own position
+    and strengths are kept (T(x) in the versions of the paper); change: applied to all images beforehand"""
+    parts = []
     for a in range(0, len(images), batch):
         x = TRANSFORMS[transform](to_tensor(images[a : a + batch], net.device))
-        p = net.run(change(x) if change else x, versions)
-        v.append(p[0].half().cpu())
-        tau.append(torch.stack([apart(p, j, 0) for j in range(1, len(versions))], 1).cpu())
-    return torch.cat(v), torch.cat(tau)
+        v, z = net.run(change(x) if change else x, versions)
+        tau = torch.stack([net.apart(v[j], v[0]) for j in range(1, len(versions))], 1)
+        parts.append(Reading(v[0], v[turned], tau, z[0], z[turned], net.columns).stored())
+    return Reading.cat(parts)

@@ -35,8 +35,8 @@ for seed in [int(s) for s in a.seeds.split(",")]:
         del cfs
     else:
         net = reader(key, device, seed=seed, sigma=sigma)
-        bank = Bank(*read(net, train, images, batch=CONFIG[key]["batch"]), device)
-        scores = {n: bank.score(*read(net, x, i, batch=CONFIG[key]["batch"])) for n, x, i, _ in sets}
+        bank = Bank(read(net, train, images, batch=CONFIG[key]["batch"], training=True), device)
+        scores = {n: bank.score(read(net, x, i, batch=CONFIG[key]["batch"])) for n, x, i, _ in sets}
         del net, bank
         for n, s in scores.items():
             widths.setdefault(n, []).append(relative_width(s["width"], scores[id_set]["width"]))

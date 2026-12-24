@@ -37,10 +37,10 @@ for file in files:
         den, net = load("own", f"{folder}/{file}.pt", device)
     read_ = Versions(den, net, sample, sigma_of("edmc10"))
     get = lambda x, transform="none": read_versions(read_, x, read_.of_the_paper(), transform, batch=125)
-    bank, scores = Bank(*get(take("cifar10_train", images)), device), {}
+    bank, scores = Bank(get(take("cifar10_train", images)), device), {}
     for name, array_, indices, transform in rows("development", "edmc10"):
-        v, tau = get(take(array_, indices), transform)
-        s, logs = bank.score(v, tau), tau.clamp_min(1e-6).log()
+        r = get(take(array_, indices), transform)
+        s, logs = bank.score(r), r.width.clamp_min(1e-6).log()
         s.update({"width T": logs[:, 0].numpy(), "width S": logs[:, 1:].mean(1).numpy()})
         scores[name] = s
     out = summary(scores, ID_SET["edmc10"])

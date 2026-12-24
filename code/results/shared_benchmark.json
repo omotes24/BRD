@@ -1,113 +1,545 @@
 {
  "edmc10": {
   "BRD": {
-   "mean": 96.1881,
-   "without textures": 94.9383,
+   "mean": 97.33396113663481,
+   "without textures": 96.46636931816107,
    "pairs": {
-    "cifar10_test | svhn_test": [98.9644, 4.9644],
-    "cifar10_test | celeba_test": [94.3647, 46.4048],
-    "cifar10_test | cifar100_test": [83.0395, 60.7567],
-    "cifar10_test | textures": [99.8474, 0.602837],
-    "svhn_test | cifar10_test": [95.9466, 16.2367],
-    "svhn_test | celeba_test": [93.1764, 40.2916],
-    "svhn_test | cifar100_test": [89.7663, 36.8367],
-    "svhn_test | textures": [99.981, 0.070922],
-    "celeba_test | cifar10_test": [99.7025, 0.936667],
-    "celeba_test | svhn_test": [99.8983, 0.0320119],
-    "celeba_test | cifar100_test": [99.5858, 1.15667],
-    "celeba_test | textures": [99.9845, 0.0295508]
+    "cifar10_test | svhn_test": [
+     99.50650238168409,
+     1.8003482892849825
+    ],
+    "cifar10_test | celeba_test": [
+     93.89383161339879,
+     53.697024346257884
+    ],
+    "cifar10_test | cifar100_test": [
+     87.61574216666668,
+     54.59333333333333
+    ],
+    "cifar10_test | textures": [
+     99.85649172576832,
+     0.7033096926713948
+    ],
+    "svhn_test | cifar10_test": [
+     98.7940811309158,
+     5.683333333333334
+    ],
+    "svhn_test | celeba_test": [
+     98.67189834420287,
+     5.440336639615269
+    ],
+    "svhn_test | cifar100_test": [
+     98.67627266441303,
+     6.6433333333333335
+    ],
+    "svhn_test | textures": [
+     99.99922354156587,
+     0.0
+    ],
+    "celeba_test | cifar10_test": [
+     92.06876498680828,
+     35.64666666666667
+    ],
+    "celeba_test | svhn_test": [
+     99.91410026109638,
+     0.18951034624052446
+    ],
+    "celeba_test | cifar100_test": [
+     99.05613031426377,
+     4.04
+    ],
+    "celeba_test | textures": [
+     99.95449450883393,
+     0.2304964539007092
+    ]
+   }
+  },
+  "far": {
+   "mean": 97.04006782146712,
+   "without textures": 96.06661220017511,
+   "pairs": {
+    "cifar10_test | svhn_test": [
+     99.59784867342758,
+     1.4456566277402174
+    ],
+    "cifar10_test | celeba_test": [
+     90.6123216611562,
+     71.871555956317
+    ],
+    "cifar10_test | cifar100_test": [
+     79.7604715,
+     66.01666666666667
+    ],
+    "cifar10_test | textures": [
+     99.88960756501183,
+     0.3664302600472813
+    ],
+    "svhn_test | cifar10_test": [
+     98.45137580669945,
+     7.433333333333333
+    ],
+    "svhn_test | celeba_test": [
+     97.88152591978643,
+     10.3513342016498
+    ],
+    "svhn_test | cifar100_test": [
+     98.72926647971728,
+     6.43
+    ],
+    "svhn_test | textures": [
+     99.99868524245846,
+     0.0
+    ],
+    "celeba_test | cifar10_test": [
+     99.73690253147646,
+     0.5633333333333334
+    ],
+    "celeba_test | svhn_test": [
+     99.98781604840224,
+     0.0
+    ],
+    "celeba_test | cifar100_test": [
+     99.8419811809104,
+     0.27
+    ],
+    "celeba_test | textures": [
+     99.99301124855901,
+     0.01773049645390071
+    ]
+   }
+  },
+  "way": {
+   "mean": 85.83178646374336,
+   "without textures": 82.50340718553669,
+   "pairs": {
+    "cifar10_test | svhn_test": [
+     96.41584613808645,
+     22.86672812948166
+    ],
+    "cifar10_test | celeba_test": [
+     92.8561142838059,
+     59.184116487993855
+    ],
+    "cifar10_test | cifar100_test": [
+     90.30709183333335,
+     48.00333333333334
+    ],
+    "cifar10_test | textures": [
+     98.76534574468086,
+     5.803782505910166
+    ],
+    "svhn_test | cifar10_test": [
+     88.03762369391518,
+     37.373333333333335
+    ],
+    "svhn_test | celeba_test": [
+     85.46238025111882,
+     57.70129913502321
+    ],
+    "svhn_test | cifar100_test": [
+     79.50378905449703,
+     58.60666666666666
+    ],
+    "svhn_test | textures": [
+     94.97920181162738,
+     17.281323877068555
+    ],
+    "celeba_test | cifar10_test": [
+     36.809071235347155,
+     84.66000000000001
+    ],
+    "celeba_test | svhn_test": [
+     89.42582011640597,
+     38.5820016390084
+    ],
+    "celeba_test | cifar100_test": [
+     83.71292806332032,
+     39.410000000000004
+    ],
+    "celeba_test | textures": [
+     93.70622533878198,
+     19.45626477541371
+    ]
    }
   },
   "position": {
-   "mean": 92.963,
-   "without textures": 90.8337,
+   "mean": 92.69850959577822,
+   "without textures": 90.60191041760146,
    "pairs": {
-    "cifar10_test | svhn_test": [97.4257, 13.0109],
-    "cifar10_test | celeba_test": [69.4527, 99.2502],
-    "cifar10_test | cifar100_test": [52.0763, 90.4067],
-    "cifar10_test | textures": [98.1701, 11.5248],
-    "svhn_test | cifar10_test": [99.9569, 0.0333333],
-    "svhn_test | celeba_test": [99.1123, 3.0725],
-    "svhn_test | cifar100_test": [99.5419, 1.02],
-    "svhn_test | textures": [99.8903, 0.171395],
-    "celeba_test | cifar10_test": [99.9915, 0.00333333],
-    "celeba_test | svhn_test": [99.9893, 0.0],
-    "celeba_test | cifar100_test": [99.9562, 0.04],
-    "celeba_test | textures": [99.9929, 0.00591017]
+    "cifar10_test | svhn_test": [
+     97.31410987758655,
+     13.535904527760705
+    ],
+    "cifar10_test | celeba_test": [
+     70.02325343151989,
+     99.16341047991182
+    ],
+    "cifar10_test | cifar100_test": [
+     48.999620666666665,
+     92.74333333333334
+    ],
+    "cifar10_test | textures": [
+     97.03121040189126,
+     17.19858156028369
+    ],
+    "svhn_test | cifar10_test": [
+     99.97516838250358,
+     0.0
+    ],
+    "svhn_test | celeba_test": [
+     99.42587639137798,
+     1.8034265103697023
+    ],
+    "svhn_test | cifar100_test": [
+     99.74159214300347,
+     0.48666666666666664
+    ],
+    "svhn_test | textures": [
+     99.94120631762907,
+     0.06501182033096926
+    ],
+    "celeba_test | cifar10_test": [
+     99.99116805263334,
+     0.0
+    ],
+    "celeba_test | svhn_test": [
+     99.99064127907356,
+     0.0
+    ],
+    "celeba_test | cifar100_test": [
+     99.95576353404802,
+     0.036666666666666674
+    ],
+    "celeba_test | textures": [
+     99.99250467140523,
+     0.0059101654846335705
+    ]
    }
   },
   "width": {
-   "mean": 60.0279,
-   "without textures": 50.005,
+   "mean": 59.971964391130506,
+   "without textures": 49.64457937542954,
    "pairs": {
-    "cifar10_test | svhn_test": [96.7315, 19.0087],
-    "cifar10_test | celeba_test": [93.6179, 50.551],
-    "cifar10_test | cifar100_test": [87.1863, 59.8767],
-    "cifar10_test | textures": [98.9627, 4.78132],
-    "svhn_test | cifar10_test": [3.26854, 99.9333],
-    "svhn_test | celeba_test": [23.4312, 99.9249],
-    "svhn_test | cifar100_test": [22.0541, 98.9867],
-    "svhn_test | textures": [78.4959, 57.0095],
-    "celeba_test | cifar10_test": [6.38212, 99.15],
-    "celeba_test | svhn_test": [76.5688, 58.5062],
-    "celeba_test | cifar100_test": [40.805, 89.0333],
-    "celeba_test | textures": [92.8304, 21.4775]
+    "cifar10_test | svhn_test": [
+     95.40522273868059,
+     26.103769719319814
+    ],
+    "cifar10_test | celeba_test": [
+     92.28452384530608,
+     56.96156029789935
+    ],
+    "cifar10_test | cifar100_test": [
+     84.02173433333333,
+     65.50666666666666
+    ],
+    "cifar10_test | textures": [
+     98.83909751773051,
+     5.904255319148935
+    ],
+    "svhn_test | cifar10_test": [
+     4.594777261319401,
+     99.90333333333335
+    ],
+    "svhn_test | celeba_test": [
+     27.03901052262565,
+     99.88979060214406
+    ],
+    "svhn_test | cifar100_test": [
+     23.680941405449705,
+     98.72000000000001
+    ],
+    "svhn_test | textures": [
+     81.1408468582403,
+     52.68321513002365
+    ],
+    "celeba_test | cifar10_test": [
+     7.715476154693918,
+     99.04333333333334
+    ],
+    "celeba_test | svhn_test": [
+     72.96098947737435,
+     64.59357713583282
+    ],
+    "celeba_test | cifar100_test": [
+     39.09853864008283,
+     89.84333333333335
+    ],
+    "celeba_test | textures": [
+     92.88241393872944,
+     21.51891252955083
+    ]
    }
   }
  },
  "dpceleba": {
   "BRD": {
-   "mean": 94.7476,
-   "without textures": 93.9392,
+   "mean": 94.14006758376638,
+   "without textures": 92.89341896936439,
    "pairs": {
-    "cifar10_test | svhn_test": [91.2203, 46.0856],
-    "cifar10_test | celeba_test": [93.4632, 45.1358],
-    "cifar10_test | cifar100_test": [65.3975, 82.86],
-    "cifar10_test | textures": [92.2491, 28.8121],
-    "svhn_test | cifar10_test": [97.6081, 12.3833],
-    "svhn_test | celeba_test": [99.8106, 0.136927],
-    "svhn_test | cifar100_test": [97.9844, 10.34],
-    "svhn_test | textures": [99.2748, 3.24468],
-    "celeba_test | cifar10_test": [99.9882, 0.0],
-    "celeba_test | svhn_test": [99.9919, 0.0],
-    "celeba_test | cifar100_test": [99.9882, 0.0],
-    "celeba_test | textures": [99.9943, 0.0]
+    "cifar10_test | svhn_test": [
+     93.76261818787134,
+     36.425681212866216
+    ],
+    "cifar10_test | celeba_test": [
+     85.6114335570918,
+     87.77677587416092
+    ],
+    "cifar10_test | cifar100_test": [
+     66.22370883333333,
+     81.66333333333334
+    ],
+    "cifar10_test | textures": [
+     94.13490189125297,
+     25.141843971631204
+    ],
+    "svhn_test | cifar10_test": [
+     98.22371491497644,
+     8.453333333333333
+    ],
+    "svhn_test | celeba_test": [
+     93.90550699781745,
+     36.58785024880607
+    ],
+    "svhn_test | cifar100_test": [
+     98.34729051423888,
+     8.023333333333332
+    ],
+    "svhn_test | textures": [
+     99.51156223800204,
+     1.867612293144208
+    ],
+    "celeba_test | cifar10_test": [
+     99.98889690411782,
+     0.0
+    ],
+    "celeba_test | svhn_test": [
+     99.98921788726996,
+     0.0
+    ],
+    "celeba_test | cifar100_test": [
+     99.98838292756237,
+     0.0
+    ],
+    "celeba_test | textures": [
+     99.99357615166214,
+     0.0
+    ]
+   }
+  },
+  "far": {
+   "mean": 94.48416032609738,
+   "without textures": 93.34382599261832,
+   "pairs": {
+    "cifar10_test | svhn_test": [
+     93.29180662261831,
+     41.36959639418152
+    ],
+    "cifar10_test | celeba_test": [
+     83.12491767691948,
+     92.99335403934141
+    ],
+    "cifar10_test | cifar100_test": [
+     66.29049083333332,
+     81.83
+    ],
+    "cifar10_test | textures": [
+     94.0529036643026,
+     26.17612293144208
+    ],
+    "svhn_test | cifar10_test": [
+     98.97861247695145,
+     3.56
+    ],
+    "svhn_test | celeba_test": [
+     99.61211457218418,
+     0.22208863507330598
+    ],
+    "svhn_test | cifar100_test": [
+     99.09955746773203,
+     3.1966666666666668
+    ],
+    "svhn_test | textures": [
+     99.68553535583048,
+     0.9869976359338061
+    ],
+    "celeba_test | cifar10_test": [
+     99.86152656714425,
+     0.0
+    ],
+    "celeba_test | svhn_test": [
+     99.96321680394759,
+     0.0
+    ],
+    "celeba_test | cifar100_test": [
+     99.8721909127342,
+     0.043333333333333335
+    ],
+    "celeba_test | textures": [
+     99.97705095947076,
+     0.0059101654846335705
+    ]
+   }
+  },
+  "way": {
+   "mean": 69.81282819401038,
+   "without textures": 67.76425064361123,
+   "pairs": {
+    "cifar10_test | svhn_test": [
+     67.20129238373285,
+     78.64295226388036
+    ],
+    "cifar10_test | celeba_test": [
+     68.9749228534215,
+     74.1592358815082
+    ],
+    "cifar10_test | cifar100_test": [
+     52.27085983333333,
+     93.66333333333334
+    ],
+    "cifar10_test | textures": [
+     61.94506914893617,
+     86.67257683215131
+    ],
+    "svhn_test | cifar10_test": [
+     60.567181929932396,
+     86.18333333333334
+    ],
+    "svhn_test | celeba_test": [
+     5.344983436671451,
+     99.90147947767424
+    ],
+    "svhn_test | cifar100_test": [
+     55.5544975414874,
+     87.77000000000002
+    ],
+    "svhn_test | textures": [
+     65.93818450940904,
+     77.60047281323877
+    ],
+    "celeba_test | cifar10_test": [
+     99.98881107437465,
+     0.0
+    ],
+    "celeba_test | svhn_test": [
+     99.98764375320688,
+     0.0
+    ],
+    "celeba_test | cifar100_test": [
+     99.98806298634072,
+     0.0
+    ],
+    "celeba_test | textures": [
+     99.99242887727819,
+     0.0
+    ]
    }
   },
   "position": {
-   "mean": 95.5426,
-   "without textures": 95.2621,
+   "mean": 95.54390609243019,
+   "without textures": 95.21433113925202,
    "pairs": {
-    "cifar10_test | svhn_test": [95.4769, 26.9566],
-    "cifar10_test | celeba_test": [99.9611, 0.0300571],
-    "cifar10_test | cifar100_test": [64.6711, 83.7767],
-    "cifar10_test | textures": [89.7928, 37.2045],
-    "svhn_test | cifar10_test": [98.5766, 5.55333],
-    "svhn_test | celeba_test": [99.9983, 0.0],
-    "svhn_test | cifar100_test": [98.7306, 5.10667],
-    "svhn_test | textures": [99.3659, 2.29314],
-    "celeba_test | cifar10_test": [99.9764, 0.0],
-    "celeba_test | svhn_test": [99.9942, 0.0],
-    "celeba_test | cifar100_test": [99.9737, 0.01],
-    "celeba_test | textures": [99.9935, 0.0]
+    "cifar10_test | svhn_test": [
+     95.56281871030528,
+     26.423888547428806
+    ],
+    "cifar10_test | celeba_test": [
+     99.75619109641652,
+     0.13525698827772767
+    ],
+    "cifar10_test | cifar100_test": [
+     64.55033983333334,
+     83.98
+    ],
+    "cifar10_test | textures": [
+     90.21388091016547,
+     36.27068557919622
+    ],
+    "svhn_test | cifar10_test": [
+     98.55955132145051,
+     5.473333333333333
+    ],
+    "svhn_test | celeba_test": [
+     99.99183002611744,
+     0.0
+    ],
+    "svhn_test | cifar100_test": [
+     98.72181264085229,
+     4.993333333333333
+    ],
+    "svhn_test | textures": [
+     99.40135429335199,
+     2.062647754137116
+    ],
+    "celeba_test | cifar10_test": [
+     99.89796638613366,
+     0.0
+    ],
+    "celeba_test | svhn_test": [
+     99.9906194054095,
+     0.0
+    ],
+    "celeba_test | cifar100_test": [
+     99.89785083324983,
+     0.03333333333333333
+    ],
+    "celeba_test | textures": [
+     99.9826576523764,
+     0.0059101654846335705
+    ]
    }
   },
   "width": {
-   "mean": 63.1758,
-   "without textures": 56.8094,
+   "mean": 63.08135188358514,
+   "without textures": 56.92884682046335,
    "pairs": {
-    "cifar10_test | svhn_test": [48.8313, 94.5772],
-    "cifar10_test | celeba_test": [0.016835, 99.995],
-    "cifar10_test | cifar100_test": [55.1698, 90.1333],
-    "cifar10_test | textures": [73.1982, 54.604],
-    "svhn_test | cifar10_test": [51.1687, 95.3433],
-    "svhn_test | celeba_test": [0.0217989, 99.995],
-    "svhn_test | cifar100_test": [56.1312, 90.65],
-    "svhn_test | textures": [73.6645, 55.2009],
-    "celeba_test | cifar10_test": [99.9832, 0.01],
-    "celeba_test | svhn_test": [99.9782, 0.0204876],
-    "celeba_test | cifar100_test": [99.9838, 0.01],
-    "celeba_test | textures": [99.9616, 0.0472813]
+    "cifar10_test | svhn_test": [
+     49.67358552294612,
+     94.90754968244211
+    ],
+    "cifar10_test | celeba_test": [
+     0.16552558193901748,
+     99.99499048191564
+    ],
+    "cifar10_test | cifar100_test": [
+     56.13658233333334,
+     89.88333333333333
+    ],
+    "cifar10_test | textures": [
+     72.4582958037825,
+     55.25413711583925
+    ],
+    "svhn_test | cifar10_test": [
+     50.32641447705388,
+     95.02999999999999
+    ],
+    "svhn_test | celeba_test": [
+     0.24357222946092968,
+     99.99499048191564
+    ],
+    "svhn_test | cifar100_test": [
+     56.362292883118215,
+     89.89666666666666
+    ],
+    "svhn_test | textures": [
+     72.63209805607501,
+     55.526004728132385
+    ],
+    "celeba_test | cifar10_test": [
+     99.83447441806099,
+     0.49666666666666665
+    ],
+    "celeba_test | svhn_test": [
+     99.75642777053906,
+     0.8195041999590248
+    ],
+    "celeba_test | cifar100_test": [
+     99.86074616771866,
+     0.33666666666666667
+    ],
+    "celeba_test | textures": [
+     99.52620735899391,
+     1.8617021276595747
+    ]
    }
   }
  }

@@ -20,13 +20,13 @@ device, key, pairs = device_of(a.gpu), a.model, {}
 sets = {n: np.arange(len(array(n))) for n, *_ in split("shared_benchmark", key)}
 for seed in [int(s) for s in a.seeds.split(",")]:
     net = reader(key, device, seed=seed)
-    get = lambda name, indices: read(net, name, indices, batch=CONFIG[key]["batch"])
+    get = lambda name, indices, training=False: read(net, name, indices, batch=CONFIG[key]["batch"], training=training)
     images = {n: get(n, i) for n, i in sets.items()}
     log(key, seed, "test images")
     for data_set in ("cifar10", "svhn", "celeba"):
         train, s_id = f"{data_set}_train", f"{data_set}_test"
-        bank = Bank(*get(train, kept(len(array(train)))), device)
-        scores = {n: bank.score(*f) for n, f in images.items()}
+        bank = Bank(get(train, kept(len(array(train))), True), device)
+        scores = {n: bank.score(f) for n, f in images.items()}
         for n in sets:
             for m in scores[n] if n != s_id else ():
                 value = [f(scores[s_id][m], scores[n][m]) for f in (auroc, fpr95)]
