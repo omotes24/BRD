@@ -66,6 +66,6 @@ if __name__ == "__main__":
     partition = [line.split() for line in open(f"{sources.RAW}/list_eval_partition.txt")]
     write("in64_celeba_test", [f"{sources.CELEBA}/{f}" for f, part in partition if part == "2"])
     train = []
-    for c in sorted(os.listdir(sources.IMAGENET_TRAIN)):
-        train += [f"{sources.IMAGENET_TRAIN}/{c}/{f}" for f in sorted(os.listdir(f"{sources.IMAGENET_TRAIN}/{c}"))[:10]]
+    for folder in sorted(f.path for f in os.scandir(sources.IMAGENET_TRAIN) if f.is_dir()):
+        train += [f"{folder}/{f}" for f in sorted(os.listdir(folder))[:10]]
     write("in64_imagenet_train10", train)

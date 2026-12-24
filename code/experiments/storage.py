@@ -1,8 +1,8 @@
 """Traces of how a file was stored (Fig. 2, Section 6.5, and the table of ImageNet-64 without the traces in the appendix).
 
     python experiments/storage.py --prepare                 the images -> runs/experiments/storage/images/<set>.npy [n, 2, 64, 64, 3]
-    python experiments/storage.py --same --seed 0           -> storage/same_s<seed>.json     (BRD, its parts, CFS)
-    python experiments/storage.py --same --seed 0 --times 16        -> storage/same_x16_s<seed>.json     (BRD and its parts)
+    python experiments/storage.py --same                    -> storage/same_s<seed>.json     (BRD, its parts, CFS)
+    python experiments/storage.py --same --times 16         -> storage/same_x16_s<seed>.json     (BRD and its parts)
     python experiments/storage.py --example                 -> storage/example.json, storage/example_scores.npz     (Fig. 2)
     python experiments/storage.py --inside                  -> storage/inside.json     (Proposition 1, measured on both kinds of images)
     python experiments/storage.py --cifar10                 -> storage/cifar10.json    (the CIFAR-10 model with large photographs)
@@ -33,12 +33,14 @@ from prep_data import resize_cc
 KEY, ID, IMAGES = "in64", "in64_imagenet_test", f"{OUT}/storage/images"
 
 
-def as_jpeg(image, size=256, quality=75):
-    w, h = image.size
-    m = min(w, h)
-    square = image.crop(((w - m) // 2, (h - m) // 2, (w - m) // 2 + m, (h - m) // 2 + m))
+def as_jpeg(image, cropped=True, size=256, quality=75):
+    """saved as a JPEG of size x size: the central square, or (cropped=False) the whole image squeezed, as the files of Places365 are"""
+    if cropped:
+        w, h = image.size
+        m = min(w, h)
+        image = image.crop(((w - m) // 2, (h - m) // 2, (w - m) // 2 + m, (h - m) // 2 + m))
     file = io.BytesIO()
-    square.resize((size, size), Image.BICUBIC).save(file, "JPEG", quality=quality)
+    image.resize((size, size), Image.BICUBIC).save(file, "JPEG", quality=quality)
     return Image.open(file)
 
 
@@ -48,12 +50,16 @@ def both(path):
         return np.stack([crop(image, 64), crop(as_jpeg(image), 64)])
 
 
-def large_photographs(name, n=2000):
-    """images of SUN or of Places that are not among the unused sets"""
+def photographs(name):
+    """the files of SUN or of Places that are not among the unused sets"""
     used = set(open(f"{data.NPY}/af64_sun_paths.txt").read().split("\n"))
-    paths = [
+    return [
         p for p in sources.files_of(dict(sun=sources.SUN, places_large=sources.PLACES_LARGE)[name]) if p not in used
     ]
+
+
+def large_photographs(name, n=2000):
+    paths = photographs(name)
     return [paths[i] for i in np.random.RandomState(20261224 + len(name)).choice(len(paths), n, replace=False)]
 
 
@@ -188,13 +194,17 @@ def inside(device):
 
 
 def cifar10(device):
-    """1,000 photographs each of Places and SUN, shrunk to 32 x 32 from the distributed file and from a 256 x 256 JPEG of it"""
+    """1,000 photographs each of Places and SUN, shrunk to 32 x 32 from the distributed file and from a 256 x 256 JPEG of it, against 1,000
+    in-distribution images of the evaluation split"""
     key = "edmc10"
     net, bank, out = reader(key, device), stored_bank(0, key, device), {}
-    s_id = bank.score(*read(net, *split("evaluation", key)[0][1:3]))
+    _, images, indices, _ = split("evaluation", key)[0]
+    s_id = bank.score(*read(net, images, indices[:1000]))
+    draw = np.random.RandomState(20261224)
     for name in ("places_large", "sun"):
-        paths = large_photographs(name)[:1000]
-        for kind, change in (("usual", lambda x: x), ("jpeg", lambda x: as_jpeg(x.convert("RGB")))):
+        paths = photographs(name)
+        paths = [paths[i] for i in draw.choice(len(paths), 1000, replace=False)]
+        for kind, change in (("usual", lambda x: x), ("jpeg", lambda x: as_jpeg(x.convert("RGB"), cropped=False))):
             x = np.stack([resize_cc(change(Image.open(p))) for p in paths])
             s = bank.score(*read_images(net, x))
             out[f"{name}, {kind}"] = {
@@ -209,17 +219,17 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     for name in ("prepare", "same", "example", "inside", "cifar10"):
         p.add_argument(f"--{name}", action="store_true")
-    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--seeds", default="0,1,2", help="noise seeds for --same and --example")
     p.add_argument("--times", type=float, default=1, help="times the noise of the rule")
     p.add_argument("--gpu", type=int, default=0)
     a = p.parse_args()
     if a.prepare:
         prepare()
-    device = device_of(a.gpu)
-    if a.same:
-        same(a.seed, a.times, device)
+    device, seeds = device_of(a.gpu), [int(s) for s in a.seeds.split(",")]
+    for seed in seeds if a.same else ():
+        same(seed, a.times, device)
     if a.example:
-        example((0, 1, 2), device)
+        example(seeds, device)
     if a.inside:
         inside(device)
     if a.cifar10:

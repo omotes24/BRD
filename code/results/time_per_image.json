@@ -16,10 +16,6 @@
   "CFS-kNN": {
    "median": 3.05579,
    "smallest": 2.3836
-  },
-  "CFS-kNN stopped": {
-   "median": 1.3807,
-   "smallest": 1.02792
   }
  },
  "l6svhn": {
@@ -38,10 +34,6 @@
   "CFS-kNN": {
    "median": 0.936844,
    "smallest": 0.537566
-  },
-  "CFS-kNN stopped": {
-   "median": 0.384538,
-   "smallest": 0.279869
   }
  },
  "dpceleba": {
@@ -60,10 +52,6 @@
   "CFS-kNN": {
    "median": 1.83988,
    "smallest": 1.08955
-  },
-  "CFS-kNN stopped": {
-   "median": 0.658901,
-   "smallest": 0.655831
   }
  },
  "in64": {
@@ -82,10 +70,6 @@
   "CFS-kNN": {
    "median": 3.02411,
    "smallest": 2.99715
-  },
-  "CFS-kNN stopped": {
-   "median": 1.80969,
-   "smallest": 1.79408
   }
  },
  "fmnist": {
@@ -104,10 +88,6 @@
   "CFS-kNN": {
    "median": 0.913318,
    "smallest": 0.590934
-  },
-  "CFS-kNN stopped": {
-   "median": 0.338616,
-   "smallest": 0.220373
   }
  }
 }

@@ -33,10 +33,11 @@
   }
  ],
  "relative width": {
-  "ninco": 0.975472,
-  "inaturalist": 0.881216,
-  "textures": 1.00316,
-  "openimage_o": 0.956321,
-  "places365": 1.00942
+  "imagenet": 1.0,
+  "ninco": 0.980546,
+  "inaturalist": 0.889578,
+  "textures": 1.00411,
+  "openimage_o": 0.956151,
+  "places365": 1.01279
  }
 }

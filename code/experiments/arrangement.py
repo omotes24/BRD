@@ -61,15 +61,17 @@ def measure(key, device):
 def summarize(z, id_set):
     """medians over the images of a set; the unit of all lengths is that of the in-distribution images
 
-    dose, ood   width (S8, from the four shuffles), with a share of the patches in other places, and of the out-of-distribution sets
-    equal       the share of the patches at which the in-distribution images have the width of that set
-    floor       length of the chance part (Eq. 5): distance of two shuffled versions from one another (S8)
-    ratio       squared width over squared chance part (S8); 1 where the arrangement means nothing
+    dose, ood          width (S8, from the four shuffles), with a share of the patches in other places, and of the out-of-distribution sets
+    patch, contrast    the same for patches of other sizes in other places, and with less contrast
+    equal              the share of the patches at which the in-distribution images have the width of that set
+    floor, ood_floor   length of the chance part (Eq. 5): distance of two shuffled versions from one another (S8)
+    ratio, ratio16     squared width over squared chance part (S8, S16); 1 where the arrangement means nothing
     """
     sets = list(dict.fromkeys(k.split("|")[0] for k in z.files))
     ood = [s for s in sets if s != id_set and not s.startswith(("dose", "patch", "contrast", "garment", "bank"))]
     length = lambda s, part: float(np.median(np.sqrt(z[f"{s}|S8 {part}"])))
-    ratio = lambda s: float(np.median(z[f"{s}|S8 A"] / z[f"{s}|S8 B"]))
+    ratio = lambda s, b: float(np.median(z[f"{s}|{b} A"] / z[f"{s}|{b} B"]))
+    all_moved = [id_set, *ood, "dose 1.0"]
     doses = {"0.0": id_set, **{s.split()[1]: s for s in sets if s.startswith("dose")}}
     dose = {share: length(s, "A") / length(id_set, "A") for share, s in doses.items()}
     shares, widths = [float(s) for s in dose], list(dose.values())
@@ -81,9 +83,11 @@ def summarize(z, id_set):
         dose=dose,
         ood=of_ood,
         equal=equal,
-        floor={id_set: length(id_set, "B") / length(id_set, "A")},
+        floor={s: length(s, "B") / length(id_set, "A") for s in doses.values()},
         ood_floor={s: length(s, "B") / length(id_set, "A") for s in ood},
-        ratio={s: ratio(s) for s in [id_set, *ood, "dose 1.0"]},
+        ratio={s: ratio(s, "S8") for s in all_moved},
+        ratio16={s: ratio(s, "S16") for s in all_moved},
+        patch={s: length(s, "A") / length(id_set, "A") for s in sets if s.startswith("patch")},
         contrast={s: length(s, "A") / length(id_set, "A") for s in sets if s.startswith(("contrast", "garment"))},
     )
 

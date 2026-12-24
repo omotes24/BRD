@@ -9,7 +9,7 @@ brd/                the detector
   models.py           the five generative models as denoisers D(y, sigma)
   data.py             configurations, noise level, image arrays and lists
 scripts/            extract.py -> score.py -> evaluate.py: the main comparison
-prior_detectors/    cfs.py: CFS and CFS-kNN; slower/: statistics of seven of the eight slower detectors
+prior_detectors/    cfs.py: CFS and CFS-kNN; slower/: seven of the eight slower detectors
 experiments/        the other experiments, one script each (table below)
 other_models/       ADM, EDM2 (512 x 512), DiT, U-ViT, flow matching, VAE                         (Section 6.4)
 train/              the networks trained by us: diffusion, flow matching, VAE
@@ -56,15 +56,17 @@ $BRD_ROOT/data/npy/    image arrays, written by data_prep/
 $BRD_ROOT/runs/        what the scripts write
 ```
 
-| in-distribution | key | checkpoint | third-party code |
-|---|---|---|---|
-| CIFAR-10 | `edmc10` | EDM, unconditional, VP (`edm-cifar10-32x32-uncond-vp.pkl`) | edm |
-| SVHN | `l6svhn` | VP-SDE model released with Kamkari et al. (2024) | diffusers |
-| CelebA | `dpceleba` | iDDPM model released with DiffPath (Heng et al., 2024) | improved-diffusion |
-| ImageNet-64 | `in64` | EDM2-XS, unconditional (`edm2-img64-xs-uncond-2147483-0.100.pkl`) | edm2 |
-| FashionMNIST | `fmnist` | trained by us: `python train/diffusion.py --data g32_fmnist_train --out fmnist_s` | edm |
+Third-party code, cloned under these names: [edm](https://github.com/NVlabs/edm) (commit 008a4e5), [edm2](https://github.com/NVlabs/edm2) (4bf8162), [improved-diffusion](https://github.com/openai/improved-diffusion) (1bc7bbb), [guided-diffusion](https://github.com/openai/guided-diffusion) (22e0df8), [U-ViT](https://github.com/baofff/U-ViT).
 
-The public weights are used as they are; neither they nor ours are part of this repository. A network trained again will not have identical weights. EDM and EDM2 define modules of the same names, so the two kinds are never loaded in one process.
+| in-distribution | key | checkpoint and its source | file in `ckpt/` | code |
+|---|---|---|---|---|
+| CIFAR-10 | `edmc10` | EDM, unconditional, VP ([file](https://nvlabs-fi-cdn.nvidia.com/edm/pretrained/edm-cifar10-32x32-uncond-vp.pkl)) | `edm-cifar10-32x32-uncond-vp.pkl` | edm |
+| SVHN | `l6svhn` | VP-SDE model of Kamkari et al. (2024): `diffusion_svhn_regretless_ixiwzx2l_final` of [dgm_ood_detection](https://github.com/layer6ai-labs/dgm_ood_detection), renamed | `layer6_svhn_vpsde.pt` | diffusers |
+| CelebA | `dpceleba` | iDDPM model of [DiffPath](https://github.com/clear-nus/diffpath) (Heng et al., 2024): [`celeba_ema_0.9999_499999.pt`](https://huggingface.co/ajrheng/diffpath/resolve/main/celeba_ema_0.9999_499999.pt), renamed | `diffpath_celeba32.pt` | improved-diffusion |
+| ImageNet-64 | `in64` | EDM2-XS, unconditional ([file](https://nvlabs-fi-cdn.nvidia.com/edm2/raw-snapshots/edm2-img64-xs-uncond/edm2-img64-xs-uncond-2147483-0.100.pkl)) | `edm2-img64-xs-uncond-2147483-0.100.pkl` | edm2 |
+| FashionMNIST | `fmnist` | trained by us: `python train/diffusion.py --data g32_fmnist_train --out fmnist_s` | `fmnist_s/final.pt` | edm |
+
+The public weights are used as they are; neither they nor ours are part of this repository. A network trained again will not have identical weights. EDM and EDM2 define modules of the same names, so the two kinds are never loaded in one process. The files of the other generative models are listed in `other_models/generators.py`.
 
 ## Data
 
@@ -99,7 +101,8 @@ for m in edmc10 l6svhn dpceleba in64 fmnist; do
   python scripts/score.py --model $m --split evaluation
   python prior_detectors/cfs.py --model $m --split evaluation
 done
-python scripts/evaluate.py --split evaluation --also $BRD_ROOT/runs/scores_cfs/evaluation= --json main.json
+python scripts/evaluate.py --split evaluation --json main.json \
+  --also $BRD_ROOT/runs/scores_cfs/evaluation=
 ```
 
 `main.json` has AUROC, FPR95 and 95 % intervals of every pair, every data set and the mean of the five, for BRD, its parts, and CFS. The average is over the noise seeds 0, 1 and 2.
@@ -108,24 +111,24 @@ python scripts/evaluate.py --split evaluation --also $BRD_ROOT/runs/scores_cfs/e
 
 | script | content | in the paper | results |
 |---|---|---|---|
-| `arrangement.py` | patches in other places; the two lengths of Proposition 1 | Figs. 1b and 5, 5.2 | `arrangement.json` |
-| `classes.py` | classes of CIFAR-100, similarity measured by DINOv2, digits of SVHN | Fig. 4, 5.1, 7 | `classes.json`, `similarity.json`, `digits.json` |
-| `shuffle_all.py` | all images with shuffled patches | 5.2, Table A5 | `shuffle_all.json` |
-| `image_statistics.py` | exchanged models; contrast, code length and other statistics | 5.1, 5.2, Tables A4 and A6 | `image_statistics.json` |
-| `learning.py` | networks read while they learn, with and without the arrangement | Figs. 6 and A2, 5.3 | `learning.json` |
+| `arrangement.py` | patches in other places; the two lengths of Proposition 1 | Figs. 1b and 5, Sec. 5.2 | `arrangement.json` |
+| `classes.py` | classes of CIFAR-100, similarity measured by DINOv2, digits of SVHN | Fig. 4, Secs. 5.1 and 7 | `classes.json`, `similarity.json`, `digits.json` |
+| `shuffle_all.py` | all images with shuffled patches | Sec. 5.2, Table A5 | `shuffle_all.json` |
+| `image_statistics.py` | exchanged models; contrast, code length and other statistics | Secs. 5.1 and 5.2, Tables A4 and A6 | `image_statistics.json` |
+| `learning.py` | networks read while they learn, with and without the arrangement | Figs. 6 and A2, Sec. 5.3 | `learning.json` |
 | `rulers.py` | the same positions with other rulers | Table 1 | `rulers.json` |
-| `shared_benchmark.py` | one model for three in-distribution data sets | 6.3, Table A2 | `shared_benchmark.json` |
+| `shared_benchmark.py` | one model for three in-distribution data sets | Sec. 6.3, Table A2 | `shared_benchmark.json` |
 | `../other_models/run.py`, `cfs.py`, `vae_bound.py` | other generative models | Table 3, Tables A9 and A10 | `other_models.json` |
 | `kinds.py` | kind, source and storage as the noise grows | Fig. 7 | `kinds.json` |
-| `storage.py` | traces of JPEG and of small files | Fig. 2, 6.5, Table A7 | `storage.json` |
-| `noise.py` | 16 times the noise of the rule | 6.5, Tables A3 and A17 | `noise_x16.json` |
+| `storage.py` | traces of JPEG and of small files | Fig. 2, Sec. 6.5, Table A7 | `storage.json` |
+| `noise.py` | 16 times the noise of the rule | Sec. 6.5, Tables A3 and A17 | `noise_x16.json` |
 | `processed.py` | CIFAR-10-C, CIFAR-10.1, STL-10 | Table A14 | `processed.json` |
 | `contamination.py` | out-of-distribution images among the training images that are kept | Table 4 | `contamination.json` |
-| `breaks.py` | seventeen ways to break an image | 6.7, Table A13 | `breaks.json` |
-| `choices.py` | other numbers of a channel, distances, blocks | 6.7, Table A11 | `choices.json` |
+| `breaks.py` | seventeen ways to break an image | Sec. 6.7, Table A13 | `breaks.json` |
+| `choices.py` | other numbers of a channel, distances, blocks | Sec. 6.7, Table A11 | `choices.json` |
 | `settings.py` | noise level, stage | Tables A16 and A18 | `settings.json` |
 | `train_images.py` | number of training images | Table A12 | `train_images.json` |
-| `dinov2.py` | a network that has seen every kind of image | 7 | `dinov2.json` |
+| `dinov2.py` | a network that has seen every kind of image | Sec. 7 | `dinov2.json` |
 | `time_per_image.py` | milliseconds per image | Table 2 | `time_per_image.json` |
 
 Every script says at its top how it is called, what it needs and what it writes. The 20 pairs of Table A15 come from the main scripts with `--split unused_sets --models edmc10,l6svhn,dpceleba,in64` (`unused_sets.json`).
@@ -134,14 +137,26 @@ Every script says at its top how it is called, what it needs and what it writes.
 
 ## Agreement with the code behind the paper
 
-The scripts were written anew from the ones that produced the numbers. They were run again and compared with the stored output (noise seed 0, unless another is named):
+The scripts were written anew from the ones that produced the numbers of the paper. They were run again on the same images, and their output was compared with the stored output (noise seed 0, unless others are named):
 
-| run again | models | agreement |
+| run again | on | largest difference (AUROC in points) |
 |---|---|---|
-| `extract.py`: positions and widths of 800 images, seeds 0 and 1 | all five | widths within 0.13 %; positions within fp16 rounding |
-| `extract.py`, `score.py`: all evaluation images | SVHN, CelebA, ImageNet-64, FashionMNIST | mean AUROC within 0.001 |
-| `cfs.py` | the same four | mean AUROC within 0.2; the noise images of CFS are drawn in another order here |
-| `evaluate.py` on the stored scores of the seeds 0, 1 and 2 | all five | Tables 2 and A19 with their intervals: equal |
-| `rulers.py` | the same four | mean AUROC within 0.001; another image's width within 0.5, since the other images are drawn anew |
-| `contamination.py` | SVHN, FashionMNIST | BRD and the position within 0.002 for every pair |
-| `settings.py` | FashionMNIST | within 0.03 |
+| positions and widths of the 18 networks | the first images of training and evaluation sets | widths 0.13 %; positions 0.05 |
+| `extract.py`, `score.py` | all evaluation images, five models | mean AUROC 0.001 |
+| `cfs.py` | the same | mean AUROC 0.2; the noise images of CFS are drawn in another order here |
+| `evaluate.py` | the stored scores of the seeds 0, 1, 2 | none: Tables 2 and A19 with their intervals |
+| `rulers.py` | five models | mean AUROC 0.005; 0.9 for another image's width, since the other images are drawn anew |
+| `contamination.py` | five models | 0.006 |
+| `classes.py`, `image_statistics.py`, `train_images.py`, `kinds.py` (1 and 16 times the noise), `dinov2.py` | as in the paper | 0.012 |
+| `processed.py` | as in the paper | 0.005; 0.2 for the two sets with noise added, which is drawn anew |
+| `storage.py` | 30 images of every set (`--prepare`); the rule's noise (`--same`); `--example`, `--inside`, `--cifar10` | none for the images; 0.007 |
+| `shared_benchmark.py` | the CIFAR-10 model | 0.001 |
+| `noise.py` | ImageNet-64 with the images from other sources, FashionMNIST; seeds 0, 1, 2 | 0.002 |
+| `settings.py`, `shuffle_all.py`, `arrangement.py`, `choices.py`, `breaks.py` | FashionMNIST | 0.006 |
+| `learning.py` | the network `c000` before and after learning | 0.005 |
+| `other_models/run.py`, `vae_bound.py` | flow matching and VAE of FashionMNIST, seeds 0, 1, 2; U-ViT with 10,000 training images | 0.0005 |
+| `prep_64.py`, `prep_256.py`, `prep_latents.py` | 40 files of each set of `prep_64.py`; NINCO at 256 x 256; latents of 24 training images | none; latents 0.0001 |
+
+These are the values of BRD and its parts, for every pair where no mean is named. One value of `contamination.py` is an exception: with the width of the training image alone, notMNIST differs by 1.2. Of its 2,000 evaluated images, 28 are equal to one of the 500 images mixed in, since the data set holds equal images, and the logarithm of a distance of zero is decided by rounding.
+
+Run only briefly: the training scripts and `prior_detectors/slower/`. Not run in this form: the other scripts of `data_prep/`, and `other_models/run.py` over all images of ADM, EDM2 and DiT.

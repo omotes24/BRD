@@ -5,8 +5,9 @@
     python experiments/classes.py --similarity --noise 16      the same at 16 times the noise of the rule -> similarity_x16.json
     python experiments/classes.py --digits           -> digits.json: {digit: [AUROC of the upside-down images, their number]}
 
---classes and --similarity use all 10,000 test images of CIFAR-100 (100 per class) and the in-distribution images of the evaluation split;
-the 50,000 (--noise: 10,000) training images; noise seed 0.  The labels are the arrays cifar100_test_y and svhn_test_y.
+--classes and --similarity use all 10,000 test images of CIFAR-100 (100 per class) and of CIFAR-10, the 50,000 (--noise: 10,000) training
+images, and noise seed 0.  --digits: the mean of the AUROC over the noise seeds, from the scores of the evaluation split.  The labels are the
+arrays cifar100_test_y and svhn_test_y.
 
 Similarity of an image to the training images: mean cosine similarity to its 10 nearest training images in the features (class token) of
 DINOv2 ViT-B/14, images enlarged to 224 x 224.  The intervals come from drawing the 100 classes anew.
@@ -31,6 +32,7 @@ p.add_argument("--classes", action="store_true")
 p.add_argument("--similarity", action="store_true")
 p.add_argument("--digits", action="store_true")
 p.add_argument("--noise", type=float, default=1.0, help="times the noise of the rule")
+p.add_argument("--seeds", default="0,1,2", help="noise seeds for --digits")
 p.add_argument("--gpu", type=int, default=0)
 a = p.parse_args()
 device = device_of(a.gpu)
@@ -40,12 +42,11 @@ def cifar100_scores():
     """scores of the in-distribution images and of all test images of CIFAR-100"""
     key = "edmc10"
     net = reader(key, device, sigma=a.noise * sigma_of(key))
-    x_id = take("cifar10_test", split("evaluation", key)[0][2])
     if a.noise == 1:
         bank = stored_bank(0, key, device)
     else:
         bank = Bank(*read_images(net, take(CONFIG[key]["train"], some_kept(key))), device)
-    return [bank.score(*read_images(net, np.asarray(x))) for x in (x_id, array("cifar100_test"))]
+    return [bank.score(*read_images(net, np.asarray(array(n)))) for n in ("cifar10_test", "cifar100_test")]
 
 
 @torch.no_grad()
@@ -96,10 +97,11 @@ if a.similarity:
     save(out, "similarity.json" if a.noise == 1 else f"similarity_x{a.noise:g}.json")
     log(out)
 if a.digits:
-    z, y, out = np.load(f"{RUNS}/scores/evaluation/l6svhn_s0.npz"), array("svhn_test_y"), {}
     flipped = next(r for r in split("evaluation", "l6svhn") if r[0] == "svhn_test__vflip")
-    digit = y[np.asarray(flipped[2])]
+    digit, out = array("svhn_test_y")[np.asarray(flipped[2])], {}
+    files = [np.load(f"{RUNS}/scores/evaluation/l6svhn_s{s}.npz") for s in a.seeds.split(",")]
     for d in range(10):
-        out[d] = [auroc(z["svhn_test|BRD"], z["svhn_test__vflip|BRD"][digit == d]), int((digit == d).sum())]
+        values = [auroc(z["svhn_test|BRD"], z["svhn_test__vflip|BRD"][digit == d]) for z in files]
+        out[d] = [float(np.mean(values)), int((digit == d).sum())]
     save(out, "digits.json")
     log({d: round(v[0], 1) for d, v in out.items()})

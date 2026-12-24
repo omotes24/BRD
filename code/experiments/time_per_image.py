@@ -1,9 +1,10 @@
-"""Time per image of BRD and of CFS-kNN, from the uint8 image to the score, both under fp16 autocast (Table 2, Section 6.3).
+"""Time per image of BRD, CFS and CFS-kNN, from the uint8 image to the score, all under fp16 autocast (Table 2, Section 6.3).
 
-    python experiments/time_per_image.py --model edmc10       -> time_per_image/<model>.json: {detector: milliseconds}
+    python experiments/time_per_image.py --model edmc10       -> time_per_image/<model>.json: {detector: {'median' | 'smallest': milliseconds}}
 
-In one session, in turn, 9 rounds, the median; training images as inputs.  BRD: 'one pass' without the broken versions, for comparison.
-Needs the features of the training images that are kept (scripts/extract.py --split bank).
+In one session, in turn, 9 rounds; training images as inputs.  The GPU was shared, so Table 2 gives the smallest value of the 9 rounds, as
+the mean over the five models.  'one pass': the position alone, without the broken versions, for comparison.  Needs the features of the
+training images that are kept (scripts/extract.py --split bank).
 """
 
 import argparse
@@ -40,13 +41,20 @@ def one_pass(x):
     return bank.nearest_first(0.5 * bank.l2(v).log()).cpu()
 
 
-def cfs_knn(x):
+def standardized(x):
     maps = cfs.capture(to_tensor(x, device), cfs.blocks, None)
-    z = ((torch.cat([describe(maps[n]) for n in cfs.blocks], 1) - cfs.mean) / cfs.std).float()
-    return -torch.cdist(z, cfs.bank).topk(10, 1, largest=False)[0].mean(1).cpu()
+    return (torch.cat([describe(maps[n]) for n in cfs.blocks], 1) - cfs.mean) / cfs.std
 
 
-detectors, seconds = {"BRD": brd, "one pass": one_pass, "CFS-kNN": cfs_knn}, {}
+def cfs_diagonal(x):
+    return -torch.stack([part.mean(1) for part in (standardized(x) ** 2).split(cfs.widths, 1)]).mean(0).cpu()
+
+
+def cfs_knn(x):
+    return -torch.cdist(standardized(x).float(), cfs.bank).topk(10, 1, largest=False)[0].mean(1).cpu()
+
+
+detectors, seconds = {"BRD": brd, "one pass": one_pass, "CFS": cfs_diagonal, "CFS-kNN": cfs_knn}, {}
 with torch.no_grad():
     for f in detectors.values():
         f(images[:batch])
@@ -57,6 +65,7 @@ with torch.no_grad():
             for i in range(0, len(images), batch):
                 f(images[i : i + batch])
             seconds.setdefault(name, []).append(time.perf_counter() - begin)
-out = {name: 1000 * float(np.median(s)) / len(images) for name, s in seconds.items()}
+per_image = lambda s: 1000 * float(s) / len(images)
+out = {name: {"median": per_image(np.median(s)), "smallest": per_image(min(s))} for name, s in seconds.items()}
 save(out, f"time_per_image/{key}.json")
-print(key, torch.cuda.get_device_name(device), {k: round(v, 2) for k, v in out.items()}, "ms")
+print(key, torch.cuda.get_device_name(device), {k: round(v["smallest"], 2) for k, v in out.items()}, "ms")

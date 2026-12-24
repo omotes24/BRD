@@ -149,7 +149,7 @@ class Versions(Reader):
                 def edit(h):
                     h = h.clone()
                     for rows_, change in self.edits[b]:
-                        h[rows_] = change(h[rows_])
+                        h[rows_] = change(h[rows_]).clone()  # a change may return a view of the map
                     return h
 
                 return on_maps(out, edit, lambda h: h)
