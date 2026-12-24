@@ -2,92 +2,92 @@
  "GPU": "NVIDIA GeForce RTX 2080 Ti",
  "edmc10": {
   "BRD": {
-   "median": 1.128,
-   "smallest": 1.061
+   "median": 1.1284143577504437,
+   "smallest": 1.0610004902409855
   },
   "one pass": {
-   "median": 0.543,
-   "smallest": 0.523
+   "median": 0.5430961995007237,
+   "smallest": 0.52252686599968
   },
   "CFS": {
-   "median": 0.617,
-   "smallest": 0.609
+   "median": 0.6168258395045996,
+   "smallest": 0.6085320347483503
   },
   "CFS-kNN": {
-   "median": 0.644,
-   "smallest": 0.64
+   "median": 0.644371201749891,
+   "smallest": 0.6403461669979151
   }
  },
  "l6svhn": {
   "BRD": {
-   "median": 0.395,
-   "smallest": 0.376
+   "median": 0.39488692524901126,
+   "smallest": 0.3758820229995763
   },
   "one pass": {
-   "median": 0.163,
-   "smallest": 0.153
+   "median": 0.162849392494536,
+   "smallest": 0.15297538350569084
   },
   "CFS": {
-   "median": 0.142,
-   "smallest": 0.137
+   "median": 0.14219708024756983,
+   "smallest": 0.13650563775445335
   },
   "CFS-kNN": {
-   "median": 0.167,
-   "smallest": 0.16
+   "median": 0.16669483250007033,
+   "smallest": 0.1604124680015957
   }
  },
  "dpceleba": {
   "BRD": {
-   "median": 0.653,
-   "smallest": 0.623
+   "median": 0.6529585130047053,
+   "smallest": 0.6232835970004089
   },
   "one pass": {
-   "median": 0.289,
-   "smallest": 0.276
+   "median": 0.2894677235017298,
+   "smallest": 0.2762992689968087
   },
   "CFS": {
-   "median": 0.334,
-   "smallest": 0.322
+   "median": 0.3343751607462764,
+   "smallest": 0.32164740200096276
   },
   "CFS-kNN": {
-   "median": 0.362,
-   "smallest": 0.351
+   "median": 0.3618274137552362,
+   "smallest": 0.3506850317498902
   }
  },
  "in64": {
   "BRD": {
-   "smallest": 2.603,
-   "median": 2.603
+   "median": 2.232239129996742,
+   "smallest": 2.149106832497637
   },
   "one pass": {
-   "smallest": 1.074,
-   "median": 1.074
+   "median": 0.9632187887473265,
+   "smallest": 0.9502914567565313
   },
   "CFS": {
-   "smallest": 1.682,
-   "median": 1.682
+   "median": 1.5068438717426034,
+   "smallest": 1.4890920540055959
   },
   "CFS-kNN": {
-   "smallest": 1.685,
-   "median": 1.685
+   "median": 1.5169755712413462,
+   "smallest": 1.4965185945038684
   }
  },
  "fmnist": {
   "BRD": {
-   "smallest": 0.346,
-   "median": 0.346
+   "median": 0.35072214624960907,
+   "smallest": 0.3334952202567365
   },
   "one pass": {
-   "smallest": 0.158,
-   "median": 0.158
+   "median": 0.16846875900228042,
+   "smallest": 0.15934596599254292
   },
   "CFS": {
-   "smallest": 0.106,
-   "median": 0.106
+   "median": 0.10976916275103576,
+   "smallest": 0.10630947025492787
   },
   "CFS-kNN": {
-   "smallest": 0.121,
-   "median": 0.121
+   "median": 0.12770119500055443,
+   "smallest": 0.12214897824742366
   }
  }
 }

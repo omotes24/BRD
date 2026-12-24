@@ -148,7 +148,7 @@ Every script says at its top how it is called, what it needs and what it writes.
 
 ## Where the numbers come from
 
-Everything about BRD in `results/` was written by the scripts of this folder. The images were read before the maps of a compiled network were laid out with the channels last (`Reader.layout` in `network.py`), which is faster; on the development images of the five models both give the same AUROC to 0.001. The times of `edmc10`, `l6svhn` and `dpceleba` were measured with the code as it is here, those of `in64` and `fmnist` before this change.
+Everything about BRD in `results/` was written by the scripts of this folder. The images were read before the maps of a compiled network were laid out with the channels last (`Reader.layout` in `network.py`), which is faster; on the development images of the five models both give the same AUROC to 0.001. The times were measured with the code as it is here.
 
 Not from these scripts, but from those that they were rewritten from:
 
