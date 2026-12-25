@@ -1,6 +1,6 @@
 # BELR: code and results
 
-Code of the paper "BELR: 画像の振れ幅を物差しにする生成モデルの分布外検知" (BELR: Break-Effect Likelihood Ratio): the detector, CFS as the closest prior detector, every experiment of the paper, the image lists, and the results behind the tables and figures.
+Code of the paper "BELR: Break-Effect Likelihood Ratio for Out-of-Distribution Detection with Generative Models": the detector, CFS as the closest prior detector, every experiment of the paper, the image lists, and the results behind the tables and figures.
 
 ```
 belr/               the detector

@@ -1,6 +1,6 @@
 <h1 align="center">BELR</h1>
 
-<h3 align="center">画像の振れ幅を物差しにする<br>生成モデルの分布外検知</h3>
+<h3 align="center">Break-Effect Likelihood Ratio for<br>Out-of-Distribution Detection with Generative Models</h3>
 
 <p align="center">
   <a href="paper/BELR_JA.pdf"><b>論文(PDF)</b></a>&emsp;·&emsp;<a href="paper/ja"><b>LaTeX ソース</b></a>&emsp;·&emsp;<a href="code"><b>コード</b></a>
