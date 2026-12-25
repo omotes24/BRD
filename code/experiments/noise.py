@@ -5,7 +5,7 @@
     python experiments/noise.py --model in64 --times 16 --split evaluation --cfs    -> noise/cfs_in64_x16.json
 
 The training images that are kept are read at the same noise.  Noise seeds 0, 1, 2.
-{score: {set: [AUROC, FPR95]}, 'relative width': {set: ratio of the medians}}
+{score: {set: [AUROC, FPR95]}, 'relative width': {set: ratio of the medians of the measured widths}}
 """
 
 import argparse
@@ -36,10 +36,10 @@ for seed in [int(s) for s in a.seeds.split(",")]:
     else:
         net = reader(key, device, seed=seed, sigma=sigma)
         bank = Bank(read(net, train, images, batch=CONFIG[key]["batch"], training=True), device)
-        scores = {n: bank.score(read(net, x, i, batch=CONFIG[key]["batch"])) for n, x, i, _ in sets}
+        scores = {n: score(bank, read(net, x, i, batch=CONFIG[key]["batch"], measure=True)) for n, x, i, _ in sets}
         del net, bank
         for n, s in scores.items():
-            widths.setdefault(n, []).append(relative_width(s["width"], scores[id_set]["width"]))
+            widths.setdefault(n, []).append(relative_width(s["measured width"], scores[id_set]["measured width"]))
     torch.cuda.empty_cache()
     for n, s in scores.items():
         for k in s if n != id_set else ():

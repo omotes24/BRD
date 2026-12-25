@@ -29,8 +29,8 @@ from belr.data import (
     split,
     to_tensor,
 )
-from belr.network import Reader, Reading, Stop, coordinates, mean_and_peak, on_maps, output, shared_noise
-from belr.score import Bank, auroc, fpr95, rank_weights
+from belr.network import BREAKS, OF_THE_INPUT, Reader, Reading, Stop, coordinates, mean_and_peak, on_maps, output, shared_noise, spread
+from belr.score import Bank, Effect, Measured, auroc, fpr95, nested_minima
 
 RUNS = f"{ROOT}/runs"
 OUT = f"{RUNS}/experiments"
@@ -97,8 +97,13 @@ def summary(scores, id_set):
 
 
 def relative_width(s, s_id):
-    """ratio of the median widths, from the scores 'width' (log)"""
+    """ratio of the median widths, from their logarithms"""
     return float(np.exp(np.median(s) - np.median(s_id)))
+
+
+def score(bank, reading):
+    """the scores of BELR, and 'measured width', the logarithm of the width that was measured by breaking the image itself (measure=True)"""
+    return {**bank.score(reading), "measured width": reading.width.numpy()}
 
 
 def jigsaw(x, patch, seed=0, share=1.0):
@@ -135,21 +140,27 @@ class Versions(Reader):
                 m, p = mean_and_peak(output(out))
                 self.z.append(p.log().mean(1))
                 if b in self.half:
-                    for part, c in enumerate(coordinates(m, p), 2 * self.half[b]):
+                    for part, c in enumerate(coordinates(m, spread(output(out))), 2 * self.half[b]):
                         self.v[part].append(c)
             if b == self.last:
                 raise Stop()
             if b in self.edits:
-
-                def edit(h):
-                    h = h.clone()
-                    for rows_, change in self.edits[b]:
-                        h[rows_] = change(h[rows_]).clone()  # a change may return a view of the map
-                    return h
-
-                return on_maps(out, edit, lambda h: h)
+                return on_maps(out, self._edit(b), lambda h: h)
 
         return hook
+
+    def _edit(self, b):
+        done = {}  # a map and its copy for the skip connection are changed alike
+
+        def edit(h):
+            if id(h) not in done:
+                new = h.clone()
+                for rows_, change in self.edits[b]:
+                    new[rows_] = change(h[rows_]).clone()  # a change may return a view of the map
+                done[id(h)] = new
+            return done[id(h)]
+
+        return edit
 
     @torch.no_grad()
     def run(self, x, versions):
@@ -168,30 +179,17 @@ class Versions(Reader):
         return v.view(len(versions), n, -1), z.view(len(versions), n, -1)
 
     def shuffled(self, seed):
+        """a change of a map: its places in another order, the same for all images; seed None: a new order for every image"""
+        if seed is None:
+            return lambda h: self.shuffle_each(h.shape[-1] * h.shape[-2], len(h))(h)
         return lambda h: self.shuffle(h, seed)
 
-    def of_the_paper(self):
-        """the image and its three broken versions"""
-        s = self.shuffled(self.seed)
-        return [
-            ("image", None, None, None),
-            ("T", TRANSFORMS["transp"], None, None),
-            ("S16", None, "into", s),
-            ("S8", None, "first", s),
-        ]
+    def of_the_paper(self, training=False):
+        """the image and its broken versions, in the order of BREAKS"""
+        s = self.shuffled(None if training else self.seed)
+        of_the_input = [(b, f, None, None) for b, f in OF_THE_INPUT.items()]
+        return [("image", None, None, None), *of_the_input, ("S16", None, "into", s), ("S8", None, "first", s)]
 
     def apart(self, a, b):
         """how far two versions of every image lie from one another, in every part: [n, parts]"""
         return torch.stack([c.norm(dim=1) for c in (a - b).split(self.columns, 1)], 1)
-
-
-def read_versions(net, images, versions, transform="none", change=None, batch=100, turned=1):
-    """a Reading of the first version, on the CPU; its widths are the distances of the others from it.  turned: the version whose own position
-    and strengths are kept (T(x) in the versions of the paper); change: applied to all images beforehand"""
-    parts = []
-    for a in range(0, len(images), batch):
-        x = TRANSFORMS[transform](to_tensor(images[a : a + batch], net.device))
-        v, z = net.run(change(x) if change else x, versions)
-        tau = torch.stack([net.apart(v[j], v[0]) for j in range(1, len(versions))], 1)
-        parts.append(Reading(v[0], v[turned], tau, z[0], z[turned], net.columns).stored())
-    return Reading.cat(parts)

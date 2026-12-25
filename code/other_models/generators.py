@@ -1,6 +1,6 @@
 """The other generative models of the paper (Section 6.4), each as a reader of images.
 
-    net = load(name, device);  reading = net(x)          (belr/network.py)
+    net = load(name, device);  reading = net(x);  net(x, training=True) for the training images          (belr/network.py)
 
 name            model                                                         files, third-party code (not included)
 --------------  ------------------------------------------------------------  --------------------------------------------------
@@ -16,8 +16,8 @@ Checkpoints: $BELR_ROOT/ckpt/<file>; for our networks $BELR_ROOT/ckpt/fm_<data>/
 
 Convolutional networks are read as in the main experiments (belr/network.py).  The transformers have one resolution: all blocks are read.
 Their blocks do not know the places of the tokens, except through the position code that is added at the entrance: the places are broken by
-shuffling the patches against this code (break S); so there are two breaks, T and S.  U-ViT has skip connections like a U-Net, so its blocks
-have two sides; DiT has none: its position has two parts, u and w.
+shuffling the patches against this code (break S); so there are four breaks, T, UD and HS of the input, and S.  U-ViT has skip connections
+like a U-Net, so its blocks have two sides; DiT has none: its position has two parts, u and w.
 """
 
 import math
@@ -31,7 +31,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from belr import data
 from belr.data import CKPT
 from belr.models import load_edm2, third_party
-from belr.network import Reader, Reading, Stop, coordinates, mean_and_peak, output, shared_noise
+from belr.network import OF_THE_INPUT, Reader, Reading, Stop, coordinates, mean_and_peak, output, shared_noise, spread
 
 SETS = ("cifar10", "svhn", "celeba", "fashionmnist")
 TRAIN = dict(zip(SETS, ("cifar10_train", "svhn_train", "celeba_train", "g32_fmnist_train")))
@@ -97,22 +97,24 @@ def load_adm(file, device, fp16=True):
 
 
 class TokenReader:
-    """Reader for a transformer: three passes per image, the breaks in the order T, S"""
+    """Reader for a transformer: one pass for an image that is judged, five for a training image, the breaks in the order T, UD, HS, S.  S brings
+    the patches of every image in an order of their own"""
 
     def __init__(self, run, sides, get_code, set_code, extra, sigma, device, seed=0):
         """run(y, sigma): a pass; sides: lists of blocks whose outputs are tokens [n, extra + patches, C], every side with parts of its own;
         the position code: get_code, set_code"""
         self.run, self.get_code, self.set_code, self.extra = run, get_code, set_code, extra
-        self.sigma, self.device, self.seed = sigma, device, seed
+        self.sigma, self.device, self.seed, self.draws = sigma, device, seed, {}
         self.sides, self.last = len(sides), sum(len(s) for s in sides) - 1
         for i, (h, block) in enumerate((h, block) for h, side in enumerate(sides) for block in side):
             block.register_forward_hook(self._after(i, h))
 
     def _after(self, i, side):
         def hook(module, inputs, out):
-            m, p = mean_and_peak(output(out)[:, self.extra :].transpose(1, 2)[..., None])
+            h = output(out)[:, self.extra :].transpose(1, 2)[..., None]
+            m, p = mean_and_peak(h)
             self.z.append(p.log().mean(1))
-            for part, c in enumerate(coordinates(m, p), 2 * side):
+            for part, c in enumerate(coordinates(m, spread(h)), 2 * side):
                 self.v[part].append(c)
             if i == self.last:
                 raise Stop()
@@ -131,20 +133,22 @@ class TokenReader:
     @torch.no_grad()
     def __call__(self, x, training=False):
         eps = self.sigma * shared_noise(x.shape[1:], self.seed, self.device)
-        (v, z), (turned, z_T) = self.one_pass(x + eps), self.one_pass(x.transpose(2, 3) + eps)
-        code = self.get_code().clone()
-        order = torch.from_numpy(np.random.RandomState(self.seed).permutation(code.shape[1] - self.extra)).to(
-            self.device
-        )
-        self.set_code(torch.cat([code[:, : self.extra], code[:, self.extra :][:, order]], 1).contiguous())
-        try:
-            shuffled, _ = self.one_pass(x + eps)
-        finally:
-            self.set_code(code)
-        tau = [torch.stack([(p - q).norm(dim=1) for p, q in zip(v, broken)], 1) for broken in (turned, shuffled)]
+        v, z = self.one_pass(x + eps)
         self.columns = [c.shape[1] for c in v]
-        self.D = sum(self.columns)
-        return Reading(torch.cat(v, 1), torch.cat(turned, 1), torch.stack(tau, 1), z, z_T, self.columns)
+        self.D, reading = sum(self.columns), Reading(torch.cat(v, 1), z, [c.shape[1] for c in v])
+        if training:
+            broken = [self.one_pass(f(x) + eps) for f in OF_THE_INPUT.values()]
+            reading.z_T = broken[0][1]
+            code = self.get_code().clone()
+            draw = self.draws.setdefault(self.seed, np.random.RandomState(self.seed))
+            order = torch.from_numpy(draw.rand(len(x), code.shape[1] - self.extra).argsort(1)).to(self.device)
+            self.set_code(torch.cat([code[:, : self.extra].expand(len(x), -1, -1), code[0, self.extra :][order]], 1))
+            try:
+                broken.append(self.one_pass(x + eps))
+            finally:
+                self.set_code(code)
+            reading.broken = torch.stack([torch.cat(v, 1) for v, _ in broken], 1)
+        return reading
 
 
 def dit(device, fp16=True):

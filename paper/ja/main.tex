@@ -6,7 +6,7 @@
 \newcommand{\teaserblock}{\vspace{1mm}\noindent\begin{minipage}{\textwidth}\centering
 \figinput{fig_teaser}\par\vspace{0.5mm}
 \def\@captype{figure}\capwidth\textwidth\ecapwidth\textwidth\abovecaptionskip1mm\belowcaptionskip\z@
-\caption{\textbf{画像の振れ幅と寄り.} CIFAR-10 で学習した拡散モデルでの例. (a) 画像の並びを壊したときに, ネットワークの反応が動く長さを, 振れ幅と呼ぶ. 学習した種類の画像では長く, 見慣れない画像では短い. (b) 学習した種類の画像でも, 小片の場所を入れ替えるほど縮む(紺. 帯は四分位範囲). 赤は, 分布外の9つの集合の中央値. (c) 振れ幅を単位にして測った学習画像への近さと, 元の並びへの寄り. 見慣れない画像(赤. TinyImageNet)は, 壊していないのに, 縦と横を入れ替えた画像と同じ側に寄っている. \method{} のスコアは2つの和で, 濃い破線は, 分布内の95\%を残すしきい値.}
+\caption{\textbf{画像の振れ幅と寄り.} CIFAR-10 で学習した拡散モデルでの例. (a) 画像の並びを壊したときに, ネットワークの反応が動く長さを, 振れ幅と呼ぶ. 学習した種類の画像では長く, 見慣れない画像では短い. (b) 学習した種類の画像でも, 小片の場所を入れ替えるほど縮む(紺. 帯は四分位範囲). 赤は, 分布外の9集合の中央値. (c) 振れ幅を単位に測った学習画像への近さと, 元の並びへの寄り. 見慣れない画像(赤. TinyImageNet)は, 壊していないのに, 縦横を入れ替えた画像の側に寄っている. \method{} のスコアは2つの和で, 濃い破線は, 分布内の95\%を残すしきい値.}
 \label{fig:teaser}
 \end{minipage}\vspace{4mm}}
 \let\tra@maketitle\@maketitle

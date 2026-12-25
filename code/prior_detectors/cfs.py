@@ -2,6 +2,7 @@
 
     python prior_detectors/cfs.py --model edmc10 --split evaluation --seeds 0,1,2
         -> <out>/scores_cfs/<split>/<model>_s<seed>.npz with the keys '<set>|CFS' and '<set>|CFS-kNN'
+        --images 10000: this many training images in place of 50,000, drawn at random -> <out>/scores_cfs/<split>_10000/
     python prior_detectors/cfs.py --model edmc10 --blocks      the ranking behind configs/cfs.json
 
 One pass at log-SNR lambda = 7, i.e. sigma = exp(-lambda / 2) = 0.030, with fresh noise for every image and in fp32.  Two blocks are
@@ -125,6 +126,7 @@ if __name__ == "__main__":
     p.add_argument("--model", required=True, choices=data.KEYS)
     p.add_argument("--split")
     p.add_argument("--seeds", default="0,1,2")
+    p.add_argument("--images", type=int, default=50000, help="training images that are kept")
     p.add_argument("--blocks", action="store_true")
     p.add_argument("--out", default=f"{data.ROOT}/runs")
     p.add_argument("--device", default="cuda:0")
@@ -134,9 +136,9 @@ if __name__ == "__main__":
         print(json.dumps(cfs.choose_blocks(), indent=1))
         sys.exit()
     train = data.array(data.CONFIG[a.model]["train"])
-    kept = data.kept(len(train))
+    kept, folder = data.kept(len(train), a.images), a.split + ("" if a.images == 50000 else f"_{a.images}")
     for seed in [int(s) for s in a.seeds.split(",")]:
-        file = f"{a.out}/scores_cfs/{a.split}/{a.model}_s{seed}.npz"
+        file = f"{a.out}/scores_cfs/{folder}/{a.model}_s{seed}.npz"
         if os.path.exists(file):
             continue
         noise_of = lambda name: 1000003 * seed + zlib.crc32(name.encode())

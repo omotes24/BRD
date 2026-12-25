@@ -8,14 +8,17 @@ Development images.  Besides the natural sets, the in-distribution images are re
 places ('dose <share>'), with patches of other sizes in other places ('patch <pixels>'), with less contrast ('contrast <factor>'; for
 FashionMNIST also with the background left black: 'garment <factor>'), and with rows and columns exchanged ('transposed').
 
-Quantities: T, S16, S8 (the widths of the whole position), for the two shuffles the two sides of Proposition 1, from four shuffles of the
-same map, and the second term of the score:
+Quantities: T, UD, HS, S16, S8 (the measured widths of the whole position), for the two shuffles the two sides of Proposition 1, from four
+shuffles of the same map, the width that follows from the position of the unbroken image, and the second term of the score:
     '<break> A'   mean squared distance of the shuffled versions from the image
     '<break> B'   mean squared distance of two shuffled versions from one another
-    'way'         log p(z | whole) - log p(z | transposed), with the training images of scripts/extract.py (bank, noise seed 0)
+    'predicted'   log width, from the function fitted to the training images of scripts/extract.py (bank, noise seed 0)
+    'way'         log p(z | whole) - log p(z | transposed), with the same training images
 """
 
 import argparse
+
+from scipy.stats import spearmanr
 
 from common import *
 
@@ -25,7 +28,7 @@ SHARES, SHUFFLES = (0.125, 0.25, 0.5, 0.75, 1.0), 4
 def measure(key, device):
     net, batch, out = reader(key, device, kind=Versions), BATCH[key], {}
     bank = Bank(stored("bank", 0, key, "bank"), device)
-    versions, group = net.of_the_paper(), {"S16": [2], "S8": [3]}
+    versions, group = net.of_the_paper(), {b: [1 + BREAKS.index(b)] for b in ("S16", "S8")}
     for name, place in (("S16", "into"), ("S8", "first")):
         for k in range(1, SHUFFLES):
             group[name].append(len(versions))
@@ -39,13 +42,14 @@ def measure(key, device):
             x = TRANSFORMS[transform](to_tensor(images[a : a + batch], device))
             v, z = net.run(change(x) if change else x, versions)
             apart = lambda i, j: (v[i] - v[j]).pow(2).sum(1)
-            for j, b in enumerate(("T", "S16", "S8"), start=1):
+            for j, b in enumerate(BREAKS, start=1):
                 add(f"{name}|{b}", apart(j, 0).sqrt())
             for b, g in group.items():
                 add(f"{name}|{b} A", torch.stack([apart(j, 0) for j in g]).mean(0))
                 add(f"{name}|{b} B", torch.stack([apart(i, j) for i in g for j in g if i < j]).mean(0))
-            weights, constant = bank.way
-            add(f"{name}|way", constant - z[0].double() @ weights)
+            image = Reading(v[0], z[0], net.columns)
+            add(f"{name}|way", bank.which_way(image))
+            add(f"{name}|predicted", bank.effect.whole(image))
         log(key, name, len(images))
 
     sets = rows("development", key, 1000)
@@ -75,6 +79,8 @@ def summarize(z, id_set):
     floor, ood_floor   length of the chance part (Prop. 1): distance of two shuffled versions from one another (S8)
     ratio, ratio16     squared width over squared chance part (S8, S16); 1 where the arrangement means nothing
     way                the second term of the score, of all sets
+    predicted          the width that follows from the position, of all sets
+    agreement          rank correlation of the predicted with the measured width (geometric mean over the breaks) inside every set
     """
     sets = list(dict.fromkeys(k.split("|")[0] for k in z.files))
     ours = ("dose", "patch", "contrast", "garment", "bank", "transposed")
@@ -100,6 +106,8 @@ def summarize(z, id_set):
         patch={s: length(s, "A") / length(id_set, "A") for s in sets if s.startswith("patch")},
         contrast={s: length(s, "A") / length(id_set, "A") for s in sets if s.startswith(("contrast", "garment"))},
         way={s: float(np.median(z[f"{s}|way"])) for s in sets},
+        predicted={s: float(np.exp(np.median(z[f"{s}|predicted"]) - np.median(z[f"{id_set}|predicted"]))) for s in sets},
+        agreement={s: float(spearmanr(z[f"{s}|predicted"], sum(np.log(z[f"{s}|{b}"]) for b in BREAKS))[0]) for s in sets},
     )
 
 

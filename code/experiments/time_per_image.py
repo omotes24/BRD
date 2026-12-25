@@ -4,8 +4,8 @@
 
 In one session, in turn, 9 rounds; training images as inputs.  The machine was shared, so Table 2 gives the smallest value of the 9 rounds, as
 the mean over the five models.  Every detector is treated alike: the small operations of its blocks are fused (torch.compile), and its pass
-stops after the last block that it reads.  'one pass': the position of the image alone, without the broken versions, for comparison.
---plain: without fusing.  Needs the features of the training images that are kept (scripts/extract.py --split bank).
+stops after the last block that it reads.  'measured': BELR with widths that are measured by breaking the image that is judged (Table 1), for
+comparison.  --plain: without fusing.  Needs the features of the training images that are kept (scripts/extract.py --split bank).
 """
 
 import argparse
@@ -14,6 +14,7 @@ from common import *
 from cfs import CFS, describe
 
 from belr.network import compile_block, list_blocks
+from belr.score import Measured
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 p.add_argument("--model", required=True, choices=KEYS)
@@ -27,11 +28,10 @@ batch, train = CONFIG[key]["batch"], CONFIG[key]["train"]
 images = take(train, kept(len(array(train)))[: a.images])
 two = to_tensor(images[:2], device)
 
-net, plain = reader(key, device, compiled=compiled), reader(key, device, breaks=(), compiled=compiled)
-training = stored("bank", 0, key, "bank")
-bank, center = Bank(training, device, compiled=compiled), training.v[::25].float().mean(0).to(device)
-positions = (training.v.to(device).float() - center).half()
-squares = positions.float().pow(2).sum(1)
+net, training = reader(key, device, compiled=compiled), stored("bank", 0, key, "bank")
+bank = Bank(training, device, compiled=compiled)
+bank_measured = Bank(training, device, effect=Measured(training, device), compiled=compiled)
+del training
 
 cfs = CFS(key, device)
 cfs.den, cfs.net = data.network(key, device, fp16=True)
@@ -70,10 +70,9 @@ def belr(x):
     return (bank.far(r) + bank.which_way(r)).cpu()
 
 
-def one_pass(x):
-    v = plain(to_tensor(x, device)).v - center
-    l2 = v.pow(2).sum(1)[:, None] + squares - 2 * (v.half() @ positions.T).float()
-    return bank.nearest_first(0.5 * l2.clamp_min(1e-9).log()).cpu()
+def measured(x):
+    r = net(to_tensor(x, device), measure=True)
+    return (bank_measured.far(r) + bank_measured.which_way(r)).cpu()
 
 
 def standardized(x):
@@ -94,7 +93,7 @@ def cfs_knn(x):
     return -torch.cdist(standardized(x).float(), cfs.bank).topk(10, 1, largest=False)[0].mean(1).cpu()
 
 
-detectors, seconds = {"BELR": belr, "one pass": one_pass, "CFS": cfs_diagonal, "CFS-kNN": cfs_knn}, {}
+detectors, seconds = {"BELR": belr, "measured": measured, "CFS": cfs_diagonal, "CFS-kNN": cfs_knn}, {}
 with torch.no_grad():
     for name, f in detectors.items():
         for _ in range(3):

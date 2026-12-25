@@ -2,7 +2,7 @@
 
     python data_prep/prep_64.py      -> in64_<set>.npy, in64_<set>_paths.txt
 
-in64_imagenet_train10: the first 10 images of every class; in64_places365: 10,000 of the validation images (seed 0); in64_celeba_test: the
+in64_imagenet_train50: the first 50 images of every class; in64_places365: 10,000 of the validation images (seed 0); in64_celeba_test: the
 central 140 x 140 pixels.
 """
 
@@ -67,5 +67,5 @@ if __name__ == "__main__":
     write("in64_celeba_test", [f"{sources.CELEBA}/{f}" for f, part in partition if part == "2"])
     train = []
     for folder in sorted(f.path for f in os.scandir(sources.IMAGENET_TRAIN) if f.is_dir()):
-        train += [f"{folder}/{f}" for f in sorted(os.listdir(folder))[:10]]
-    write("in64_imagenet_train10", train)
+        train += [f"{folder}/{f}" for f in sorted(os.listdir(folder))[:50]]
+    write("in64_imagenet_train50", train)

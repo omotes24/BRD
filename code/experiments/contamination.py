@@ -1,4 +1,4 @@
-"""Out-of-distribution images among the training images that are kept (Section 6.6 and a table of the appendix).
+"""Out-of-distribution images among the training images that are kept (Section 6.3 and a table of the appendix).
 
     python experiments/contamination.py --model edmc10       -> contamination/<model>.json:
                                                                 {share: {'clean' | 'mixed': {set: {score: AUROC}}}}
@@ -8,7 +8,8 @@ images.  They are drawn from the development images, so none of them is evaluate
 compared with those of the in-distribution set.  Noise seed 0.  The generative model does not change.
 
 Reads the features of the split evaluation (scripts/extract.py); the mixed images are read here, as training images; CFS-kNN is computed here.
-    'one width': the distance divided by the width of the input, or of the training image, alone
+The function that gives the widths is fitted to the training images with the mixed ones among them.
+    'of the input', 'of the training image'     log |v - v'| minus the logarithm of one of the two widths alone
 """
 
 import argparse
@@ -20,10 +21,11 @@ from cfs import CFS
 @torch.no_grad()
 def scores(training, r):
     bank = Bank(training, device)
-    out, of_train = bank.score(r), training.width.log().mean(1).to(device)
-    rows_ = range(0, len(r), 200)
-    first = torch.cat([bank.nearest_first(bank.gap(r[a : a + 200]).log() - of_train).cpu() for a in rows_])
-    out["of the input"], out["of the training image"] = out["position"] + out["width"], -first.numpy()
+    share = torch.tensor(bank.columns, device=device) / sum(bank.columns)
+    out, of_train = bank.score(r), (bank.tau.pow(2) @ share).log() / 2
+    mean = lambda q: nested_minima(bank.gap(q).log() - of_train).cpu()
+    other = torch.cat([mean(r[a : a + 200]) for a in range(0, len(r), 200)])
+    out["of the input"], out["of the training image"] = out["position"] + out["width"], -other.numpy()
     return out
 
 

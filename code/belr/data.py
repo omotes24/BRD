@@ -91,19 +91,20 @@ def reader(key, device, seed=0, sigma=None, checkpoint=None, kind=Reader, **opti
 
 
 @torch.no_grad()
-def read_images(net, images, transform="none", batch=200, training=False):
-    """the Reading, on the CPU, of images in memory; training=True for the training images"""
+def read_images(net, images, transform="none", batch=200, training=False, measure=False, change=None):
+    """the Reading, on the CPU, of images in memory; training=True for the training images, measure=True for measured widths; change: applied
+    to the images [n, C, H, W] beforehand"""
     parts = []
     for a in range(0, len(images), batch):
         x = TRANSFORMS[transform](to_tensor(images[a : a + batch], net.device))
-        parts.append(net(x, training).stored())
+        parts.append(net(change(x) if change else x, training, measure).stored())
     return Reading.cat(parts)
 
 
-def read(net, name, indices, transform="none", batch=200, training=False):
+def read(net, name, indices, transform="none", batch=200, training=False, measure=False):
     """the same for images of an array"""
     images, parts = array(name), []
     for a in range(0, len(indices), batch):
         chosen = np.stack([images[int(i)] for i in indices[a : a + batch]])
-        parts.append(read_images(net, chosen, transform, batch, training))
+        parts.append(read_images(net, chosen, transform, batch, training, measure))
     return Reading.cat(parts)

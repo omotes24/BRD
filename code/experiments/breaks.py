@@ -4,10 +4,11 @@
                                                           'relative length': r}}
     python experiments/breaks.py --summary           the means over the five models, and the rank correlation of 'far' with r
 
-Each break alone: the distance with its widths ('far', the position of x only), the log ratio of the strengths of the training images and of
-those of their broken versions ('way'), the sum of both ('BELR'), and the width ('width').  r = median width over the training images / median
-distance of a training image to its nearest training image, which needs no other images.  Development images, 10,000 training images, noise
-seed 0.
+Each break alone: the distance with its widths ('far'), the log ratio of the strengths of the training images and of those of their broken
+versions ('way'), the sum of both ('BELR'), and the width ('width').  As in BELR, only the training images are broken; a random order is a new
+one for every image.  r = median measured width over the training images / median distance of a training image to its nearest training image,
+which needs no other images.  A part of the position that a break does not move (the encoder of l6svhn, whose stage has one block there,
+under the changes of the first map) is left out.  Development images, 10,000 training images, noise seed 0.
 
 changes of the image                                      changes of the first map of the 8 x 8 stage (S16: of the map that enters it)
     T    rows and columns exchanged                           S16, S8   places shuffled
@@ -36,10 +37,6 @@ a = p.parse_args()
 KEEP_THE_VALUES = ["T", "R", "UD", "LR", "HS", "PJ", "S16", "S8", "T8", "LR8", "HS8"]
 
 
-def order(n, seed, device):
-    return torch.from_numpy(np.random.RandomState(seed).permutation(n)).to(device)
-
-
 def in_patches(x, change, k=8):
     """change of the patches z [n, C, k k, pixels of a patch]"""
     n, C, H, W = x.shape
@@ -49,9 +46,16 @@ def in_patches(x, change, k=8):
 
 
 def versions_of(net):
-    d = net.device
+    d, draw = net.device, np.random.RandomState(0)
     half = lambda h: torch.roll(h, (h.shape[2] // 2, h.shape[3] // 2), (2, 3))
-    transposed, mirrored, places = TRANSFORMS["transp"], TRANSFORMS["hflip"], net.shuffled(0)
+    transposed, mirrored, places = TRANSFORMS["transp"], TRANSFORMS["hflip"], net.shuffled(None)
+
+    def mixed(z, dim):
+        """another order along dim, a new one for every image"""
+        shape = [len(z)] + [1] * (z.ndim - 1)
+        shape[dim] = z.shape[dim]
+        order = torch.from_numpy(draw.rand(len(z), z.shape[dim]).argsort(1)).to(d).view(shape)
+        return z.gather(dim, order.expand(z.shape))
 
     def noisy(h):
         scale = 0.5 * h.float().std((1, 2, 3), keepdim=True).to(h.dtype)
@@ -63,8 +67,8 @@ def versions_of(net):
         "UD": TRANSFORMS["vflip"],
         "LR": mirrored,
         "HS": half,
-        "PJ": lambda x: in_patches(x, lambda z: z[:, :, order(64, 0, d)]),
-        "LO": lambda x: in_patches(x, lambda z: z[..., order(z.shape[-1], 1, d)]),
+        "PJ": lambda x: in_patches(x, lambda z: mixed(z, 2)),
+        "LO": lambda x: in_patches(x, lambda z: mixed(z, 3)),
         "NEG": lambda x: -x,
         "C": lambda x: x[:, [1, 2, 0]] if x.shape[1] == 3 else x,
     }
@@ -74,7 +78,7 @@ def versions_of(net):
         "T8": ("first", transposed),
         "LR8": ("first", mirrored),
         "HS8": ("first", half),
-        "CH8": ("first", lambda h: h[:, order(h.shape[1], 0, d)]),
+        "CH8": ("first", lambda h: mixed(h, 1)),
         "NO8": ("first", noisy),
         "NEG8": ("first", lambda h: -h),
     }
@@ -82,15 +86,23 @@ def versions_of(net):
     return versions + [(n, None, place, f) for n, (place, f) in of_the_map.items()]
 
 
+def of_parts(r, chosen):
+    """the reading with some of the parts of the position"""
+    if all(chosen):
+        return r
+    columns = torch.cat([torch.full((n,), c) for n, c in zip(r.columns, chosen)])
+    broken = None if r.broken is None else r.broken[:, :, columns]
+    return Reading(r.v[:, columns], r.z, [n for n, c in zip(r.columns, chosen) if c], broken=broken, z_T=r.z_T)
+
+
 def features_of(net, images, versions, transform="none", batch=50):
-    """position of the image [n, D], widths [n, breaks, parts], strengths of all versions [versions, n, blocks]"""
-    v, tau, z = [], [], []
+    """positions [n, versions, D] and strengths [n, versions, blocks]"""
+    v, z = [], []
     for i in range(0, len(images), batch):
         p, s = net.run(TRANSFORMS[transform](to_tensor(images[i : i + batch], net.device)), versions)
-        v.append(p[0].half().cpu())
-        tau.append(torch.stack([net.apart(p[j], p[0]) for j in range(1, len(versions))], 1).cpu())
-        z.append(s.cpu())
-    return torch.cat(v), torch.cat(tau), torch.cat(z, 1)
+        v.append(p.transpose(0, 1).half().cpu())
+        z.append(s.transpose(0, 1).cpu())
+    return torch.cat(v), torch.cat(z)
 
 
 if a.model:
@@ -98,25 +110,28 @@ if a.model:
     net = reader(key, device, kind=Versions)
     versions, batch = versions_of(net), {"in64": 12, "dpceleba": 25}.get(key, 50)
     names = [v[0] for v in versions[1:]]
-    of_train = features_of(net, take(CONFIG[key]["train"], some_kept(key)), versions, batch=batch)
+    v, z = features_of(net, take(CONFIG[key]["train"], some_kept(key)), versions, batch=batch)
     log(key, "training images")
-    of_sets = {n: features_of(net, take(x, i), versions, t, batch) for n, x, i, t in rows("development", key)}
+    of_sets = {n: features_of(net, take(x, i), versions[:1], t, 200) for n, x, i, t in rows("development", key)}
+    of_sets = {n: Reading(p[:, 0], s[:, 0], net.columns) for n, (p, s) in of_sets.items()}
     log(key, "development images")
-    alone = lambda f, j: Reading(f[0], None, f[1][:, j : j + 1], f[2][0], f[2][j + 1], net.columns)
     out, nearest = {}, None
-    for j, b in enumerate(names):
+    for j, b in enumerate(names, start=1):
         if b == "C" and key == "fmnist":
             continue  # grey images
-        bank = Bank(alone(of_train, j), device)
+        training = Reading(v[:, 0], z[:, 0], net.columns, broken=v[:, j : j + 1], z_T=z[:, j])
+        chosen = [bool(x) for x in training[:1000].measured()[:, 0].median(0)[0] > 1e-3]
+        training = of_parts(training, chosen)
+        bank = Bank(training, device)
         if nearest is None:
-            train = alone(of_train, j)
-            near = [bank.gap(train[i : i + 200]).topk(2, 1, largest=False)[0][:, 1] for i in range(0, len(train), 200)]
+            near = [bank.gap(training[i : i + 200]).topk(2, 1, largest=False)[0][:, 1] for i in range(0, len(training), 200)]
             nearest = float(torch.cat(near).median())  # the image itself is the first
-        r = summary({n: bank.score(alone(f, j)) for n, f in of_sets.items()}, ID_SET[key])
+        r = summary({n: bank.score(of_parts(q, chosen)) for n, q in of_sets.items()}, ID_SET[key])
         out[b] = {k: r[k][:2] for k in ("far", "way", "BELR", "width")}
-        out[b]["relative length"] = float(alone(of_train, j).width.median()) / nearest
-        log(b, {k: round(x[0], 1) for k, x in out[b].items() if k != "relative length"})
-    save(out, f"breaks/{key}.json")
+        out[b]["relative length"] = float(training.width.exp().median()) / nearest
+        out[b]["unexplained"] = bank.effect.unexplained[0]
+        log(b, {k: round(x[0], 1) for k, x in out[b].items() if isinstance(x, list)}, round(out[b]["unexplained"], 3))
+        save(out, f"breaks/{key}.json")
 if a.summary:
     r = {key: json.load(open(f"{OUT}/breaks/{key}.json")) for key in KEYS}
     of = lambda x: x[0] if isinstance(x, list) else x

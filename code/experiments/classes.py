@@ -1,6 +1,7 @@
 """Which images have a long width: the classes of CIFAR-100 for the CIFAR-10 model (Fig. 4, Section 5.1) and the digits of SVHN (Section 7).
 
-    python experiments/classes.py --classes          -> classes.json: {class: [relative width, AUROC of BELR, of the width, of the position]}
+    python experiments/classes.py --classes          -> classes.json: {class: [relative width (measured), AUROC of BELR, of the measured
+                                                        width, of the position, relative width from the position]}
     python experiments/classes.py --similarity       -> similarity.json: rank correlations with a similarity measured by DINOv2
     python experiments/classes.py --similarity --noise 16      the same at 16 times the noise of the rule -> similarity_x16.json
     python experiments/classes.py --digits           -> digits.json: {digit: [AUROC of the upside-down images, their number]}
@@ -47,7 +48,7 @@ def cifar100_scores():
         bank = Bank(stored("bank", 0, key, "bank"), device)
     else:
         bank = Bank(read_images(net, take(CONFIG[key]["train"], some_kept(key)), training=True), device)
-    return [bank.score(read_images(net, np.asarray(array(n)))) for n in ("cifar10_test", "cifar100_test")]
+    return [score(bank, read_images(net, np.asarray(array(n)), measure=True)) for n in ("cifar10_test", "cifar100_test")]
 
 
 @torch.no_grad()
@@ -74,8 +75,9 @@ if a.classes:
     out = {}
     for c, name in enumerate(NAMES):
         k = y == c
-        aurocs = [auroc(s_id[m], s[m][k]) for m in ("BELR", "width", "position")]
-        out[name] = [relative_width(s["width"][k], s_id["width"]), *aurocs]
+        aurocs = [auroc(s_id[m], s[m][k]) for m in ("BELR", "measured width", "position")]
+        widths = [relative_width(s[m][k], s_id[m]) for m in ("measured width", "width")]
+        out[name] = [widths[0], *aurocs, widths[1]]
     save(out, "classes.json")
     longest = sorted(out, key=lambda c: -out[c][0])
     print("longest", longest[:10], "\nshortest", longest[:-11:-1])
@@ -84,15 +86,15 @@ if a.similarity:
     similarity = lambda n: torch.cat([(q @ train.T).topk(10, 1)[0].mean(1) for q in dinov2(array(n)).split(1000)]).cpu().numpy()
     similar = similarity("cifar100_test")
     of_class, draw, resampled = medians(similar), np.random.RandomState(0), []
-    of_score = {k: medians(s[k]) for k in ("width", "position", "BELR")}
+    of_score = {k: medians(s[k]) for k in ("measured width", "width", "position", "BELR")}
     for _ in range(2000):
         i = draw.randint(0, 100, 100)
         r = {k: spearmanr(of_score[k][i], of_class[i])[0] for k in of_score}
-        resampled.append([r["width"], r["position"], r["width"] - r["position"]])
+        resampled.append([r["measured width"], r["position"], r["measured width"] - r["position"]])
     low_high = np.percentile(np.array(resampled), [2.5, 97.5], axis=0).T.tolist()
     out = dict(
         classes={k: float(spearmanr(m, of_class)[0]) for k, m in of_score.items()},
-        interval=dict(zip(("width", "position", "difference"), low_high)),
+        interval=dict(zip(("measured width", "position", "difference"), low_high)),
         auroc={**{k: auroc(s_id[k], s[k]) for k in s}, "similarity": auroc(similarity("cifar10_test"), similar)},
     )
     save(out, "similarity.json" if a.noise == 1 else f"similarity_x{a.noise:g}.json")

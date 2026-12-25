@@ -38,7 +38,7 @@ def noise():
 
 
 def storage():
-    out = {n: load(f"{X}/storage/{n}.json") for n in ("example", "inside", "cifar10")}
+    out = {n: load(f"{X}/storage/{n}.json") for n in ("example", "files", "inside", "cifar10")}
     for n, prefix in (("same", "same_"), ("same_x16", "same_x16_")):
         out[n] = {str(s): load(f"{X}/storage/{prefix}s{s}.json") for s in range(3)}
     return out
@@ -83,6 +83,7 @@ FILES = {
     "strength": per_model("strength"),
     "time_per_image": lambda: {"GPU": "NVIDIA GeForce RTX 2080 Ti", **per_model("time_per_image")()},
     "train_images": per_model("train_images"),
+    "width_from_position": per_model("width_from_position"),
 }
 for name, get in FILES.items():
     try:

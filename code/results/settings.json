@@ -3,540 +3,540 @@
   "edmc10": {
    "0": {
     "BELR": [
-     96.71033333333334,
-     14.47777777777778,
+     96.80065555555557,
+     13.100000000000001,
      {
-      "cifar100_test": 86.56869999999999,
-      "svhn_test": 99.5003,
-      "celeba_test": 94.73519999999999,
-      "textures": 99.8748,
-      "tin_val": 97.1847,
-      "lsun_fix": 99.2214,
-      "imagenet_fix": 99.0541,
-      "imagenet32_val": 96.5112,
-      "places365_val": 97.7426
+      "cifar100_test": 86.5766,
+      "svhn_test": 99.4824,
+      "celeba_test": 96.016,
+      "textures": 99.8562,
+      "tin_val": 96.5414,
+      "lsun_fix": 99.2173,
+      "imagenet_fix": 99.0417,
+      "imagenet32_val": 96.7349,
+      "places365_val": 97.7394
      }
     ],
     "far": [
-     95.42457222222221,
-     20.966666666666665,
+     95.60786111111112,
+     16.633333333333336,
      {
-      "cifar100_test": 77.29735,
-      "svhn_test": 99.4991,
-      "celeba_test": 90.7305,
-      "textures": 99.87549999999999,
-      "tin_val": 98.153,
-      "lsun_fix": 99.0613,
-      "imagenet_fix": 98.9039,
-      "imagenet32_val": 97.2392,
-      "places365_val": 98.06129999999999
+      "cifar100_test": 75.5982,
+      "svhn_test": 99.5005,
+      "celeba_test": 93.92920000000001,
+      "textures": 99.8796,
+      "tin_val": 97.62285,
+      "lsun_fix": 99.1053,
+      "imagenet_fix": 98.9488,
+      "imagenet32_val": 97.69200000000001,
+      "places365_val": 98.1943
      }
     ],
     "way": [
-     94.14574444444446,
-     30.899999999999995,
+     94.14623333333333,
+     30.900000000000002,
      {
-      "cifar100_test": 89.7073,
-      "svhn_test": 96.6278,
-      "celeba_test": 92.5892,
-      "textures": 98.8974,
-      "tin_val": 90.6391,
+      "cifar100_test": 89.7087,
+      "svhn_test": 96.6298,
+      "celeba_test": 92.5889,
+      "textures": 98.8979,
+      "tin_val": 90.642,
       "lsun_fix": 97.13159999999999,
-      "imagenet_fix": 96.33840000000001,
-      "imagenet32_val": 90.8334,
-      "places365_val": 94.5475
+      "imagenet_fix": 96.3399,
+      "imagenet32_val": 90.8296,
+      "places365_val": 94.5477
      }
     ],
     "position": [
-     78.79523888888889,
-     74.47777777777777,
+     89.00582777777778,
+     49.65555555555555,
      {
-      "cifar100_test": 47.1093,
-      "svhn_test": 95.5631,
-      "celeba_test": 66.6424,
-      "textures": 95.9759,
-      "tin_val": 73.00335,
-      "lsun_fix": 81.1814,
-      "imagenet_fix": 84.2867,
-      "imagenet32_val": 83.28305,
-      "places365_val": 82.11195000000001
+      "cifar100_test": 63.40645000000001,
+      "svhn_test": 99.4019,
+      "celeba_test": 77.77754999999999,
+      "textures": 98.968,
+      "tin_val": 89.82090000000001,
+      "lsun_fix": 93.9843,
+      "imagenet_fix": 94.0497,
+      "imagenet32_val": 91.2063,
+      "places365_val": 92.43735
      }
     ],
     "width": [
-     95.48798333333333,
-     20.5,
+     93.38461111111113,
+     25.844444444444445,
      {
-      "cifar100_test": 82.9469,
-      "svhn_test": 95.34495,
-      "celeba_test": 94.1735,
-      "textures": 98.9595,
-      "tin_val": 97.38550000000001,
-      "lsun_fix": 98.9615,
-      "imagenet_fix": 98.4907,
-      "imagenet32_val": 95.4666,
-      "places365_val": 97.6627
+      "cifar100_test": 75.687,
+      "svhn_test": 92.2392,
+      "celeba_test": 96.7964,
+      "textures": 90.9117,
+      "tin_val": 97.27369999999999,
+      "lsun_fix": 97.7633,
+      "imagenet_fix": 96.76050000000001,
+      "imagenet32_val": 96.6631,
+      "places365_val": 96.3666
      }
     ]
    },
    "0.5": {
     "BELR": [
-     96.36037777777777,
-     16.45555555555556,
+     96.49724444444443,
+     14.666666666666666,
      {
-      "cifar100_test": 84.2027,
-      "svhn_test": 99.5287,
-      "celeba_test": 93.6873,
-      "textures": 99.8789,
-      "tin_val": 97.3262,
-      "lsun_fix": 99.1589,
-      "imagenet_fix": 99.0439,
-      "imagenet32_val": 96.6476,
-      "places365_val": 97.7692
+      "cifar100_test": 84.0509,
+      "svhn_test": 99.5482,
+      "celeba_test": 95.5156,
+      "textures": 99.8627,
+      "tin_val": 96.5581,
+      "lsun_fix": 99.1691,
+      "imagenet_fix": 99.0333,
+      "imagenet32_val": 96.9164,
+      "places365_val": 97.8209
      }
     ],
     "far": [
-     95.12350555555557,
-     22.355555555555558,
+     95.31032777777779,
+     18.611111111111107,
      {
-      "cifar100_test": 75.49875,
-      "svhn_test": 99.4567,
-      "celeba_test": 89.9273,
-      "textures": 99.8922,
-      "tin_val": 98.11185,
-      "lsun_fix": 98.98949999999999,
-      "imagenet_fix": 98.9298,
-      "imagenet32_val": 97.24995,
-      "places365_val": 98.0555
+      "cifar100_test": 73.66154999999999,
+      "svhn_test": 99.5005,
+      "celeba_test": 93.3087,
+      "textures": 99.897,
+      "tin_val": 97.4254,
+      "lsun_fix": 99.07780000000001,
+      "imagenet_fix": 98.9962,
+      "imagenet32_val": 97.6918,
+      "places365_val": 98.234
      }
     ],
     "way": [
-     93.80366666666666,
+     93.80235555555555,
      31.188888888888886,
      {
-      "cifar100_test": 88.5612,
-      "svhn_test": 97.3762,
-      "celeba_test": 91.72019999999999,
-      "textures": 98.8947,
-      "tin_val": 90.0831,
-      "lsun_fix": 96.7849,
-      "imagenet_fix": 95.8637,
-      "imagenet32_val": 90.6546,
-      "places365_val": 94.2944
+      "cifar100_test": 88.5608,
+      "svhn_test": 97.3766,
+      "celeba_test": 91.7221,
+      "textures": 98.8936,
+      "tin_val": 90.07889999999999,
+      "lsun_fix": 96.7843,
+      "imagenet_fix": 95.8626,
+      "imagenet32_val": 90.652,
+      "places365_val": 94.2903
      }
     ],
     "position": [
-     76.63481111111112,
-     77.26666666666667,
+     88.32185,
+     51.93333333333333,
      {
-      "cifar100_test": 45.65415,
-      "svhn_test": 94.91915,
-      "celeba_test": 65.2036,
-      "textures": 95.5015,
-      "tin_val": 68.029,
-      "lsun_fix": 77.54395,
-      "imagenet_fix": 82.47415000000001,
-      "imagenet32_val": 81.17925,
-      "places365_val": 79.20855
+      "cifar100_test": 61.85365,
+      "svhn_test": 99.3442,
+      "celeba_test": 77.23035,
+      "textures": 98.9027,
+      "tin_val": 89.0143,
+      "lsun_fix": 92.9006,
+      "imagenet_fix": 93.703,
+      "imagenet32_val": 90.66885,
+      "places365_val": 91.279
      }
     ],
     "width": [
-     95.32197222222221,
-     21.511111111111113,
+     93.70139444444445,
+     21.599999999999998,
      {
-      "cifar100_test": 81.145,
-      "svhn_test": 97.04565000000001,
-      "celeba_test": 92.6771,
-      "textures": 99.1165,
-      "tin_val": 97.3318,
-      "lsun_fix": 98.96589999999999,
-      "imagenet_fix": 98.4883,
-      "imagenet32_val": 95.3833,
-      "places365_val": 97.7442
+      "cifar100_test": 73.72465,
+      "svhn_test": 94.7666,
+      "celeba_test": 96.59729999999999,
+      "textures": 91.98769999999999,
+      "tin_val": 97.07430000000001,
+      "lsun_fix": 97.9784,
+      "imagenet_fix": 97.1565,
+      "imagenet32_val": 96.9858,
+      "places365_val": 97.04129999999999
      }
     ]
    },
    "1": {
     "BELR": [
-     96.73764444444444,
-     14.955555555555556,
+     96.83398888888888,
+     14.011111111111111,
      {
-      "cifar100_test": 87.6641,
-      "svhn_test": 99.45190000000001,
-      "celeba_test": 94.3157,
-      "textures": 99.8862,
-      "tin_val": 96.94800000000001,
-      "lsun_fix": 99.25659999999999,
-      "imagenet_fix": 99.04230000000001,
-      "imagenet32_val": 96.385,
-      "places365_val": 97.68900000000001
+      "cifar100_test": 87.8734,
+      "svhn_test": 99.4408,
+      "celeba_test": 95.6281,
+      "textures": 99.86840000000001,
+      "tin_val": 96.2325,
+      "lsun_fix": 99.2268,
+      "imagenet_fix": 99.02149999999999,
+      "imagenet32_val": 96.5475,
+      "places365_val": 97.6669
      }
     ],
     "far": [
-     95.52601111111112,
-     20.711111111111112,
+     95.73366666666668,
+     16.866666666666667,
      {
-      "cifar100_test": 78.5467,
-      "svhn_test": 99.4763,
-      "celeba_test": 90.2491,
-      "textures": 99.8966,
-      "tin_val": 98.0558,
-      "lsun_fix": 99.1382,
-      "imagenet_fix": 98.9644,
-      "imagenet32_val": 97.2654,
-      "places365_val": 98.1416
+      "cifar100_test": 77.2482,
+      "svhn_test": 99.5135,
+      "celeba_test": 93.4702,
+      "textures": 99.8954,
+      "tin_val": 97.3992,
+      "lsun_fix": 99.1658,
+      "imagenet_fix": 99.0036,
+      "imagenet32_val": 97.6523,
+      "places365_val": 98.2548
      }
     ],
     "way": [
-     94.13902222222222,
-     29.955555555555552,
+     94.13955555555555,
+     29.93333333333333,
      {
-      "cifar100_test": 90.26389999999999,
-      "svhn_test": 96.3614,
-      "celeba_test": 92.2843,
-      "textures": 99.04690000000001,
-      "tin_val": 90.5949,
-      "lsun_fix": 97.1917,
-      "imagenet_fix": 96.3176,
-      "imagenet32_val": 90.75450000000001,
-      "places365_val": 94.43599999999999
+      "cifar100_test": 90.2642,
+      "svhn_test": 96.3621,
+      "celeba_test": 92.2869,
+      "textures": 99.0462,
+      "tin_val": 90.59819999999999,
+      "lsun_fix": 97.19200000000001,
+      "imagenet_fix": 96.3179,
+      "imagenet32_val": 90.7516,
+      "places365_val": 94.43690000000001
      }
     ],
     "position": [
-     78.35988333333334,
-     75.69999999999999,
+     89.11685555555555,
+     48.54444444444445,
      {
-      "cifar100_test": 46.9185,
-      "svhn_test": 95.57860000000001,
-      "celeba_test": 62.98285,
-      "textures": 96.3039,
-      "tin_val": 72.11815,
-      "lsun_fix": 81.50699999999999,
-      "imagenet_fix": 84.39885000000001,
-      "imagenet32_val": 83.10105,
-      "places365_val": 82.33005
+      "cifar100_test": 64.76769999999999,
+      "svhn_test": 99.4014,
+      "celeba_test": 76.032,
+      "textures": 99.0705,
+      "tin_val": 90.46265,
+      "lsun_fix": 94.2883,
+      "imagenet_fix": 94.21755,
+      "imagenet32_val": 91.17880000000001,
+      "places365_val": 92.6328
      }
     ],
     "width": [
-     95.70857222222224,
-     21.155555555555555,
+     93.52505555555555,
+     24.911111111111115,
      {
-      "cifar100_test": 83.58505000000001,
-      "svhn_test": 95.6445,
-      "celeba_test": 94.3462,
-      "textures": 99.1644,
-      "tin_val": 97.32300000000001,
-      "lsun_fix": 99.0741,
-      "imagenet_fix": 98.60910000000001,
-      "imagenet32_val": 95.7564,
-      "places365_val": 97.8744
+      "cifar100_test": 75.9788,
+      "svhn_test": 92.63850000000001,
+      "celeba_test": 96.6753,
+      "textures": 91.3001,
+      "tin_val": 96.8274,
+      "lsun_fix": 97.9055,
+      "imagenet_fix": 96.9343,
+      "imagenet32_val": 96.7473,
+      "places365_val": 96.7183
      }
     ]
    },
    "2": {
     "BELR": [
-     96.69722222222221,
-     17.866666666666664,
+     96.7697,
+     16.11111111111111,
      {
-      "cifar100_test": 89.66539999999999,
-      "svhn_test": 99.19059999999999,
-      "celeba_test": 94.1497,
-      "textures": 99.85549999999999,
-      "tin_val": 96.04599999999999,
-      "lsun_fix": 99.1706,
-      "imagenet_fix": 98.8685,
-      "imagenet32_val": 95.9272,
-      "places365_val": 97.4015
+      "cifar100_test": 90.0651,
+      "svhn_test": 99.0257,
+      "celeba_test": 95.2098,
+      "textures": 99.8263,
+      "tin_val": 95.4581,
+      "lsun_fix": 99.1264,
+      "imagenet_fix": 98.8355,
+      "imagenet32_val": 96.0351,
+      "places365_val": 97.3453
      }
     ],
     "far": [
-     95.74173333333334,
-     19.28888888888889,
+     96.0547111111111,
+     17.944444444444443,
      {
-      "cifar100_test": 82.0826,
-      "svhn_test": 99.4203,
-      "celeba_test": 90.27159999999999,
-      "textures": 99.8817,
-      "tin_val": 97.25580000000001,
-      "lsun_fix": 99.0983,
-      "imagenet_fix": 98.7725,
-      "imagenet32_val": 96.9835,
-      "places365_val": 97.9093
+      "cifar100_test": 81.8333,
+      "svhn_test": 99.3477,
+      "celeba_test": 93.4732,
+      "textures": 99.8722,
+      "tin_val": 96.6904,
+      "lsun_fix": 99.1004,
+      "imagenet_fix": 98.8221,
+      "imagenet32_val": 97.3708,
+      "places365_val": 97.9823
      }
     ],
     "way": [
-     94.26193333333335,
-     31.633333333333333,
+     94.26147777777777,
+     31.65555555555555,
      {
-      "cifar100_test": 90.71000000000001,
-      "svhn_test": 95.3051,
-      "celeba_test": 92.7133,
-      "textures": 99.0276,
-      "tin_val": 90.9188,
-      "lsun_fix": 97.426,
-      "imagenet_fix": 96.628,
-      "imagenet32_val": 91.0372,
-      "places365_val": 94.59140000000001
+      "cifar100_test": 90.70949999999999,
+      "svhn_test": 95.3045,
+      "celeba_test": 92.714,
+      "textures": 99.0274,
+      "tin_val": 90.9172,
+      "lsun_fix": 97.4254,
+      "imagenet_fix": 96.6271,
+      "imagenet32_val": 91.0356,
+      "places365_val": 94.5926
      }
     ],
     "position": [
-     77.49791111111111,
-     71.93333333333334,
+     89.49043888888889,
+     47.32222222222222,
      {
-      "cifar100_test": 49.6743,
-      "svhn_test": 95.5722,
-      "celeba_test": 56.4773,
-      "textures": 96.51809999999999,
-      "tin_val": 72.42835,
-      "lsun_fix": 81.00945,
-      "imagenet_fix": 82.9417,
-      "imagenet32_val": 81.4044,
-      "places365_val": 81.4554
+      "cifar100_test": 69.48995,
+      "svhn_test": 99.3599,
+      "celeba_test": 73.751,
+      "textures": 99.1272,
+      "tin_val": 91.1477,
+      "lsun_fix": 94.7737,
+      "imagenet_fix": 94.15105,
+      "imagenet32_val": 90.73805,
+      "places365_val": 92.8754
      }
     ],
     "width": [
-     95.76242222222223,
-     18.355555555555554,
+     92.81755,
+     28.133333333333333,
      {
-      "cifar100_test": 84.79865,
-      "svhn_test": 93.901,
-      "celeba_test": 95.6062,
-      "textures": 99.18299999999999,
-      "tin_val": 96.6195,
-      "lsun_fix": 99.1515,
-      "imagenet_fix": 98.57390000000001,
-      "imagenet32_val": 96.10815000000001,
-      "places365_val": 97.9199
+      "cifar100_test": 77.86135,
+      "svhn_test": 88.9795,
+      "celeba_test": 96.30969999999999,
+      "textures": 90.1147,
+      "tin_val": 95.3408,
+      "lsun_fix": 97.73150000000001,
+      "imagenet_fix": 96.5404,
+      "imagenet32_val": 96.3085,
+      "places365_val": 96.1715
      }
     ]
    },
    "4": {
     "BELR": [
-     96.18424444444446,
-     20.933333333333334,
+     96.28192222222222,
+     20.055555555555557,
      {
-      "cifar100_test": 90.4747,
-      "svhn_test": 98.6605,
-      "celeba_test": 93.039,
-      "textures": 99.7843,
-      "tin_val": 94.8947,
-      "lsun_fix": 98.7367,
-      "imagenet_fix": 98.34190000000001,
-      "imagenet32_val": 94.9747,
-      "places365_val": 96.7517
+      "cifar100_test": 90.7975,
+      "svhn_test": 98.1505,
+      "celeba_test": 94.2129,
+      "textures": 99.76230000000001,
+      "tin_val": 94.6302,
+      "lsun_fix": 98.75319999999999,
+      "imagenet_fix": 98.3475,
+      "imagenet32_val": 95.1117,
+      "places365_val": 96.7715
      }
     ],
     "far": [
-     95.39384444444444,
-     22.68888888888889,
+     95.93931111111111,
+     20.56666666666667,
      {
-      "cifar100_test": 85.3741,
-      "svhn_test": 99.2951,
-      "celeba_test": 88.7472,
-      "textures": 99.8493,
-      "tin_val": 95.35900000000001,
-      "lsun_fix": 98.675,
-      "imagenet_fix": 98.138,
-      "imagenet32_val": 96.0279,
-      "places365_val": 97.07900000000001
+      "cifar100_test": 86.0506,
+      "svhn_test": 98.9658,
+      "celeba_test": 92.69770000000001,
+      "textures": 99.8542,
+      "tin_val": 95.12119999999999,
+      "lsun_fix": 98.7684,
+      "imagenet_fix": 98.3016,
+      "imagenet32_val": 96.5088,
+      "places365_val": 97.1855
      }
     ],
     "way": [
-     94.10485555555555,
-     31.17777777777778,
+     94.10622222222223,
+     31.11111111111111,
      {
-      "cifar100_test": 90.4316,
-      "svhn_test": 93.8322,
-      "celeba_test": 92.7839,
-      "textures": 98.9451,
-      "tin_val": 91.8729,
-      "lsun_fix": 97.12910000000001,
-      "imagenet_fix": 96.3556,
-      "imagenet32_val": 91.013,
-      "places365_val": 94.5803
+      "cifar100_test": 90.4339,
+      "svhn_test": 93.83550000000001,
+      "celeba_test": 92.7876,
+      "textures": 98.9463,
+      "tin_val": 91.8724,
+      "lsun_fix": 97.131,
+      "imagenet_fix": 96.35669999999999,
+      "imagenet32_val": 91.0133,
+      "places365_val": 94.5793
      }
     ],
     "position": [
-     72.33427222222222,
-     74.04444444444445,
+     88.82777777777778,
+     48.400000000000006,
      {
-      "cifar100_test": 55.01535,
-      "svhn_test": 93.3844,
-      "celeba_test": 46.169,
-      "textures": 95.2231,
-      "tin_val": 70.48145,
-      "lsun_fix": 71.3084,
-      "imagenet_fix": 74.42360000000001,
-      "imagenet32_val": 72.85295,
-      "places365_val": 72.1502
+      "cifar100_test": 75.6211,
+      "svhn_test": 99.1221,
+      "celeba_test": 69.00845,
+      "textures": 99.0583,
+      "tin_val": 90.64905,
+      "lsun_fix": 93.8234,
+      "imagenet_fix": 92.61890000000001,
+      "imagenet32_val": 88.4891,
+      "places365_val": 91.05959999999999
      }
     ],
     "width": [
-     94.74411111111112,
-     25.36666666666666,
+     91.05019999999999,
+     40.511111111111106,
      {
-      "cifar100_test": 84.8157,
-      "svhn_test": 90.22765,
-      "celeba_test": 94.9396,
-      "textures": 98.86500000000001,
-      "tin_val": 93.81745000000001,
-      "lsun_fix": 98.8958,
-      "imagenet_fix": 98.0679,
-      "imagenet32_val": 95.5781,
-      "places365_val": 97.4898
+      "cifar100_test": 79.33829999999999,
+      "svhn_test": 83.348,
+      "celeba_test": 95.25200000000001,
+      "textures": 87.9401,
+      "tin_val": 91.5344,
+      "lsun_fix": 97.0316,
+      "imagenet_fix": 95.2842,
+      "imagenet32_val": 94.7881,
+      "places365_val": 94.93509999999999
      }
     ]
    },
    "16": {
     "BELR": [
-     93.61742222222223,
-     34.722222222222214,
+     94.1123888888889,
+     32.455555555555556,
      {
-      "cifar100_test": 90.0971,
-      "svhn_test": 96.4592,
-      "celeba_test": 86.75070000000001,
-      "textures": 99.35310000000001,
-      "tin_val": 92.1762,
-      "lsun_fix": 96.0827,
-      "imagenet_fix": 95.4164,
-      "imagenet32_val": 92.1643,
-      "places365_val": 94.0571
+      "cifar100_test": 90.43860000000001,
+      "svhn_test": 95.8559,
+      "celeba_test": 89.1724,
+      "textures": 99.3313,
+      "tin_val": 92.71589999999999,
+      "lsun_fix": 96.56660000000001,
+      "imagenet_fix": 95.74669999999999,
+      "imagenet32_val": 92.6359,
+      "places365_val": 94.54820000000001
      }
     ],
     "far": [
-     92.26136666666667,
-     36.87777777777778,
+     93.69697222222221,
+     33.73333333333333,
      {
-      "cifar100_test": 88.0085,
-      "svhn_test": 98.934,
-      "celeba_test": 80.8212,
-      "textures": 99.4209,
-      "tin_val": 91.00120000000001,
-      "lsun_fix": 94.6758,
-      "imagenet_fix": 93.6019,
-      "imagenet32_val": 91.369,
-      "places365_val": 92.5198
+      "cifar100_test": 88.96209999999999,
+      "svhn_test": 98.8243,
+      "celeba_test": 86.92115,
+      "textures": 99.6209,
+      "tin_val": 92.35835,
+      "lsun_fix": 95.8154,
+      "imagenet_fix": 94.8162,
+      "imagenet32_val": 92.39855,
+      "places365_val": 93.5558
      }
     ],
     "way": [
-     91.75483333333334,
-     43.13333333333334,
+     91.7549,
+     43.13333333333333,
      {
-      "cifar100_test": 88.78150000000001,
-      "svhn_test": 87.7048,
-      "celeba_test": 88.16159999999999,
-      "textures": 97.8666,
-      "tin_val": 90.738,
-      "lsun_fix": 94.9541,
-      "imagenet_fix": 94.0721,
-      "imagenet32_val": 90.4038,
-      "places365_val": 93.111
+      "cifar100_test": 88.7826,
+      "svhn_test": 87.7058,
+      "celeba_test": 88.1629,
+      "textures": 97.86580000000001,
+      "tin_val": 90.7362,
+      "lsun_fix": 94.95660000000001,
+      "imagenet_fix": 94.0716,
+      "imagenet32_val": 90.403,
+      "places365_val": 93.1096
      }
     ],
     "position": [
-     66.56268333333334,
-     78.97777777777779,
+     86.1411611111111,
+     54.0,
      {
-      "cifar100_test": 61.5791,
-      "svhn_test": 88.19685,
-      "celeba_test": 46.34975,
-      "textures": 92.3485,
-      "tin_val": 60.5427,
-      "lsun_fix": 57.43275,
-      "imagenet_fix": 64.8138,
-      "imagenet32_val": 66.24645,
-      "places365_val": 61.554249999999996
+      "cifar100_test": 80.00295,
+      "svhn_test": 98.0659,
+      "celeba_test": 66.69040000000001,
+      "textures": 98.319,
+      "tin_val": 83.1263,
+      "lsun_fix": 89.02575,
+      "imagenet_fix": 88.32245,
+      "imagenet32_val": 85.08489999999999,
+      "places365_val": 86.6328
      }
     ],
     "width": [
-     90.78183333333332,
-     46.166666666666664,
+     87.04501666666667,
+     60.544444444444444,
      {
-      "cifar100_test": 86.8819,
-      "svhn_test": 85.94195,
-      "celeba_test": 86.9425,
-      "textures": 96.32260000000001,
-      "tin_val": 90.0969,
-      "lsun_fix": 95.40745000000001,
-      "imagenet_fix": 92.49849999999999,
-      "imagenet32_val": 89.6737,
-      "places365_val": 93.271
+      "cifar100_test": 81.8459,
+      "svhn_test": 88.3081,
+      "celeba_test": 88.5282,
+      "textures": 83.0855,
+      "tin_val": 87.31569999999999,
+      "lsun_fix": 91.7026,
+      "imagenet_fix": 86.9541,
+      "imagenet32_val": 86.5531,
+      "places365_val": 89.11195
      }
     ]
    },
    "64": {
     "BELR": [
-     86.7716111111111,
-     64.31111111111112,
+     87.95661111111112,
+     60.44444444444444,
      {
-      "cifar100_test": 83.279,
-      "svhn_test": 86.657,
-      "celeba_test": 81.023,
-      "textures": 96.9978,
-      "tin_val": 85.9067,
-      "lsun_fix": 87.9328,
-      "imagenet_fix": 87.7024,
-      "imagenet32_val": 85.168,
-      "places365_val": 86.2778
+      "cifar100_test": 83.3313,
+      "svhn_test": 88.4526,
+      "celeba_test": 84.2421,
+      "textures": 97.07430000000001,
+      "tin_val": 87.1345,
+      "lsun_fix": 89.3699,
+      "imagenet_fix": 88.4477,
+      "imagenet32_val": 86.09989999999999,
+      "places365_val": 87.4572
      }
     ],
     "far": [
-     85.0242888888889,
-     64.74444444444445,
+     87.4321111111111,
+     54.18888888888889,
      {
-      "cifar100_test": 81.32225,
-      "svhn_test": 92.51025,
-      "celeba_test": 74.86385,
-      "textures": 97.5722,
-      "tin_val": 83.73535,
-      "lsun_fix": 84.25280000000001,
-      "imagenet_fix": 84.8877,
-      "imagenet32_val": 83.0056,
-      "places365_val": 83.0686
+      "cifar100_test": 81.60105,
+      "svhn_test": 94.5718,
+      "celeba_test": 81.67735,
+      "textures": 98.1902,
+      "tin_val": 86.39620000000001,
+      "lsun_fix": 87.1726,
+      "imagenet_fix": 86.80369999999999,
+      "imagenet32_val": 85.02159999999999,
+      "places365_val": 85.4545
      }
     ],
     "way": [
-     83.89654444444444,
-     69.85555555555555,
+     83.89747777777777,
+     69.81111111111112,
      {
-      "cifar100_test": 80.9917,
-      "svhn_test": 73.7849,
-      "celeba_test": 82.652,
-      "textures": 91.4736,
-      "tin_val": 84.22309999999999,
-      "lsun_fix": 87.5034,
-      "imagenet_fix": 85.91499999999999,
-      "imagenet32_val": 83.04899999999999,
-      "places365_val": 85.4762
+      "cifar100_test": 80.9948,
+      "svhn_test": 73.7908,
+      "celeba_test": 82.65299999999999,
+      "textures": 91.4718,
+      "tin_val": 84.2234,
+      "lsun_fix": 87.5059,
+      "imagenet_fix": 85.91210000000001,
+      "imagenet32_val": 83.0463,
+      "places365_val": 85.4792
      }
     ],
     "position": [
-     50.74198888888888,
-     89.6222222222222,
+     77.19207222222222,
+     73.64444444444445,
      {
-      "cifar100_test": 53.290000000000006,
-      "svhn_test": 53.90275,
-      "celeba_test": 38.3237,
-      "textures": 76.7851,
-      "tin_val": 48.9856,
-      "lsun_fix": 38.7258,
-      "imagenet_fix": 52.666250000000005,
-      "imagenet32_val": 48.7964,
-      "places365_val": 45.2023
+      "cifar100_test": 73.9421,
+      "svhn_test": 83.4315,
+      "celeba_test": 64.74545,
+      "textures": 92.64185,
+      "tin_val": 75.7341,
+      "lsun_fix": 76.26610000000001,
+      "imagenet_fix": 80.1533,
+      "imagenet32_val": 72.0365,
+      "places365_val": 75.77775
      }
     ],
     "width": [
-     83.29352777777778,
-     69.06666666666666,
+     79.17068333333333,
+     74.50000000000001,
      {
-      "cifar100_test": 78.71804999999999,
-      "svhn_test": 79.2511,
-      "celeba_test": 79.04145,
-      "textures": 91.79650000000001,
-      "tin_val": 82.89025,
-      "lsun_fix": 87.575,
-      "imagenet_fix": 83.90039999999999,
-      "imagenet32_val": 81.0878,
-      "places365_val": 85.3812
+      "cifar100_test": 72.8085,
+      "svhn_test": 86.12885,
+      "celeba_test": 77.9097,
+      "textures": 82.64695,
+      "tin_val": 78.34785,
+      "lsun_fix": 81.4261,
+      "imagenet_fix": 76.2916,
+      "imagenet32_val": 77.77680000000001,
+      "places365_val": 79.1998
      }
     ]
    }
@@ -544,540 +544,540 @@
   "l6svhn": {
    "0": {
     "BELR": [
-     99.69814444444445,
-     0.6777777777777778,
+     99.55735555555556,
+     0.9555555555555555,
      {
-      "cifar10_test": 99.7291,
-      "cifar100_test": 99.68010000000001,
-      "celeba_test": 99.5742,
-      "textures": 99.7961,
-      "tin_val": 99.58500000000001,
-      "lsun_fix": 99.7003,
-      "imagenet_fix": 99.7254,
-      "imagenet32_val": 99.8092,
-      "places365_val": 99.68390000000001
+      "cifar10_test": 99.4987,
+      "cifar100_test": 99.5064,
+      "celeba_test": 99.5475,
+      "textures": 99.7132,
+      "tin_val": 99.45049999999999,
+      "lsun_fix": 99.5409,
+      "imagenet_fix": 99.54039999999999,
+      "imagenet32_val": 99.6946,
+      "places365_val": 99.524
      }
     ],
     "far": [
-     98.94787777777778,
-     2.6111111111111116,
+     98.6482888888889,
+     4.9,
      {
-      "cifar10_test": 98.9983,
-      "cifar100_test": 98.9151,
-      "celeba_test": 98.6549,
-      "textures": 99.3708,
-      "tin_val": 98.717,
-      "lsun_fix": 98.7559,
-      "imagenet_fix": 99.0149,
-      "imagenet32_val": 99.384,
-      "places365_val": 98.72
+      "cifar10_test": 98.59700000000001,
+      "cifar100_test": 98.5453,
+      "celeba_test": 98.6828,
+      "textures": 99.2277,
+      "tin_val": 98.4262,
+      "lsun_fix": 98.36500000000001,
+      "imagenet_fix": 98.60719999999999,
+      "imagenet32_val": 99.09909999999999,
+      "places365_val": 98.2843
      }
     ],
     "way": [
-     96.39788888888889,
+     96.39815555555555,
      18.62222222222222,
      {
-      "cifar10_test": 96.0996,
-      "cifar100_test": 95.8006,
-      "celeba_test": 95.9108,
+      "cifar10_test": 96.1004,
+      "cifar100_test": 95.8014,
+      "celeba_test": 95.9107,
       "textures": 96.5686,
-      "tin_val": 96.29379999999999,
-      "lsun_fix": 97.6999,
-      "imagenet_fix": 95.9473,
-      "imagenet32_val": 95.8714,
-      "places365_val": 97.38900000000001
+      "tin_val": 96.2944,
+      "lsun_fix": 97.7,
+      "imagenet_fix": 95.9474,
+      "imagenet32_val": 95.871,
+      "places365_val": 97.3895
      }
     ],
     "position": [
-     96.60110555555555,
-     19.188888888888886,
+     97.78497222222222,
+     12.011111111111113,
      {
-      "cifar10_test": 96.79910000000001,
-      "cifar100_test": 96.6066,
-      "celeba_test": 92.22,
-      "textures": 97.4445,
-      "tin_val": 96.6029,
-      "lsun_fix": 97.20565,
-      "imagenet_fix": 97.5397,
-      "imagenet32_val": 97.60029999999999,
-      "places365_val": 97.3912
+      "cifar10_test": 97.46770000000001,
+      "cifar100_test": 97.7401,
+      "celeba_test": 95.1538,
+      "textures": 98.9218,
+      "tin_val": 97.57575,
+      "lsun_fix": 98.2218,
+      "imagenet_fix": 98.4687,
+      "imagenet32_val": 98.36110000000001,
+      "places365_val": 98.154
      }
     ],
     "width": [
-     82.7969388888889,
-     66.06666666666666,
+     72.72481111111111,
+     66.16666666666667,
      {
-      "cifar10_test": 83.45335,
-      "cifar100_test": 84.141,
-      "celeba_test": 89.69510000000001,
-      "textures": 82.40220000000001,
-      "tin_val": 81.92644999999999,
-      "lsun_fix": 81.34774999999999,
-      "imagenet_fix": 78.8298,
-      "imagenet32_val": 83.304,
-      "places365_val": 80.0728
+      "cifar10_test": 73.3249,
+      "cifar100_test": 71.1443,
+      "celeba_test": 88.70559999999999,
+      "textures": 72.3175,
+      "tin_val": 72.5007,
+      "lsun_fix": 66.8207,
+      "imagenet_fix": 67.2342,
+      "imagenet32_val": 73.1375,
+      "places365_val": 69.33789999999999
      }
     ]
    },
    "0.5": {
     "BELR": [
-     99.6891,
-     0.6,
+     99.56795555555556,
+     0.9777777777777779,
      {
-      "cifar10_test": 99.7185,
-      "cifar100_test": 99.6718,
-      "celeba_test": 99.5629,
-      "textures": 99.79090000000001,
-      "tin_val": 99.57979999999999,
-      "lsun_fix": 99.6921,
-      "imagenet_fix": 99.7134,
-      "imagenet32_val": 99.7976,
-      "places365_val": 99.6749
+      "cifar10_test": 99.51689999999999,
+      "cifar100_test": 99.5243,
+      "celeba_test": 99.5594,
+      "textures": 99.7097,
+      "tin_val": 99.4607,
+      "lsun_fix": 99.5525,
+      "imagenet_fix": 99.5505,
+      "imagenet32_val": 99.6985,
+      "places365_val": 99.5391
      }
     ],
     "far": [
-     98.93964444444445,
-     2.811111111111111,
+     98.6549888888889,
+     4.488888888888889,
      {
-      "cifar10_test": 98.9991,
-      "cifar100_test": 98.9119,
-      "celeba_test": 98.6588,
-      "textures": 99.3707,
-      "tin_val": 98.71039999999999,
-      "lsun_fix": 98.7346,
-      "imagenet_fix": 98.9966,
-      "imagenet32_val": 99.3661,
-      "places365_val": 98.7086
+      "cifar10_test": 98.61569999999999,
+      "cifar100_test": 98.565,
+      "celeba_test": 98.6861,
+      "textures": 99.22569999999999,
+      "tin_val": 98.4321,
+      "lsun_fix": 98.36580000000001,
+      "imagenet_fix": 98.6152,
+      "imagenet32_val": 99.08550000000001,
+      "places365_val": 98.3038
      }
     ],
     "way": [
-     96.55977777777778,
-     18.211111111111112,
+     96.56042222222221,
+     18.244444444444447,
      {
-      "cifar10_test": 96.3016,
-      "cifar100_test": 95.99990000000001,
-      "celeba_test": 96.15350000000001,
-      "textures": 96.4298,
-      "tin_val": 96.476,
-      "lsun_fix": 97.8469,
-      "imagenet_fix": 96.1525,
-      "imagenet32_val": 96.1237,
-      "places365_val": 97.5541
+      "cifar10_test": 96.3035,
+      "cifar100_test": 95.999,
+      "celeba_test": 96.1547,
+      "textures": 96.431,
+      "tin_val": 96.47590000000001,
+      "lsun_fix": 97.84779999999999,
+      "imagenet_fix": 96.15310000000001,
+      "imagenet32_val": 96.12389999999999,
+      "places365_val": 97.5549
      }
     ],
     "position": [
-     96.62376666666667,
-     19.5,
+     97.81096111111111,
+     12.055555555555557,
      {
-      "cifar10_test": 96.8485,
-      "cifar100_test": 96.6341,
-      "celeba_test": 92.23145000000001,
-      "textures": 97.4804,
-      "tin_val": 96.62665,
-      "lsun_fix": 97.2261,
-      "imagenet_fix": 97.5582,
-      "imagenet32_val": 97.5992,
-      "places365_val": 97.4093
+      "cifar10_test": 97.5099,
+      "cifar100_test": 97.7726,
+      "celeba_test": 95.18090000000001,
+      "textures": 98.9444,
+      "tin_val": 97.6172,
+      "lsun_fix": 98.241,
+      "imagenet_fix": 98.4907,
+      "imagenet32_val": 98.35245,
+      "places365_val": 98.1895
      }
     ],
     "width": [
-     83.23306666666669,
-     62.70000000000001,
+     73.61913888888888,
+     66.0,
      {
-      "cifar10_test": 83.91095,
-      "cifar100_test": 84.53985,
-      "celeba_test": 90.08855,
-      "textures": 82.7951,
-      "tin_val": 82.37780000000001,
-      "lsun_fix": 81.8234,
-      "imagenet_fix": 79.298,
-      "imagenet32_val": 83.7415,
-      "places365_val": 80.52245
+      "cifar10_test": 74.5563,
+      "cifar100_test": 72.3244,
+      "celeba_test": 88.9072,
+      "textures": 73.1891,
+      "tin_val": 73.2413,
+      "lsun_fix": 67.81089999999999,
+      "imagenet_fix": 68.1614,
+      "imagenet32_val": 74.0253,
+      "places365_val": 70.35635
      }
     ]
    },
    "1": {
     "BELR": [
-     99.69835555555557,
-     0.6444444444444445,
+     99.5839888888889,
+     0.9555555555555555,
      {
-      "cifar10_test": 99.7325,
-      "cifar100_test": 99.68730000000001,
-      "celeba_test": 99.5943,
-      "textures": 99.7907,
-      "tin_val": 99.5955,
-      "lsun_fix": 99.6992,
-      "imagenet_fix": 99.7139,
-      "imagenet32_val": 99.7865,
-      "places365_val": 99.6853
+      "cifar10_test": 99.5396,
+      "cifar100_test": 99.5431,
+      "celeba_test": 99.6106,
+      "textures": 99.6987,
+      "tin_val": 99.485,
+      "lsun_fix": 99.56479999999999,
+      "imagenet_fix": 99.5587,
+      "imagenet32_val": 99.6877,
+      "places365_val": 99.5677
      }
     ],
     "far": [
-     98.88764444444445,
-     2.9333333333333336,
+     98.59855555555555,
+     5.122222222222223,
      {
-      "cifar10_test": 98.97120000000001,
-      "cifar100_test": 98.8781,
-      "celeba_test": 98.6199,
-      "textures": 99.3397,
-      "tin_val": 98.6702,
-      "lsun_fix": 98.6542,
-      "imagenet_fix": 98.9273,
-      "imagenet32_val": 99.288,
-      "places365_val": 98.6402
+      "cifar10_test": 98.5902,
+      "cifar100_test": 98.5285,
+      "celeba_test": 98.6817,
+      "textures": 99.1584,
+      "tin_val": 98.3947,
+      "lsun_fix": 98.2654,
+      "imagenet_fix": 98.5369,
+      "imagenet32_val": 98.9914,
+      "places365_val": 98.2398
      }
     ],
     "way": [
-     96.93306666666666,
-     14.799999999999999,
+     96.93286666666667,
+     14.777777777777779,
      {
-      "cifar10_test": 96.7345,
-      "cifar100_test": 96.4318,
-      "celeba_test": 96.8339,
-      "textures": 96.1312,
-      "tin_val": 96.871,
-      "lsun_fix": 98.19980000000001,
-      "imagenet_fix": 96.6034,
-      "imagenet32_val": 96.6514,
-      "places365_val": 97.9406
+      "cifar10_test": 96.7328,
+      "cifar100_test": 96.4323,
+      "celeba_test": 96.834,
+      "textures": 96.1305,
+      "tin_val": 96.8718,
+      "lsun_fix": 98.2,
+      "imagenet_fix": 96.6032,
+      "imagenet32_val": 96.651,
+      "places365_val": 97.9402
      }
     ],
     "position": [
-     96.59436666666666,
-     20.533333333333335,
+     97.80177777777777,
+     12.011111111111113,
      {
-      "cifar10_test": 96.86095,
-      "cifar100_test": 96.623,
-      "celeba_test": 92.10810000000001,
-      "textures": 97.5308,
-      "tin_val": 96.64,
-      "lsun_fix": 97.19284999999999,
-      "imagenet_fix": 97.5003,
-      "imagenet32_val": 97.5008,
-      "places365_val": 97.3925
+      "cifar10_test": 97.5549,
+      "cifar100_test": 97.78569999999999,
+      "celeba_test": 95.1719,
+      "textures": 98.97540000000001,
+      "tin_val": 97.6398,
+      "lsun_fix": 98.2113,
+      "imagenet_fix": 98.45230000000001,
+      "imagenet32_val": 98.237,
+      "places365_val": 98.1877
      }
     ],
     "width": [
-     85.01927777777777,
-     55.922222222222224,
+     75.86005555555556,
+     62.366666666666674,
      {
-      "cifar10_test": 85.7423,
-      "cifar100_test": 86.29145,
-      "celeba_test": 91.5706,
-      "textures": 84.03535,
-      "tin_val": 84.2484,
-      "lsun_fix": 83.77945,
-      "imagenet_fix": 81.36255,
-      "imagenet32_val": 85.6012,
-      "places365_val": 82.5422
+      "cifar10_test": 76.62870000000001,
+      "cifar100_test": 74.65635,
+      "celeba_test": 90.53710000000001,
+      "textures": 74.78304999999999,
+      "tin_val": 75.5237,
+      "lsun_fix": 70.3704,
+      "imagenet_fix": 70.74815,
+      "imagenet32_val": 76.65859999999999,
+      "places365_val": 72.83444999999999
      }
     ]
    },
    "2": {
     "BELR": [
-     99.69208888888889,
-     0.8,
+     99.59827777777778,
+     1.0666666666666664,
      {
-      "cifar10_test": 99.7283,
-      "cifar100_test": 99.6876,
-      "celeba_test": 99.628,
-      "textures": 99.7877,
-      "tin_val": 99.58200000000001,
-      "lsun_fix": 99.69069999999999,
-      "imagenet_fix": 99.69059999999999,
-      "imagenet32_val": 99.7449,
-      "places365_val": 99.68900000000001
+      "cifar10_test": 99.5455,
+      "cifar100_test": 99.5645,
+      "celeba_test": 99.6732,
+      "textures": 99.6895,
+      "tin_val": 99.50139999999999,
+      "lsun_fix": 99.5852,
+      "imagenet_fix": 99.55810000000001,
+      "imagenet32_val": 99.6634,
+      "places365_val": 99.60369999999999
      }
     ],
     "far": [
-     98.7375111111111,
-     3.922222222222222,
+     98.49656666666667,
+     6.311111111111111,
      {
-      "cifar10_test": 98.8771,
-      "cifar100_test": 98.7637,
-      "celeba_test": 98.4751,
-      "textures": 99.24889999999999,
-      "tin_val": 98.5231,
-      "lsun_fix": 98.4506,
-      "imagenet_fix": 98.7325,
-      "imagenet32_val": 99.0996,
-      "places365_val": 98.467
+      "cifar10_test": 98.5265,
+      "cifar100_test": 98.4536,
+      "celeba_test": 98.70060000000001,
+      "textures": 99.022,
+      "tin_val": 98.3065,
+      "lsun_fix": 98.1347,
+      "imagenet_fix": 98.3889,
+      "imagenet32_val": 98.80590000000001,
+      "places365_val": 98.1304
      }
     ],
     "way": [
-     96.86717777777778,
-     16.011111111111106,
+     96.86701111111111,
+     16.0,
      {
-      "cifar10_test": 96.6126,
-      "cifar100_test": 96.3114,
-      "celeba_test": 97.1307,
-      "textures": 95.6102,
-      "tin_val": 96.8008,
-      "lsun_fix": 98.1987,
-      "imagenet_fix": 96.6109,
-      "imagenet32_val": 96.577,
-      "places365_val": 97.95230000000001
+      "cifar10_test": 96.6114,
+      "cifar100_test": 96.31150000000001,
+      "celeba_test": 97.1313,
+      "textures": 95.6108,
+      "tin_val": 96.8002,
+      "lsun_fix": 98.1989,
+      "imagenet_fix": 96.6113,
+      "imagenet32_val": 96.5761,
+      "places365_val": 97.9516
      }
     ],
     "position": [
-     96.1367222222222,
-     21.722222222222225,
+     97.69101111111111,
+     12.31111111111111,
      {
-      "cifar10_test": 96.4375,
-      "cifar100_test": 96.1717,
-      "celeba_test": 91.0872,
-      "textures": 97.3369,
-      "tin_val": 96.2458,
-      "lsun_fix": 96.8159,
-      "imagenet_fix": 97.10905,
-      "imagenet32_val": 96.985,
-      "places365_val": 97.04145
+      "cifar10_test": 97.4969,
+      "cifar100_test": 97.7074,
+      "celeba_test": 94.92975,
+      "textures": 98.9605,
+      "tin_val": 97.5913,
+      "lsun_fix": 98.1139,
+      "imagenet_fix": 98.34095,
+      "imagenet32_val": 97.97059999999999,
+      "places365_val": 98.1078
      }
     ],
     "width": [
-     87.48781111111111,
-     49.41111111111111,
+     78.33972777777778,
+     59.84444444444445,
      {
-      "cifar10_test": 88.2628,
-      "cifar100_test": 88.6559,
-      "celeba_test": 93.44085,
-      "textures": 85.768,
-      "tin_val": 86.807,
-      "lsun_fix": 86.522,
-      "imagenet_fix": 84.35279999999999,
-      "imagenet32_val": 88.1747,
-      "places365_val": 85.40625
+      "cifar10_test": 78.9193,
+      "cifar100_test": 77.4694,
+      "celeba_test": 92.269,
+      "textures": 76.8643,
+      "tin_val": 77.99844999999999,
+      "lsun_fix": 73.1858,
+      "imagenet_fix": 73.4474,
+      "imagenet32_val": 79.343,
+      "places365_val": 75.5609
      }
     ]
    },
    "4": {
     "BELR": [
-     99.59076666666667,
-     1.2666666666666666,
+     99.5145888888889,
+     1.3666666666666667,
      {
-      "cifar10_test": 99.625,
-      "cifar100_test": 99.5782,
-      "celeba_test": 99.519,
-      "textures": 99.7616,
-      "tin_val": 99.4607,
-      "lsun_fix": 99.6054,
-      "imagenet_fix": 99.5775,
-      "imagenet32_val": 99.6032,
-      "places365_val": 99.58630000000001
+      "cifar10_test": 99.43419999999999,
+      "cifar100_test": 99.4949,
+      "celeba_test": 99.60510000000001,
+      "textures": 99.6581,
+      "tin_val": 99.4003,
+      "lsun_fix": 99.5383,
+      "imagenet_fix": 99.4703,
+      "imagenet32_val": 99.5281,
+      "places365_val": 99.502
      }
     ],
     "far": [
-     98.35027777777778,
-     7.022222222222222,
+     98.16928888888889,
+     9.788888888888888,
      {
-      "cifar10_test": 98.60079999999999,
-      "cifar100_test": 98.43769999999999,
-      "celeba_test": 98.0586,
-      "textures": 99.0202,
-      "tin_val": 98.1004,
-      "lsun_fix": 97.9518,
-      "imagenet_fix": 98.3099,
-      "imagenet32_val": 98.6991,
-      "places365_val": 97.974
+      "cifar10_test": 98.21849999999999,
+      "cifar100_test": 98.154,
+      "celeba_test": 98.4726,
+      "textures": 98.7967,
+      "tin_val": 97.9083,
+      "lsun_fix": 97.7419,
+      "imagenet_fix": 98.0073,
+      "imagenet32_val": 98.5055,
+      "places365_val": 97.71879999999999
      }
     ],
     "way": [
-     95.5935,
+     95.5927,
      21.68888888888889,
      {
-      "cifar10_test": 94.8907,
-      "cifar100_test": 94.5744,
-      "celeba_test": 95.8381,
-      "textures": 96.2966,
-      "tin_val": 95.3402,
-      "lsun_fix": 97.0894,
-      "imagenet_fix": 95.1276,
-      "imagenet32_val": 94.4593,
-      "places365_val": 96.7252
+      "cifar10_test": 94.88879999999999,
+      "cifar100_test": 94.5725,
+      "celeba_test": 95.836,
+      "textures": 96.2974,
+      "tin_val": 95.34089999999999,
+      "lsun_fix": 97.0882,
+      "imagenet_fix": 95.12620000000001,
+      "imagenet32_val": 94.45989999999999,
+      "places365_val": 96.7244
      }
     ],
     "position": [
-     95.48084999999999,
-     25.81111111111111,
+     97.46938333333333,
+     14.322222222222223,
      {
-      "cifar10_test": 95.7685,
-      "cifar100_test": 95.5343,
-      "celeba_test": 89.69715000000001,
-      "textures": 97.0679,
-      "tin_val": 95.6593,
-      "lsun_fix": 96.26360000000001,
-      "imagenet_fix": 96.5557,
-      "imagenet32_val": 96.3063,
-      "places365_val": 96.47489999999999
+      "cifar10_test": 97.30535,
+      "cifar100_test": 97.4974,
+      "celeba_test": 94.4452,
+      "textures": 98.8676,
+      "tin_val": 97.4319,
+      "lsun_fix": 97.9637,
+      "imagenet_fix": 98.1743,
+      "imagenet32_val": 97.6135,
+      "places365_val": 97.9255
      }
     ],
     "width": [
-     89.77190555555555,
-     42.62222222222223,
+     79.9052,
+     57.044444444444444,
      {
-      "cifar10_test": 90.6042,
-      "cifar100_test": 90.88615,
-      "celeba_test": 95.0265,
-      "textures": 87.297,
-      "tin_val": 89.2009,
-      "lsun_fix": 89.033,
-      "imagenet_fix": 87.2058,
-      "imagenet32_val": 90.5975,
-      "places365_val": 88.09609999999999
+      "cifar10_test": 80.27165000000001,
+      "cifar100_test": 79.45410000000001,
+      "celeba_test": 93.0472,
+      "textures": 78.53495000000001,
+      "tin_val": 79.1369,
+      "lsun_fix": 75.03030000000001,
+      "imagenet_fix": 75.2937,
+      "imagenet32_val": 81.4186,
+      "places365_val": 76.9594
      }
     ]
    },
    "16": {
     "BELR": [
-     99.27272222222223,
-     3.2666666666666666,
+     98.81693333333334,
+     7.199999999999999,
      {
-      "cifar10_test": 99.3484,
-      "cifar100_test": 99.2552,
-      "celeba_test": 99.3116,
-      "textures": 99.5146,
-      "tin_val": 98.9975,
-      "lsun_fix": 99.3704,
-      "imagenet_fix": 99.1768,
-      "imagenet32_val": 99.19369999999999,
-      "places365_val": 99.28630000000001
+      "cifar10_test": 98.7206,
+      "cifar100_test": 98.7966,
+      "celeba_test": 99.1566,
+      "textures": 99.2638,
+      "tin_val": 98.5238,
+      "lsun_fix": 98.9502,
+      "imagenet_fix": 98.6178,
+      "imagenet32_val": 98.6836,
+      "places365_val": 98.6394
      }
     ],
     "far": [
-     96.8949277777778,
-     19.57777777777778,
+     95.19998888888888,
+     31.288888888888884,
      {
-      "cifar10_test": 97.355,
-      "cifar100_test": 97.1581,
-      "celeba_test": 97.4219,
-      "textures": 97.0673,
-      "tin_val": 96.42475,
-      "lsun_fix": 96.3101,
-      "imagenet_fix": 96.7863,
-      "imagenet32_val": 97.311,
-      "places365_val": 96.2199
+      "cifar10_test": 95.2898,
+      "cifar100_test": 95.4393,
+      "celeba_test": 97.0886,
+      "textures": 96.0528,
+      "tin_val": 94.58149999999999,
+      "lsun_fix": 94.30720000000001,
+      "imagenet_fix": 94.60300000000001,
+      "imagenet32_val": 95.7184,
+      "places365_val": 93.7193
      }
     ],
     "way": [
-     92.81967777777777,
-     34.833333333333336,
+     92.81922222222222,
+     34.82222222222222,
      {
-      "cifar10_test": 92.048,
-      "cifar100_test": 91.4907,
-      "celeba_test": 92.3642,
-      "textures": 96.377,
-      "tin_val": 92.4347,
-      "lsun_fix": 94.5445,
-      "imagenet_fix": 91.976,
-      "imagenet32_val": 90.4213,
-      "places365_val": 93.72070000000001
+      "cifar10_test": 92.0471,
+      "cifar100_test": 91.4911,
+      "celeba_test": 92.3644,
+      "textures": 96.3775,
+      "tin_val": 92.43400000000001,
+      "lsun_fix": 94.54390000000001,
+      "imagenet_fix": 91.9756,
+      "imagenet32_val": 90.42,
+      "places365_val": 93.7194
      }
     ],
     "position": [
-     96.81057222222222,
-     18.92222222222222,
+     97.48415,
+     12.677777777777777,
      {
-      "cifar10_test": 97.10735,
-      "cifar100_test": 96.90299999999999,
-      "celeba_test": 93.46940000000001,
-      "textures": 97.3214,
-      "tin_val": 96.9329,
-      "lsun_fix": 97.40445,
-      "imagenet_fix": 97.46124999999999,
-      "imagenet32_val": 97.2819,
-      "places365_val": 97.4135
+      "cifar10_test": 97.3429,
+      "cifar100_test": 97.45570000000001,
+      "celeba_test": 95.69720000000001,
+      "textures": 98.11569999999999,
+      "tin_val": 97.48385,
+      "lsun_fix": 98.0921,
+      "imagenet_fix": 97.9959,
+      "imagenet32_val": 97.3463,
+      "places365_val": 97.8277
      }
     ],
     "width": [
-     91.49484444444445,
-     37.01111111111111,
+     79.85104444444444,
+     57.87777777777777,
      {
-      "cifar10_test": 92.0743,
-      "cifar100_test": 92.8498,
-      "celeba_test": 95.6319,
-      "textures": 88.9756,
-      "tin_val": 90.7471,
-      "lsun_fix": 91.29469999999999,
-      "imagenet_fix": 89.43809999999999,
-      "imagenet32_val": 92.1374,
-      "places365_val": 90.30470000000001
+      "cifar10_test": 80.04105,
+      "cifar100_test": 79.3504,
+      "celeba_test": 93.2375,
+      "textures": 80.605,
+      "tin_val": 78.61545,
+      "lsun_fix": 74.397,
+      "imagenet_fix": 74.7334,
+      "imagenet32_val": 81.5093,
+      "places365_val": 76.1703
      }
     ]
    },
    "64": {
     "BELR": [
-     97.9867888888889,
-     8.933333333333334,
+     96.09316666666666,
+     25.75555555555555,
      {
-      "cifar10_test": 98.0241,
-      "cifar100_test": 98.0495,
-      "celeba_test": 99.2298,
-      "textures": 96.863,
-      "tin_val": 97.8484,
-      "lsun_fix": 98.25150000000001,
-      "imagenet_fix": 97.82610000000001,
-      "imagenet32_val": 97.78710000000001,
-      "places365_val": 98.0016
+      "cifar10_test": 95.659,
+      "cifar100_test": 95.8263,
+      "celeba_test": 98.6417,
+      "textures": 95.8327,
+      "tin_val": 95.87689999999999,
+      "lsun_fix": 96.29339999999999,
+      "imagenet_fix": 95.6092,
+      "imagenet32_val": 95.5881,
+      "places365_val": 95.5112
      }
     ],
     "far": [
-     92.91449444444444,
-     41.03333333333333,
+     86.15068333333335,
+     64.23333333333333,
      {
-      "cifar10_test": 92.8985,
-      "cifar100_test": 93.24799999999999,
-      "celeba_test": 97.358,
-      "textures": 89.92790000000001,
-      "tin_val": 92.75529999999999,
-      "lsun_fix": 92.64135,
-      "imagenet_fix": 92.9632,
-      "imagenet32_val": 92.7385,
-      "places365_val": 91.69969999999999
+      "cifar10_test": 84.2468,
+      "cifar100_test": 86.03840000000001,
+      "celeba_test": 95.32425,
+      "textures": 85.6132,
+      "tin_val": 85.9275,
+      "lsun_fix": 84.7752,
+      "imagenet_fix": 85.536,
+      "imagenet32_val": 85.442,
+      "places365_val": 82.45280000000001
      }
     ],
     "way": [
-     94.41128888888889,
-     28.955555555555552,
+     94.41106666666667,
+     28.966666666666665,
      {
-      "cifar10_test": 94.1691,
-      "cifar100_test": 93.7595,
-      "celeba_test": 94.4956,
+      "cifar10_test": 94.16839999999999,
+      "cifar100_test": 93.7602,
+      "celeba_test": 94.49549999999999,
       "textures": 94.9079,
-      "tin_val": 94.22739999999999,
-      "lsun_fix": 95.9289,
-      "imagenet_fix": 93.7631,
-      "imagenet32_val": 93.33500000000001,
-      "places365_val": 95.1151
+      "tin_val": 94.2261,
+      "lsun_fix": 95.9291,
+      "imagenet_fix": 93.7633,
+      "imagenet32_val": 93.3347,
+      "places365_val": 95.1144
      }
     ],
     "position": [
-     93.63159999999999,
-     28.74444444444445,
+     94.25291666666666,
+     29.08888888888889,
      {
-      "cifar10_test": 94.3279,
-      "cifar100_test": 94.5211,
-      "celeba_test": 95.71955,
-      "textures": 83.20625,
-      "tin_val": 95.14145,
-      "lsun_fix": 96.2102,
-      "imagenet_fix": 94.1226,
-      "imagenet32_val": 94.15305000000001,
-      "places365_val": 95.28229999999999
+      "cifar10_test": 94.2287,
+      "cifar100_test": 94.43414999999999,
+      "celeba_test": 97.08135,
+      "textures": 87.8246,
+      "tin_val": 95.09440000000001,
+      "lsun_fix": 96.2385,
+      "imagenet_fix": 94.79715,
+      "imagenet32_val": 93.7211,
+      "places365_val": 94.8563
      }
     ],
     "width": [
-     84.85047777777778,
-     64.91111111111111,
+     68.81826111111111,
+     76.77777777777777,
      {
-      "cifar10_test": 84.7762,
-      "cifar100_test": 86.10035,
-      "celeba_test": 87.62255,
-      "textures": 88.07235,
-      "tin_val": 83.0029,
-      "lsun_fix": 83.5736,
-      "imagenet_fix": 82.4117,
-      "imagenet32_val": 85.9307,
-      "places365_val": 82.16395
+      "cifar10_test": 69.36325,
+      "cifar100_test": 67.6585,
+      "celeba_test": 78.2266,
+      "textures": 79.6484,
+      "tin_val": 66.2209,
+      "lsun_fix": 61.2854,
+      "imagenet_fix": 63.5722,
+      "imagenet32_val": 70.488,
+      "places365_val": 62.9011
      }
     ]
    }
@@ -1100,18 +1100,18 @@
      }
     ],
     "far": [
-     99.93697777777778,
+     99.9754111111111,
      0.0,
      {
-      "cifar10_test": 99.9089,
-      "cifar100_test": 99.914,
-      "svhn_test": 99.9838,
-      "textures": 99.9857,
-      "tin_val": 99.8985,
-      "lsun_fix": 99.9178,
-      "imagenet_fix": 99.9409,
-      "imagenet32_val": 99.96119999999999,
-      "places365_val": 99.922
+      "cifar10_test": 99.964,
+      "cifar100_test": 99.9686,
+      "svhn_test": 99.9978,
+      "textures": 99.9964,
+      "tin_val": 99.9641,
+      "lsun_fix": 99.9646,
+      "imagenet_fix": 99.97200000000001,
+      "imagenet32_val": 99.9862,
+      "places365_val": 99.965
      }
     ],
     "way": [
@@ -1130,33 +1130,33 @@
      }
     ],
     "position": [
-     99.89486666666667,
+     99.89712222222221,
      0.0,
      {
-      "cifar10_test": 99.8707,
-      "cifar100_test": 99.862,
-      "svhn_test": 99.9978,
-      "textures": 99.9805,
-      "tin_val": 99.8976,
-      "lsun_fix": 99.82520000000001,
-      "imagenet_fix": 99.8787,
-      "imagenet32_val": 99.89,
-      "places365_val": 99.8513
+      "cifar10_test": 99.8579,
+      "cifar100_test": 99.85810000000001,
+      "svhn_test": 99.99329999999999,
+      "textures": 99.98179999999999,
+      "tin_val": 99.8673,
+      "lsun_fix": 99.84809999999999,
+      "imagenet_fix": 99.8873,
+      "imagenet32_val": 99.913,
+      "places365_val": 99.8673
      }
     ],
     "width": [
-     99.8773888888889,
-     0.5222222222222221,
+     99.16606666666667,
+     2.6777777777777776,
      {
-      "cifar10_test": 99.89620000000001,
-      "cifar100_test": 99.9551,
-      "svhn_test": 99.883,
-      "textures": 99.6242,
-      "tin_val": 99.8877,
-      "lsun_fix": 99.9468,
-      "imagenet_fix": 99.83840000000001,
-      "imagenet32_val": 99.9652,
-      "places365_val": 99.8999
+      "cifar10_test": 99.9004,
+      "cifar100_test": 99.7615,
+      "svhn_test": 99.8821,
+      "textures": 94.3863,
+      "tin_val": 99.66159999999999,
+      "lsun_fix": 99.7808,
+      "imagenet_fix": 99.5473,
+      "imagenet32_val": 99.874,
+      "places365_val": 99.7006
      }
     ]
    },
@@ -1166,8 +1166,8 @@
      0.0,
      {
       "cifar10_test": 99.9999,
-      "cifar100_test": 100.0,
-      "svhn_test": 99.99980000000001,
+      "cifar100_test": 99.9999,
+      "svhn_test": 99.9999,
       "textures": 100.0,
       "tin_val": 100.0,
       "lsun_fix": 100.0,
@@ -1177,18 +1177,18 @@
      }
     ],
     "far": [
-     99.89562222222223,
-     0.011111111111111112,
+     99.95561111111111,
+     0.0,
      {
-      "cifar10_test": 99.8345,
-      "cifar100_test": 99.8514,
-      "svhn_test": 99.9671,
-      "textures": 99.9742,
-      "tin_val": 99.8251,
-      "lsun_fix": 99.8783,
-      "imagenet_fix": 99.908,
-      "imagenet32_val": 99.9409,
-      "places365_val": 99.8811
+      "cifar10_test": 99.938,
+      "cifar100_test": 99.94579999999999,
+      "svhn_test": 99.9918,
+      "textures": 99.99,
+      "tin_val": 99.93220000000001,
+      "lsun_fix": 99.9359,
+      "imagenet_fix": 99.9522,
+      "imagenet32_val": 99.9743,
+      "places365_val": 99.94030000000001
      }
     ],
     "way": [
@@ -1207,33 +1207,33 @@
      }
     ],
     "position": [
-     99.7505388888889,
-     0.03333333333333334,
+     99.79384444444445,
+     0.022222222222222223,
      {
-      "cifar10_test": 99.66380000000001,
-      "cifar100_test": 99.6764,
-      "svhn_test": 99.9834,
-      "textures": 99.9479,
-      "tin_val": 99.7093,
-      "lsun_fix": 99.59855,
-      "imagenet_fix": 99.7393,
-      "imagenet32_val": 99.7752,
-      "places365_val": 99.661
+      "cifar10_test": 99.6738,
+      "cifar100_test": 99.7173,
+      "svhn_test": 99.97779999999999,
+      "textures": 99.9647,
+      "tin_val": 99.702,
+      "lsun_fix": 99.69940000000001,
+      "imagenet_fix": 99.8072,
+      "imagenet32_val": 99.86580000000001,
+      "places365_val": 99.7366
      }
     ],
     "width": [
-     99.70951111111111,
-     1.2444444444444445,
+     98.1689,
+     6.622222222222223,
      {
-      "cifar10_test": 99.8019,
-      "cifar100_test": 99.9012,
-      "svhn_test": 99.8306,
-      "textures": 98.81609999999999,
-      "tin_val": 99.75450000000001,
-      "lsun_fix": 99.8398,
-      "imagenet_fix": 99.71940000000001,
-      "imagenet32_val": 99.9115,
-      "places365_val": 99.81060000000001
+      "cifar10_test": 99.4759,
+      "cifar100_test": 99.0563,
+      "svhn_test": 99.4699,
+      "textures": 90.99350000000001,
+      "tin_val": 98.7677,
+      "lsun_fix": 99.14110000000001,
+      "imagenet_fix": 98.3579,
+      "imagenet32_val": 99.465,
+      "places365_val": 98.7928
      }
     ]
    },
@@ -1254,18 +1254,18 @@
      }
     ],
     "far": [
-     99.9337,
+     99.97196666666666,
      0.0,
      {
-      "cifar10_test": 99.9025,
-      "cifar100_test": 99.91,
-      "svhn_test": 99.9787,
-      "textures": 99.9854,
-      "tin_val": 99.89320000000001,
-      "lsun_fix": 99.91600000000001,
-      "imagenet_fix": 99.93809999999999,
-      "imagenet32_val": 99.9597,
-      "places365_val": 99.9197
+      "cifar10_test": 99.9593,
+      "cifar100_test": 99.9653,
+      "svhn_test": 99.996,
+      "textures": 99.9958,
+      "tin_val": 99.9584,
+      "lsun_fix": 99.95920000000001,
+      "imagenet_fix": 99.9685,
+      "imagenet32_val": 99.9849,
+      "places365_val": 99.9603
      }
     ],
     "way": [
@@ -1284,42 +1284,42 @@
      }
     ],
     "position": [
-     99.88714444444444,
+     99.89092222222223,
      0.0,
      {
-      "cifar10_test": 99.8613,
-      "cifar100_test": 99.8521,
-      "svhn_test": 99.9967,
-      "textures": 99.9788,
-      "tin_val": 99.88510000000001,
-      "lsun_fix": 99.8125,
-      "imagenet_fix": 99.871,
-      "imagenet32_val": 99.8858,
-      "places365_val": 99.84100000000001
+      "cifar10_test": 99.8493,
+      "cifar100_test": 99.84960000000001,
+      "svhn_test": 99.9922,
+      "textures": 99.9808,
+      "tin_val": 99.8567,
+      "lsun_fix": 99.83999999999999,
+      "imagenet_fix": 99.8828,
+      "imagenet32_val": 99.9096,
+      "places365_val": 99.85730000000001
      }
     ],
     "width": [
-     99.85307222222222,
-     0.5666666666666667,
+     99.14845555555557,
+     2.922222222222222,
      {
-      "cifar10_test": 99.8792,
-      "cifar100_test": 99.9421,
-      "svhn_test": 99.79965,
-      "textures": 99.62180000000001,
-      "tin_val": 99.8574,
-      "lsun_fix": 99.93560000000001,
-      "imagenet_fix": 99.7983,
-      "imagenet32_val": 99.959,
-      "places365_val": 99.8846
+      "cifar10_test": 99.8944,
+      "cifar100_test": 99.7406,
+      "svhn_test": 99.8251,
+      "textures": 94.4291,
+      "tin_val": 99.63340000000001,
+      "lsun_fix": 99.75460000000001,
+      "imagenet_fix": 99.5276,
+      "imagenet32_val": 99.8614,
+      "places365_val": 99.6699
      }
     ]
    },
    "2": {
     "BELR": [
-     99.99992222222221,
+     99.9999111111111,
      0.0,
      {
-      "cifar10_test": 100.0,
+      "cifar10_test": 99.9999,
       "cifar100_test": 99.9999,
       "svhn_test": 99.9996,
       "textures": 100.0,
@@ -1331,18 +1331,18 @@
      }
     ],
     "far": [
-     99.94456666666667,
+     99.98254444444446,
      0.0,
      {
-      "cifar10_test": 99.92259999999999,
-      "cifar100_test": 99.9286,
-      "svhn_test": 99.9803,
-      "textures": 99.9882,
-      "tin_val": 99.9152,
-      "lsun_fix": 99.9273,
-      "imagenet_fix": 99.94669999999999,
-      "imagenet32_val": 99.9615,
-      "places365_val": 99.9307
+      "cifar10_test": 99.97500000000001,
+      "cifar100_test": 99.97789999999999,
+      "svhn_test": 99.99719999999999,
+      "textures": 99.99719999999999,
+      "tin_val": 99.97409999999999,
+      "lsun_fix": 99.9776,
+      "imagenet_fix": 99.9783,
+      "imagenet32_val": 99.9893,
+      "places365_val": 99.9763
      }
     ],
     "way": [
@@ -1361,33 +1361,33 @@
      }
     ],
     "position": [
-     99.94268888888888,
+     99.93263333333333,
      0.0,
      {
-      "cifar10_test": 99.93220000000001,
-      "cifar100_test": 99.9205,
-      "svhn_test": 99.9984,
-      "textures": 99.9887,
-      "tin_val": 99.93990000000001,
-      "lsun_fix": 99.9209,
-      "imagenet_fix": 99.926,
-      "imagenet32_val": 99.93419999999999,
-      "places365_val": 99.9234
+      "cifar10_test": 99.9162,
+      "cifar100_test": 99.9105,
+      "svhn_test": 99.9966,
+      "textures": 99.9886,
+      "tin_val": 99.9192,
+      "lsun_fix": 99.8957,
+      "imagenet_fix": 99.9235,
+      "imagenet32_val": 99.9343,
+      "places365_val": 99.9091
      }
     ],
     "width": [
-     99.56536666666666,
-     1.5333333333333332,
+     99.56688888888888,
+     1.3555555555555556,
      {
-      "cifar10_test": 99.6024,
-      "cifar100_test": 99.7985,
-      "svhn_test": 99.00919999999999,
-      "textures": 99.3535,
-      "tin_val": 99.5531,
-      "lsun_fix": 99.80930000000001,
-      "imagenet_fix": 99.4979,
-      "imagenet32_val": 99.82180000000001,
-      "places365_val": 99.6426
+      "cifar10_test": 99.96629999999999,
+      "cifar100_test": 99.89829999999999,
+      "svhn_test": 99.928,
+      "textures": 96.834,
+      "tin_val": 99.87310000000001,
+      "lsun_fix": 99.9213,
+      "imagenet_fix": 99.8364,
+      "imagenet32_val": 99.9591,
+      "places365_val": 99.88550000000001
      }
     ]
    },
@@ -1396,30 +1396,30 @@
      99.9995888888889,
      0.0,
      {
-      "cifar10_test": 99.99940000000001,
+      "cifar10_test": 99.9996,
       "cifar100_test": 99.9993,
-      "svhn_test": 99.99900000000001,
+      "svhn_test": 99.9989,
       "textures": 100.0,
-      "tin_val": 99.9992,
+      "tin_val": 99.9991,
       "lsun_fix": 100.0,
-      "imagenet_fix": 99.9999,
+      "imagenet_fix": 99.99980000000001,
       "imagenet32_val": 99.99980000000001,
-      "places365_val": 99.9997
+      "places365_val": 99.99980000000001
      }
     ],
     "far": [
-     99.94055555555556,
+     99.98263333333334,
      0.0,
      {
-      "cifar10_test": 99.9225,
-      "cifar100_test": 99.9258,
-      "svhn_test": 99.9762,
-      "textures": 99.98740000000001,
-      "tin_val": 99.912,
-      "lsun_fix": 99.92360000000001,
-      "imagenet_fix": 99.9412,
-      "imagenet32_val": 99.9518,
-      "places365_val": 99.92450000000001
+      "cifar10_test": 99.9756,
+      "cifar100_test": 99.9786,
+      "svhn_test": 99.9962,
+      "textures": 99.9969,
+      "tin_val": 99.9743,
+      "lsun_fix": 99.9785,
+      "imagenet_fix": 99.9788,
+      "imagenet32_val": 99.9882,
+      "places365_val": 99.9766
      }
     ],
     "way": [
@@ -1438,76 +1438,76 @@
      }
     ],
     "position": [
-     99.94238888888889,
+     99.94174444444442,
      0.0,
      {
-      "cifar10_test": 99.93419999999999,
-      "cifar100_test": 99.9165,
-      "svhn_test": 99.9955,
-      "textures": 99.99,
-      "tin_val": 99.92830000000001,
-      "lsun_fix": 99.9301,
-      "imagenet_fix": 99.9258,
-      "imagenet32_val": 99.9305,
-      "places365_val": 99.9306
+      "cifar10_test": 99.92999999999999,
+      "cifar100_test": 99.9256,
+      "svhn_test": 99.9959,
+      "textures": 99.9903,
+      "tin_val": 99.9234,
+      "lsun_fix": 99.9182,
+      "imagenet_fix": 99.9312,
+      "imagenet32_val": 99.9366,
+      "places365_val": 99.92450000000001
      }
     ],
     "width": [
-     98.81433333333334,
-     4.28888888888889,
+     99.53465555555555,
+     1.5888888888888888,
      {
-      "cifar10_test": 98.774,
-      "cifar100_test": 99.44770000000001,
-      "svhn_test": 97.19879999999999,
-      "textures": 98.1972,
-      "tin_val": 98.8805,
-      "lsun_fix": 99.4683,
-      "imagenet_fix": 98.95775,
-      "imagenet32_val": 99.2317,
-      "places365_val": 99.17304999999999
+      "cifar10_test": 99.95270000000001,
+      "cifar100_test": 99.8757,
+      "svhn_test": 99.85079999999999,
+      "textures": 96.717,
+      "tin_val": 99.8543,
+      "lsun_fix": 99.9086,
+      "imagenet_fix": 99.8436,
+      "imagenet32_val": 99.9481,
+      "places365_val": 99.86110000000001
      }
     ]
    },
    "16": {
     "BELR": [
-     99.99745555555556,
+     99.99804444444446,
      0.0,
      {
-      "cifar10_test": 99.99719999999999,
-      "cifar100_test": 99.996,
-      "svhn_test": 99.9927,
+      "cifar10_test": 99.99749999999999,
+      "cifar100_test": 99.9967,
+      "svhn_test": 99.9948,
       "textures": 100.0,
-      "tin_val": 99.9966,
-      "lsun_fix": 99.9989,
-      "imagenet_fix": 99.9993,
-      "imagenet32_val": 99.9992,
-      "places365_val": 99.99719999999999
+      "tin_val": 99.99749999999999,
+      "lsun_fix": 99.9993,
+      "imagenet_fix": 99.9991,
+      "imagenet32_val": 99.99940000000001,
+      "places365_val": 99.9981
      }
     ],
     "far": [
-     99.87862222222223,
-     0.05555555555555555,
+     99.97476666666667,
+     0.0,
      {
-      "cifar10_test": 99.8542,
-      "cifar100_test": 99.8563,
-      "svhn_test": 99.9411,
-      "textures": 99.9757,
-      "tin_val": 99.8321,
-      "lsun_fix": 99.8524,
-      "imagenet_fix": 99.88860000000001,
-      "imagenet32_val": 99.8599,
-      "places365_val": 99.8473
+      "cifar10_test": 99.9687,
+      "cifar100_test": 99.97279999999999,
+      "svhn_test": 99.9934,
+      "textures": 99.9944,
+      "tin_val": 99.9613,
+      "lsun_fix": 99.9656,
+      "imagenet_fix": 99.9725,
+      "imagenet32_val": 99.976,
+      "places365_val": 99.9682
      }
     ],
     "way": [
-     99.99153333333334,
+     99.99154444444444,
      0.05555555555555555,
      {
       "cifar10_test": 99.9927,
       "cifar100_test": 99.984,
       "svhn_test": 99.9688,
       "textures": 99.9999,
-      "tin_val": 99.99249999999999,
+      "tin_val": 99.9926,
       "lsun_fix": 99.9982,
       "imagenet_fix": 99.9973,
       "imagenet32_val": 99.99749999999999,
@@ -1515,110 +1515,110 @@
      }
     ],
     "position": [
-     99.85099444444444,
-     0.022222222222222223,
+     99.89072222222222,
+     0.0,
      {
-      "cifar10_test": 99.82515,
-      "cifar100_test": 99.8015,
-      "svhn_test": 99.97359999999999,
-      "textures": 99.97200000000001,
-      "tin_val": 99.79780000000001,
-      "lsun_fix": 99.825,
-      "imagenet_fix": 99.8193,
-      "imagenet32_val": 99.8212,
-      "places365_val": 99.82339999999999
+      "cifar10_test": 99.8734,
+      "cifar100_test": 99.85889999999999,
+      "svhn_test": 99.9883,
+      "textures": 99.9835,
+      "tin_val": 99.8483,
+      "lsun_fix": 99.8604,
+      "imagenet_fix": 99.8715,
+      "imagenet32_val": 99.8698,
+      "places365_val": 99.8624
      }
     ],
     "width": [
-     95.17374444444445,
-     16.799999999999997,
+     98.90901111111111,
+     4.655555555555556,
      {
-      "cifar10_test": 94.8666,
-      "cifar100_test": 96.87219999999999,
-      "svhn_test": 90.4791,
-      "textures": 93.67235000000001,
-      "tin_val": 95.3315,
-      "lsun_fix": 97.37209999999999,
-      "imagenet_fix": 96.07425,
-      "imagenet32_val": 95.55409999999999,
-      "places365_val": 96.3415
+      "cifar10_test": 99.6634,
+      "cifar100_test": 99.5436,
+      "svhn_test": 99.2201,
+      "textures": 94.4032,
+      "tin_val": 99.4004,
+      "lsun_fix": 99.56009999999999,
+      "imagenet_fix": 99.3237,
+      "imagenet32_val": 99.6627,
+      "places365_val": 99.40390000000001
      }
     ]
    },
    "64": {
     "BELR": [
-     99.91425555555556,
-     0.34444444444444444,
+     99.93837777777779,
+     0.2888888888888889,
      {
-      "cifar10_test": 99.9186,
-      "cifar100_test": 99.8737,
-      "svhn_test": 99.91210000000001,
-      "textures": 99.9798,
-      "tin_val": 99.8773,
-      "lsun_fix": 99.933,
-      "imagenet_fix": 99.9215,
-      "imagenet32_val": 99.9183,
-      "places365_val": 99.894
+      "cifar10_test": 99.9336,
+      "cifar100_test": 99.9065,
+      "svhn_test": 99.938,
+      "textures": 99.9829,
+      "tin_val": 99.9166,
+      "lsun_fix": 99.9567,
+      "imagenet_fix": 99.942,
+      "imagenet32_val": 99.94340000000001,
+      "places365_val": 99.92569999999999
      }
     ],
     "far": [
-     99.5085888888889,
-     1.0111111111111113,
+     99.89781111111112,
+     0.08888888888888888,
      {
-      "cifar10_test": 99.4174,
-      "cifar100_test": 99.4787,
-      "svhn_test": 99.71379999999999,
-      "textures": 99.8771,
-      "tin_val": 99.32339999999999,
-      "lsun_fix": 99.44,
-      "imagenet_fix": 99.5659,
-      "imagenet32_val": 99.3585,
-      "places365_val": 99.4025
+      "cifar10_test": 99.8789,
+      "cifar100_test": 99.8807,
+      "svhn_test": 99.9664,
+      "textures": 99.9767,
+      "tin_val": 99.84389999999999,
+      "lsun_fix": 99.8739,
+      "imagenet_fix": 99.9054,
+      "imagenet32_val": 99.881,
+      "places365_val": 99.8734
      }
     ],
     "way": [
-     99.75926666666666,
-     1.2222222222222223,
+     99.75900000000001,
+     1.2333333333333334,
      {
-      "cifar10_test": 99.7548,
+      "cifar10_test": 99.7542,
       "cifar100_test": 99.6304,
       "svhn_test": 99.6846,
-      "textures": 99.8479,
-      "tin_val": 99.7322,
-      "lsun_fix": 99.8594,
-      "imagenet_fix": 99.77810000000001,
-      "imagenet32_val": 99.8105,
-      "places365_val": 99.7355
+      "textures": 99.8473,
+      "tin_val": 99.7318,
+      "lsun_fix": 99.8588,
+      "imagenet_fix": 99.778,
+      "imagenet32_val": 99.81060000000001,
+      "places365_val": 99.73530000000001
      }
     ],
     "position": [
-     99.5762888888889,
-     0.47777777777777775,
+     99.68316666666666,
+     0.25555555555555554,
      {
-      "cifar10_test": 99.5282,
-      "cifar100_test": 99.455,
-      "svhn_test": 99.8704,
-      "textures": 99.9034,
-      "tin_val": 99.4162,
-      "lsun_fix": 99.5305,
-      "imagenet_fix": 99.4963,
-      "imagenet32_val": 99.4799,
-      "places365_val": 99.50670000000001
+      "cifar10_test": 99.6574,
+      "cifar100_test": 99.6169,
+      "svhn_test": 99.9384,
+      "textures": 99.93769999999999,
+      "tin_val": 99.5599,
+      "lsun_fix": 99.5953,
+      "imagenet_fix": 99.652,
+      "imagenet32_val": 99.5915,
+      "places365_val": 99.5994
      }
     ],
     "width": [
-     86.25342777777779,
-     41.422222222222224,
+     97.29122222222222,
+     12.700000000000001,
      {
-      "cifar10_test": 84.7158,
-      "cifar100_test": 88.66435,
-      "svhn_test": 78.51525000000001,
-      "textures": 88.69295000000001,
-      "tin_val": 86.13165000000001,
-      "lsun_fix": 88.8525,
-      "imagenet_fix": 87.00415,
-      "imagenet32_val": 86.6206,
-      "places365_val": 87.0836
+      "cifar10_test": 98.25120000000001,
+      "cifar100_test": 98.2812,
+      "svhn_test": 97.8692,
+      "textures": 92.53139999999999,
+      "tin_val": 97.5479,
+      "lsun_fix": 98.0712,
+      "imagenet_fix": 97.2336,
+      "imagenet32_val": 98.28620000000001,
+      "places365_val": 97.5491
      }
     ]
    }
@@ -1626,470 +1626,470 @@
   "in64": {
    "0": {
     "BELR": [
-     90.6892,
-     45.58571428571429,
+     90.79414285714286,
+     48.67142857142858,
      {
-      "in64_ssb_hard": 83.99180000000001,
-      "in64_ninco": 76.754,
-      "in64_inaturalist": 90.98429999999999,
-      "in64_textures": 96.80969999999999,
-      "in64_openimage_o": 89.495,
-      "in64_places365": 97.221,
-      "in64_celeba_test": 99.56859999999999
+      "in64_ssb_hard": 86.54990000000001,
+      "in64_ninco": 76.7703,
+      "in64_inaturalist": 87.8107,
+      "in64_textures": 96.4819,
+      "in64_openimage_o": 90.5043,
+      "in64_places365": 97.6174,
+      "in64_celeba_test": 99.8245
      }
     ],
     "far": [
-     90.25717142857143,
-     47.614285714285714,
+     90.22314285714286,
+     52.057142857142864,
      {
-      "in64_ssb_hard": 84.78325,
-      "in64_ninco": 75.7877,
-      "in64_inaturalist": 89.30765000000001,
-      "in64_textures": 96.3088,
-      "in64_openimage_o": 88.4128,
-      "in64_places365": 97.7009,
-      "in64_celeba_test": 99.4991
+      "in64_ssb_hard": 87.029,
+      "in64_ninco": 75.63879999999999,
+      "in64_inaturalist": 85.656,
+      "in64_textures": 95.91579999999999,
+      "in64_openimage_o": 89.3293,
+      "in64_places365": 98.1855,
+      "in64_celeba_test": 99.8076
      }
     ],
     "way": [
-     70.31667142857142,
-     76.39999999999999,
+     71.62125714285715,
+     75.6,
      {
-      "in64_ssb_hard": 60.577000000000005,
-      "in64_ninco": 69.5223,
-      "in64_inaturalist": 90.1208,
-      "in64_textures": 77.1588,
-      "in64_openimage_o": 79.7641,
-      "in64_places365": 39.4392,
-      "in64_celeba_test": 75.6345
+      "in64_ssb_hard": 62.071600000000004,
+      "in64_ninco": 70.0302,
+      "in64_inaturalist": 90.0984,
+      "in64_textures": 77.2346,
+      "in64_openimage_o": 80.42280000000001,
+      "in64_places365": 41.8699,
+      "in64_celeba_test": 79.62129999999999
      }
     ],
     "position": [
-     70.16895714285714,
-     75.20000000000002,
+     65.06671428571428,
+     78.08571428571427,
      {
-      "in64_ssb_hard": 75.7856,
-      "in64_ninco": 68.98035,
-      "in64_inaturalist": 81.602,
-      "in64_textures": 86.0339,
-      "in64_openimage_o": 70.89609999999999,
-      "in64_places365": 33.293499999999995,
-      "in64_celeba_test": 74.59125
+      "in64_ssb_hard": 71.9362,
+      "in64_ninco": 72.1062,
+      "in64_inaturalist": 83.95620000000001,
+      "in64_textures": 86.3013,
+      "in64_openimage_o": 75.72915,
+      "in64_places365": 18.9911,
+      "in64_celeba_test": 46.44685
      }
     ],
     "width": [
-     82.76983571428572,
-     58.47142857142858,
+     81.76799285714286,
+     63.05714285714286,
      {
-      "in64_ssb_hard": 59.035000000000004,
-      "in64_ninco": 68.70105,
-      "in64_inaturalist": 87.4706,
-      "in64_textures": 83.8614,
-      "in64_openimage_o": 82.7292,
-      "in64_places365": 98.1342,
-      "in64_celeba_test": 99.45739999999999
+      "in64_ssb_hard": 76.43325,
+      "in64_ninco": 68.5962,
+      "in64_inaturalist": 79.4206,
+      "in64_textures": 68.0143,
+      "in64_openimage_o": 82.0452,
+      "in64_places365": 98.2959,
+      "in64_celeba_test": 99.5705
      }
     ]
    },
    "0.5": {
     "BELR": [
-     90.5095857142857,
-     44.65714285714286,
+     90.97485714285713,
+     46.55714285714286,
      {
-      "in64_ssb_hard": 85.03739999999999,
-      "in64_ninco": 76.0617,
-      "in64_inaturalist": 89.627,
-      "in64_textures": 97.1977,
-      "in64_openimage_o": 89.6232,
-      "in64_places365": 98.0607,
-      "in64_celeba_test": 97.9594
+      "in64_ssb_hard": 88.75319999999999,
+      "in64_ninco": 76.1813,
+      "in64_inaturalist": 86.5757,
+      "in64_textures": 96.5837,
+      "in64_openimage_o": 91.2349,
+      "in64_places365": 98.0984,
+      "in64_celeba_test": 99.3968
      }
     ],
     "far": [
-     90.05867857142857,
-     48.057142857142864,
+     90.54336428571428,
+     49.15714285714286,
      {
-      "in64_ssb_hard": 85.1825,
-      "in64_ninco": 75.32809999999999,
-      "in64_inaturalist": 88.77035,
-      "in64_textures": 96.7338,
-      "in64_openimage_o": 88.3553,
-      "in64_places365": 98.3116,
-      "in64_celeba_test": 97.7291
+      "in64_ssb_hard": 88.7762,
+      "in64_ninco": 75.4017,
+      "in64_inaturalist": 85.4776,
+      "in64_textures": 96.1253,
+      "in64_openimage_o": 90.1684,
+      "in64_places365": 98.4843,
+      "in64_celeba_test": 99.37004999999999
      }
     ],
     "way": [
-     67.7614,
-     80.17142857142858,
+     68.36325714285714,
+     79.45714285714287,
      {
-      "in64_ssb_hard": 63.796200000000006,
-      "in64_ninco": 67.6653,
-      "in64_inaturalist": 80.3621,
-      "in64_textures": 73.7283,
-      "in64_openimage_o": 79.9962,
-      "in64_places365": 37.6711,
-      "in64_celeba_test": 71.1106
+      "in64_ssb_hard": 64.8876,
+      "in64_ninco": 68.36189999999999,
+      "in64_inaturalist": 80.6277,
+      "in64_textures": 73.2992,
+      "in64_openimage_o": 79.9075,
+      "in64_places365": 40.2424,
+      "in64_celeba_test": 71.21650000000001
      }
     ],
     "position": [
-     74.0037642857143,
-     76.44285714285715,
+     70.45025,
+     75.94285714285715,
      {
-      "in64_ssb_hard": 77.2128,
-      "in64_ninco": 68.78205,
-      "in64_inaturalist": 81.2848,
-      "in64_textures": 89.30675000000001,
-      "in64_openimage_o": 67.49065,
-      "in64_places365": 58.84245,
-      "in64_celeba_test": 75.10685000000001
+      "in64_ssb_hard": 74.4662,
+      "in64_ninco": 72.2852,
+      "in64_inaturalist": 84.8125,
+      "in64_textures": 88.32435,
+      "in64_openimage_o": 73.2408,
+      "in64_places365": 31.89575,
+      "in64_celeba_test": 68.12695
      }
     ],
     "width": [
-     81.63257857142858,
-     56.74285714285714,
+     81.15741428571428,
+     62.32857142857142,
      {
-      "in64_ssb_hard": 56.537099999999995,
-      "in64_ninco": 67.1439,
-      "in64_inaturalist": 86.5817,
-      "in64_textures": 80.9383,
-      "in64_openimage_o": 84.93965,
-      "in64_places365": 98.20649999999999,
-      "in64_celeba_test": 97.0809
+      "in64_ssb_hard": 75.2163,
+      "in64_ninco": 67.51875000000001,
+      "in64_inaturalist": 79.2582,
+      "in64_textures": 67.06360000000001,
+      "in64_openimage_o": 82.9495,
+      "in64_places365": 97.9507,
+      "in64_celeba_test": 98.14484999999999
      }
     ]
    },
    "1": {
     "BELR": [
-     90.79028571428572,
-     41.48571428571429,
+     90.7932,
+     46.67142857142858,
      {
-      "in64_ssb_hard": 82.29520000000001,
-      "in64_ninco": 76.505,
-      "in64_inaturalist": 91.60810000000001,
-      "in64_textures": 97.1632,
-      "in64_openimage_o": 89.9747,
-      "in64_places365": 98.4053,
-      "in64_celeba_test": 99.5805
+      "in64_ssb_hard": 84.7256,
+      "in64_ninco": 76.6995,
+      "in64_inaturalist": 88.4188,
+      "in64_textures": 96.4663,
+      "in64_openimage_o": 90.8035,
+      "in64_places365": 98.58970000000001,
+      "in64_celeba_test": 99.849
      }
     ],
     "far": [
-     90.3877,
-     45.057142857142864,
+     90.2786,
+     50.628571428571426,
      {
-      "in64_ssb_hard": 83.038,
-      "in64_ninco": 75.65650000000001,
-      "in64_inaturalist": 90.1881,
-      "in64_textures": 96.71809999999999,
-      "in64_openimage_o": 88.8177,
-      "in64_places365": 98.75789999999999,
-      "in64_celeba_test": 99.5376
+      "in64_ssb_hard": 85.2413,
+      "in64_ninco": 75.67644999999999,
+      "in64_inaturalist": 86.55080000000001,
+      "in64_textures": 95.97845000000001,
+      "in64_openimage_o": 89.70139999999999,
+      "in64_places365": 98.98479999999999,
+      "in64_celeba_test": 99.81700000000001
      }
     ],
     "way": [
-     71.31097142857143,
-     77.04285714285713,
+     72.3482,
+     75.15714285714286,
      {
-      "in64_ssb_hard": 62.009,
-      "in64_ninco": 69.6753,
-      "in64_inaturalist": 89.5089,
-      "in64_textures": 79.6719,
-      "in64_openimage_o": 82.2934,
-      "in64_places365": 38.657799999999995,
-      "in64_celeba_test": 77.3605
+      "in64_ssb_hard": 63.3205,
+      "in64_ninco": 70.1404,
+      "in64_inaturalist": 89.312,
+      "in64_textures": 79.4741,
+      "in64_openimage_o": 82.5802,
+      "in64_places365": 41.5665,
+      "in64_celeba_test": 80.0437
      }
     ],
     "position": [
-     72.09568571428572,
-     74.89999999999999,
+     68.06104285714285,
+     77.65714285714287,
      {
-      "in64_ssb_hard": 74.27955,
-      "in64_ninco": 69.1894,
-      "in64_inaturalist": 81.661,
-      "in64_textures": 89.0799,
-      "in64_openimage_o": 72.81649999999999,
-      "in64_places365": 44.333800000000004,
-      "in64_celeba_test": 73.30965
+      "in64_ssb_hard": 73.64985,
+      "in64_ninco": 72.55515,
+      "in64_inaturalist": 84.0742,
+      "in64_textures": 89.3617,
+      "in64_openimage_o": 79.2621,
+      "in64_places365": 22.3832,
+      "in64_celeba_test": 55.1411
      }
     ],
     "width": [
-     83.41389285714286,
-     52.27142857142858,
+     81.64136428571429,
+     60.714285714285715,
      {
-      "in64_ssb_hard": 60.0392,
-      "in64_ninco": 68.16704999999999,
-      "in64_inaturalist": 88.9892,
-      "in64_textures": 84.4259,
-      "in64_openimage_o": 84.4602,
-      "in64_places365": 98.6118,
-      "in64_celeba_test": 99.2039
+      "in64_ssb_hard": 73.7869,
+      "in64_ninco": 68.56434999999999,
+      "in64_inaturalist": 81.3018,
+      "in64_textures": 67.3885,
+      "in64_openimage_o": 82.4435,
+      "in64_places365": 98.6063,
+      "in64_celeba_test": 99.3982
      }
     ]
    },
    "2": {
     "BELR": [
-     89.5521142857143,
-     40.74285714285714,
+     89.3376,
+     46.3,
      {
-      "in64_ssb_hard": 73.3558,
-      "in64_ninco": 76.7082,
-      "in64_inaturalist": 93.1803,
-      "in64_textures": 97.3203,
-      "in64_openimage_o": 88.18430000000001,
-      "in64_places365": 98.50959999999999,
-      "in64_celeba_test": 99.6063
+      "in64_ssb_hard": 74.15310000000001,
+      "in64_ninco": 76.98509999999999,
+      "in64_inaturalist": 90.4474,
+      "in64_textures": 96.5865,
+      "in64_openimage_o": 88.3879,
+      "in64_places365": 98.96340000000001,
+      "in64_celeba_test": 99.8398
      }
     ],
     "far": [
-     89.09879999999998,
-     41.84285714285714,
+     88.69589285714285,
+     48.78571428571428,
      {
-      "in64_ssb_hard": 74.2333,
-      "in64_ninco": 75.4565,
-      "in64_inaturalist": 91.8655,
-      "in64_textures": 96.9611,
-      "in64_openimage_o": 86.9278,
-      "in64_places365": 98.7295,
-      "in64_celeba_test": 99.5179
+      "in64_ssb_hard": 74.6946,
+      "in64_ninco": 75.5252,
+      "in64_inaturalist": 88.56585,
+      "in64_textures": 96.1618,
+      "in64_openimage_o": 87.0286,
+      "in64_places365": 99.1392,
+      "in64_celeba_test": 99.756
      }
     ],
     "way": [
-     76.33738571428572,
-     66.04285714285714,
+     77.06787142857142,
+     66.47142857142856,
      {
-      "in64_ssb_hard": 58.81420000000001,
-      "in64_ninco": 72.41760000000001,
-      "in64_inaturalist": 91.8202,
-      "in64_textures": 86.2131,
-      "in64_openimage_o": 83.9873,
-      "in64_places365": 51.502,
-      "in64_celeba_test": 89.6073
+      "in64_ssb_hard": 59.79,
+      "in64_ninco": 73.04230000000001,
+      "in64_inaturalist": 91.8215,
+      "in64_textures": 86.6405,
+      "in64_openimage_o": 84.2679,
+      "in64_places365": 53.787099999999995,
+      "in64_celeba_test": 90.1258
      }
     ],
     "position": [
-     75.13573571428572,
-     74.34285714285714,
+     70.5671142857143,
+     75.87142857142858,
      {
-      "in64_ssb_hard": 69.5611,
-      "in64_ninco": 68.8015,
-      "in64_inaturalist": 81.26415,
-      "in64_textures": 93.76870000000001,
-      "in64_openimage_o": 75.53790000000001,
-      "in64_places365": 63.69575,
-      "in64_celeba_test": 73.32105
+      "in64_ssb_hard": 67.7339,
+      "in64_ninco": 72.19765,
+      "in64_inaturalist": 83.07835,
+      "in64_textures": 94.62,
+      "in64_openimage_o": 82.0145,
+      "in64_places365": 40.6833,
+      "in64_celeba_test": 53.642100000000006
      }
     ],
     "width": [
-     83.02752857142856,
-     48.44285714285714,
+     80.04788571428571,
+     57.628571428571426,
      {
-      "in64_ssb_hard": 57.246300000000005,
-      "in64_ninco": 68.63074999999999,
-      "in64_inaturalist": 91.6492,
-      "in64_textures": 84.9153,
-      "in64_openimage_o": 81.16515,
-      "in64_places365": 98.1771,
-      "in64_celeba_test": 99.4089
+      "in64_ssb_hard": 65.4998,
+      "in64_ninco": 69.0572,
+      "in64_inaturalist": 84.03739999999999,
+      "in64_textures": 65.5805,
+      "in64_openimage_o": 78.42360000000001,
+      "in64_places365": 98.2444,
+      "in64_celeba_test": 99.4923
      }
     ]
    },
    "4": {
     "BELR": [
-     88.01380000000002,
-     39.357142857142854,
+     88.16207142857142,
+     38.699999999999996,
      {
-      "in64_ssb_hard": 66.27,
-      "in64_ninco": 76.95830000000001,
-      "in64_inaturalist": 94.7209,
-      "in64_textures": 97.4226,
-      "in64_openimage_o": 85.734,
-      "in64_places365": 95.7288,
-      "in64_celeba_test": 99.262
+      "in64_ssb_hard": 66.8685,
+      "in64_ninco": 77.435,
+      "in64_inaturalist": 92.9337,
+      "in64_textures": 97.1364,
+      "in64_openimage_o": 85.2574,
+      "in64_places365": 97.85740000000001,
+      "in64_celeba_test": 99.6461
      }
     ],
     "far": [
-     87.42914285714286,
-     40.3,
+     87.36597142857143,
+     41.6,
      {
-      "in64_ssb_hard": 66.6533,
-      "in64_ninco": 75.3575,
-      "in64_inaturalist": 93.6239,
-      "in64_textures": 97.2301,
-      "in64_openimage_o": 83.9986,
-      "in64_places365": 95.9409,
-      "in64_celeba_test": 99.1997
+      "in64_ssb_hard": 66.9903,
+      "in64_ninco": 75.612,
+      "in64_inaturalist": 91.23989999999999,
+      "in64_textures": 96.83460000000001,
+      "in64_openimage_o": 83.2217,
+      "in64_places365": 98.06869999999999,
+      "in64_celeba_test": 99.5946
      }
     ],
     "way": [
-     82.38855714285715,
-     55.18571428571429,
+     82.56499999999998,
+     54.357142857142854,
      {
-      "in64_ssb_hard": 55.9913,
-      "in64_ninco": 74.70790000000001,
-      "in64_inaturalist": 93.94550000000001,
-      "in64_textures": 90.4437,
-      "in64_openimage_o": 84.7483,
-      "in64_places365": 80.4689,
-      "in64_celeba_test": 96.4143
+      "in64_ssb_hard": 56.736799999999995,
+      "in64_ninco": 75.25030000000001,
+      "in64_inaturalist": 93.524,
+      "in64_textures": 90.0725,
+      "in64_openimage_o": 84.6477,
+      "in64_places365": 80.9674,
+      "in64_celeba_test": 96.7563
      }
     ],
     "position": [
-     76.83062857142856,
-     73.51428571428572,
+     77.13657857142857,
+     75.44285714285714,
      {
-      "in64_ssb_hard": 66.21295,
-      "in64_ninco": 67.59134999999999,
-      "in64_inaturalist": 81.18355000000001,
-      "in64_textures": 95.5207,
-      "in64_openimage_o": 70.9349,
-      "in64_places365": 80.71485,
-      "in64_celeba_test": 75.65610000000001
+      "in64_ssb_hard": 62.76835,
+      "in64_ninco": 71.72269999999999,
+      "in64_inaturalist": 83.0771,
+      "in64_textures": 97.01389999999999,
+      "in64_openimage_o": 78.3044,
+      "in64_places365": 81.59635,
+      "in64_celeba_test": 65.47325000000001
      }
     ],
     "width": [
-     82.04069285714286,
-     49.01428571428571,
+     78.18704285714286,
+     54.82857142857143,
      {
-      "in64_ssb_hard": 54.397949999999994,
-      "in64_ninco": 69.52655,
-      "in64_inaturalist": 93.57845,
-      "in64_textures": 84.1731,
-      "in64_openimage_o": 80.1246,
-      "in64_places365": 93.5861,
-      "in64_celeba_test": 98.8981
+      "in64_ssb_hard": 61.5239,
+      "in64_ninco": 69.0134,
+      "in64_inaturalist": 86.56,
+      "in64_textures": 61.199999999999996,
+      "in64_openimage_o": 74.0761,
+      "in64_places365": 95.46249999999999,
+      "in64_celeba_test": 99.4734
      }
     ]
    },
    "16": {
     "BELR": [
-     76.27274285714286,
-     61.18571428571429,
+     77.11237142857144,
+     61.48571428571428,
      {
-      "in64_ssb_hard": 58.126599999999996,
-      "in64_ninco": 76.9012,
-      "in64_inaturalist": 96.2821,
-      "in64_textures": 96.8627,
-      "in64_openimage_o": 84.69250000000001,
-      "in64_places365": 58.7565,
-      "in64_celeba_test": 62.2876
+      "in64_ssb_hard": 58.992599999999996,
+      "in64_ninco": 78.1118,
+      "in64_inaturalist": 95.795,
+      "in64_textures": 97.2351,
+      "in64_openimage_o": 85.1067,
+      "in64_places365": 57.721000000000004,
+      "in64_celeba_test": 66.8244
      }
     ],
     "far": [
-     77.7730642857143,
-     62.4,
+     78.35814285714287,
+     61.82857142857143,
      {
-      "in64_ssb_hard": 58.081,
-      "in64_ninco": 75.2135,
-      "in64_inaturalist": 95.48020000000001,
-      "in64_textures": 96.67115,
-      "in64_openimage_o": 82.8733,
-      "in64_places365": 58.1728,
-      "in64_celeba_test": 77.9195
+      "in64_ssb_hard": 58.9897,
+      "in64_ninco": 76.4228,
+      "in64_inaturalist": 94.5808,
+      "in64_textures": 97.0348,
+      "in64_openimage_o": 83.2594,
+      "in64_places365": 56.458949999999994,
+      "in64_celeba_test": 81.76055
      }
     ],
     "way": [
-     67.04781428571428,
-     67.78571428571428,
+     67.46728571428572,
+     66.4,
      {
-      "in64_ssb_hard": 54.1817,
-      "in64_ninco": 76.1538,
-      "in64_inaturalist": 94.9074,
-      "in64_textures": 90.1823,
-      "in64_openimage_o": 83.688,
-      "in64_places365": 58.206100000000006,
-      "in64_celeba_test": 12.0154
+      "in64_ssb_hard": 54.657599999999995,
+      "in64_ninco": 76.7346,
+      "in64_inaturalist": 94.8147,
+      "in64_textures": 90.2008,
+      "in64_openimage_o": 83.551,
+      "in64_places365": 58.792500000000004,
+      "in64_celeba_test": 13.519800000000002
      }
     ],
     "position": [
-     71.48342142857142,
-     77.05714285714285,
+     75.26612857142858,
+     74.82857142857144,
      {
-      "in64_ssb_hard": 60.93245,
-      "in64_ninco": 65.57025,
-      "in64_inaturalist": 82.67075,
-      "in64_textures": 94.4559,
-      "in64_openimage_o": 68.0758,
-      "in64_places365": 44.683299999999996,
-      "in64_celeba_test": 83.9955
+      "in64_ssb_hard": 60.37265000000001,
+      "in64_ninco": 72.4565,
+      "in64_inaturalist": 85.45715,
+      "in64_textures": 97.03960000000001,
+      "in64_openimage_o": 77.21785,
+      "in64_places365": 57.097350000000006,
+      "in64_celeba_test": 77.2218
      }
     ],
     "width": [
-     65.91265000000001,
-     74.37142857142858,
+     61.07099999999999,
+     80.84285714285714,
      {
-      "in64_ssb_hard": 52.794200000000004,
-      "in64_ninco": 70.7801,
-      "in64_inaturalist": 94.3755,
-      "in64_textures": 85.86930000000001,
-      "in64_openimage_o": 81.2487,
-      "in64_places365": 62.62905,
-      "in64_celeba_test": 13.6917
+      "in64_ssb_hard": 56.3403,
+      "in64_ninco": 68.5741,
+      "in64_inaturalist": 88.2649,
+      "in64_textures": 55.18300000000001,
+      "in64_openimage_o": 74.9258,
+      "in64_places365": 49.04625,
+      "in64_celeba_test": 35.16265
      }
     ]
    },
    "64": {
     "BELR": [
-     67.2425142857143,
-     63.98571428571428,
+     68.16032857142858,
+     61.74285714285715,
      {
-      "in64_ssb_hard": 50.978100000000005,
-      "in64_ninco": 76.0789,
-      "in64_inaturalist": 95.9319,
-      "in64_textures": 96.2655,
-      "in64_openimage_o": 84.3781,
-      "in64_places365": 54.688199999999995,
-      "in64_celeba_test": 12.376900000000001
+      "in64_ssb_hard": 51.7683,
+      "in64_ninco": 77.66189999999999,
+      "in64_inaturalist": 95.9435,
+      "in64_textures": 96.8027,
+      "in64_openimage_o": 85.3002,
+      "in64_places365": 53.558099999999996,
+      "in64_celeba_test": 16.0876
      }
     ],
     "far": [
-     66.60777857142857,
-     65.28571428571429,
+     67.5491,
+     64.32857142857142,
      {
-      "in64_ssb_hard": 50.571600000000004,
-      "in64_ninco": 74.45564999999999,
-      "in64_inaturalist": 95.1764,
-      "in64_textures": 96.0095,
-      "in64_openimage_o": 82.8734,
-      "in64_places365": 52.7408,
-      "in64_celeba_test": 14.427100000000001
+      "in64_ssb_hard": 51.43835,
+      "in64_ninco": 76.1065,
+      "in64_inaturalist": 95.13719999999999,
+      "in64_textures": 96.6753,
+      "in64_openimage_o": 83.7815,
+      "in64_places365": 50.6105,
+      "in64_celeba_test": 19.09435
      }
     ],
     "way": [
-     65.18388571428572,
-     74.81428571428572,
+     65.59005714285715,
+     74.17142857142858,
      {
-      "in64_ssb_hard": 51.8469,
-      "in64_ninco": 74.2472,
-      "in64_inaturalist": 92.1882,
-      "in64_textures": 81.43350000000001,
-      "in64_openimage_o": 80.726,
-      "in64_places365": 59.4571,
-      "in64_celeba_test": 16.3883
+      "in64_ssb_hard": 51.8744,
+      "in64_ninco": 74.74889999999999,
+      "in64_inaturalist": 91.8077,
+      "in64_textures": 81.96870000000001,
+      "in64_openimage_o": 80.8291,
+      "in64_places365": 59.8441,
+      "in64_celeba_test": 18.0575
      }
     ],
     "position": [
-     66.3495642857143,
-     80.58571428571427,
+     65.56608571428572,
+     74.2,
      {
-      "in64_ssb_hard": 55.5184,
-      "in64_ninco": 64.1698,
-      "in64_inaturalist": 82.6725,
-      "in64_textures": 92.4716,
-      "in64_openimage_o": 66.42215,
-      "in64_places365": 39.65755,
-      "in64_celeba_test": 63.53495
+      "in64_ssb_hard": 54.8137,
+      "in64_ninco": 72.25880000000001,
+      "in64_inaturalist": 86.95349999999999,
+      "in64_textures": 96.27289999999999,
+      "in64_openimage_o": 77.2359,
+      "in64_places365": 51.513600000000004,
+      "in64_celeba_test": 19.9142
      }
     ],
     "width": [
-     64.71046428571428,
-     75.12857142857142,
+     59.299585714285705,
+     81.78571428571429,
      {
-      "in64_ssb_hard": 49.0313,
-      "in64_ninco": 70.2923,
-      "in64_inaturalist": 92.86,
-      "in64_textures": 88.1889,
-      "in64_openimage_o": 80.89110000000001,
-      "in64_places365": 63.493849999999995,
-      "in64_celeba_test": 8.2158
+      "in64_ssb_hard": 51.7003,
+      "in64_ninco": 68.767,
+      "in64_inaturalist": 88.9116,
+      "in64_textures": 58.1102,
+      "in64_openimage_o": 76.357,
+      "in64_places365": 50.9271,
+      "in64_celeba_test": 20.323900000000002
      }
     ]
    }
@@ -2097,365 +2097,365 @@
   "fmnist": {
    "0": {
     "BELR": [
-     99.911925,
-     0.025,
+     99.88655,
+     0.05,
      {
-      "g32_mnist_test": 99.9918,
-      "g32_kmnist_test": 99.8424,
-      "g32_omniglot_eval": 99.9185,
-      "g32_notmnist": 99.895
+      "g32_mnist_test": 99.9886,
+      "g32_kmnist_test": 99.7926,
+      "g32_omniglot_eval": 99.8915,
+      "g32_notmnist": 99.8735
      }
     ],
     "far": [
-     99.85942500000002,
-     0.1,
+     99.792625,
+     0.35000000000000003,
      {
-      "g32_mnist_test": 99.949,
-      "g32_kmnist_test": 99.81790000000001,
-      "g32_omniglot_eval": 99.7977,
-      "g32_notmnist": 99.87310000000001
+      "g32_mnist_test": 99.9671,
+      "g32_kmnist_test": 99.6935,
+      "g32_omniglot_eval": 99.67960000000001,
+      "g32_notmnist": 99.83030000000001
      }
     ],
     "way": [
-     99.693275,
+     99.69345,
      0.925,
      {
       "g32_mnist_test": 99.8931,
-      "g32_kmnist_test": 99.4633,
-      "g32_omniglot_eval": 99.8322,
-      "g32_notmnist": 99.58449999999999
+      "g32_kmnist_test": 99.4637,
+      "g32_omniglot_eval": 99.83229999999999,
+      "g32_notmnist": 99.5847
      }
     ],
     "position": [
-     99.85492500000001,
-     0.15,
+     99.74465,
+     0.3,
      {
-      "g32_mnist_test": 99.9963,
-      "g32_kmnist_test": 99.7463,
-      "g32_omniglot_eval": 99.857,
-      "g32_notmnist": 99.8201
+      "g32_mnist_test": 99.97160000000001,
+      "g32_kmnist_test": 99.5515,
+      "g32_omniglot_eval": 99.6849,
+      "g32_notmnist": 99.7706
      }
     ],
     "width": [
-     99.6709,
-     1.15,
+     98.74611250000001,
+     3.925,
      {
-      "g32_mnist_test": 99.983,
-      "g32_kmnist_test": 99.9567,
-      "g32_omniglot_eval": 98.9298,
-      "g32_notmnist": 99.8141
+      "g32_mnist_test": 98.60295,
+      "g32_kmnist_test": 98.4979,
+      "g32_omniglot_eval": 98.904,
+      "g32_notmnist": 98.9796
      }
     ]
    },
    "0.5": {
     "BELR": [
-     99.915175,
-     0.0,
+     99.897925,
+     0.05,
      {
-      "g32_mnist_test": 99.992,
-      "g32_kmnist_test": 99.8417,
-      "g32_omniglot_eval": 99.92490000000001,
-      "g32_notmnist": 99.9021
+      "g32_mnist_test": 99.98989999999999,
+      "g32_kmnist_test": 99.8015,
+      "g32_omniglot_eval": 99.9028,
+      "g32_notmnist": 99.8975
      }
     ],
     "far": [
-     99.8554,
-     0.05,
+     99.793925,
+     0.325,
      {
-      "g32_mnist_test": 99.95100000000001,
-      "g32_kmnist_test": 99.7868,
-      "g32_omniglot_eval": 99.81750000000001,
-      "g32_notmnist": 99.8663
+      "g32_mnist_test": 99.9683,
+      "g32_kmnist_test": 99.6506,
+      "g32_omniglot_eval": 99.7159,
+      "g32_notmnist": 99.8409
      }
     ],
     "way": [
-     99.748775,
+     99.748575,
      0.375,
      {
-      "g32_mnist_test": 99.8942,
+      "g32_mnist_test": 99.8939,
       "g32_kmnist_test": 99.5614,
-      "g32_omniglot_eval": 99.8524,
-      "g32_notmnist": 99.6871
+      "g32_omniglot_eval": 99.8521,
+      "g32_notmnist": 99.6869
      }
     ],
     "position": [
-     99.849925,
-     0.2,
+     99.748475,
+     0.45000000000000007,
      {
-      "g32_mnist_test": 99.9955,
-      "g32_kmnist_test": 99.7169,
-      "g32_omniglot_eval": 99.8153,
-      "g32_notmnist": 99.872
+      "g32_mnist_test": 99.97500000000001,
+      "g32_kmnist_test": 99.496,
+      "g32_omniglot_eval": 99.71379999999999,
+      "g32_notmnist": 99.8091
      }
     ],
     "width": [
-     99.6536375,
-     1.3499999999999999,
+     98.9394,
+     3.6500000000000004,
      {
-      "g32_mnist_test": 99.982,
-      "g32_kmnist_test": 99.9417,
-      "g32_omniglot_eval": 98.92945,
-      "g32_notmnist": 99.7614
+      "g32_mnist_test": 98.8819,
+      "g32_kmnist_test": 98.7141,
+      "g32_omniglot_eval": 98.9914,
+      "g32_notmnist": 99.1702
      }
     ]
    },
    "1": {
     "BELR": [
-     99.912575,
-     0.025,
+     99.888,
+     0.05,
      {
-      "g32_mnist_test": 99.9924,
-      "g32_kmnist_test": 99.8412,
-      "g32_omniglot_eval": 99.9196,
-      "g32_notmnist": 99.89710000000001
+      "g32_mnist_test": 99.9877,
+      "g32_kmnist_test": 99.79289999999999,
+      "g32_omniglot_eval": 99.8911,
+      "g32_notmnist": 99.8803
      }
     ],
     "far": [
-     99.856775,
-     0.1,
+     99.792575,
+     0.3,
      {
-      "g32_mnist_test": 99.9449,
-      "g32_kmnist_test": 99.8103,
-      "g32_omniglot_eval": 99.7984,
-      "g32_notmnist": 99.8735
+      "g32_mnist_test": 99.9642,
+      "g32_kmnist_test": 99.6874,
+      "g32_omniglot_eval": 99.6732,
+      "g32_notmnist": 99.8455
      }
     ],
     "way": [
-     99.69427499999999,
+     99.694425,
      0.825,
      {
-      "g32_mnist_test": 99.89489999999999,
-      "g32_kmnist_test": 99.46340000000001,
-      "g32_omniglot_eval": 99.8316,
-      "g32_notmnist": 99.5872
+      "g32_mnist_test": 99.8951,
+      "g32_kmnist_test": 99.46390000000001,
+      "g32_omniglot_eval": 99.8317,
+      "g32_notmnist": 99.587
      }
     ],
     "position": [
-     99.853175,
-     0.15,
+     99.741725,
+     0.275,
      {
-      "g32_mnist_test": 99.9962,
-      "g32_kmnist_test": 99.7431,
-      "g32_omniglot_eval": 99.8513,
-      "g32_notmnist": 99.8221
+      "g32_mnist_test": 99.9684,
+      "g32_kmnist_test": 99.54429999999999,
+      "g32_omniglot_eval": 99.6798,
+      "g32_notmnist": 99.7744
      }
     ],
     "width": [
-     99.67535000000001,
-     1.2,
+     98.71577500000001,
+     4.3500000000000005,
      {
-      "g32_mnist_test": 99.9839,
-      "g32_kmnist_test": 99.9547,
-      "g32_omniglot_eval": 98.94539999999999,
-      "g32_notmnist": 99.8174
+      "g32_mnist_test": 98.5783,
+      "g32_kmnist_test": 98.42349999999999,
+      "g32_omniglot_eval": 98.7941,
+      "g32_notmnist": 99.0672
      }
     ]
    },
    "2": {
     "BELR": [
-     99.9187,
-     0.05,
+     99.88997499999999,
+     0.07500000000000001,
      {
-      "g32_mnist_test": 99.9958,
-      "g32_kmnist_test": 99.85579999999999,
-      "g32_omniglot_eval": 99.9183,
-      "g32_notmnist": 99.9049
+      "g32_mnist_test": 99.9891,
+      "g32_kmnist_test": 99.7998,
+      "g32_omniglot_eval": 99.8896,
+      "g32_notmnist": 99.8814
      }
     ],
     "far": [
-     99.86575,
-     0.125,
+     99.814475,
+     0.35000000000000003,
      {
-      "g32_mnist_test": 99.9449,
-      "g32_kmnist_test": 99.832,
-      "g32_omniglot_eval": 99.7955,
-      "g32_notmnist": 99.89059999999999
+      "g32_mnist_test": 99.9637,
+      "g32_kmnist_test": 99.7429,
+      "g32_omniglot_eval": 99.6767,
+      "g32_notmnist": 99.8746
      }
     ],
     "way": [
-     99.655275,
+     99.65525,
      0.975,
      {
       "g32_mnist_test": 99.911,
-      "g32_kmnist_test": 99.4016,
-      "g32_omniglot_eval": 99.8255,
+      "g32_kmnist_test": 99.4011,
+      "g32_omniglot_eval": 99.8259,
       "g32_notmnist": 99.483
      }
     ],
     "position": [
-     99.8541,
-     0.1,
+     99.7571,
+     0.3,
      {
-      "g32_mnist_test": 99.9952,
-      "g32_kmnist_test": 99.7721,
-      "g32_omniglot_eval": 99.87989999999999,
-      "g32_notmnist": 99.7692
+      "g32_mnist_test": 99.9606,
+      "g32_kmnist_test": 99.5924,
+      "g32_omniglot_eval": 99.6871,
+      "g32_notmnist": 99.78829999999999
      }
     ],
     "width": [
-     99.66907499999999,
-     1.075,
+     98.62289999999999,
+     5.125,
      {
-      "g32_mnist_test": 99.9756,
-      "g32_kmnist_test": 99.9542,
-      "g32_omniglot_eval": 98.9109,
-      "g32_notmnist": 99.8356
+      "g32_mnist_test": 98.4306,
+      "g32_kmnist_test": 98.33460000000001,
+      "g32_omniglot_eval": 98.6554,
+      "g32_notmnist": 99.071
      }
     ]
    },
    "4": {
     "BELR": [
-     99.9251,
-     0.075,
+     99.894,
+     0.175,
      {
-      "g32_mnist_test": 99.9973,
-      "g32_kmnist_test": 99.8783,
-      "g32_omniglot_eval": 99.9186,
-      "g32_notmnist": 99.9062
+      "g32_mnist_test": 99.9907,
+      "g32_kmnist_test": 99.8229,
+      "g32_omniglot_eval": 99.8888,
+      "g32_notmnist": 99.8736
      }
     ],
     "far": [
-     99.887225,
-     0.1,
+     99.85017500000001,
+     0.4,
      {
-      "g32_mnist_test": 99.9672,
-      "g32_kmnist_test": 99.8603,
-      "g32_omniglot_eval": 99.8068,
-      "g32_notmnist": 99.9146
+      "g32_mnist_test": 99.98519999999999,
+      "g32_kmnist_test": 99.8049,
+      "g32_omniglot_eval": 99.7051,
+      "g32_notmnist": 99.9055
      }
     ],
     "way": [
-     99.605375,
+     99.605275,
      1.5,
      {
-      "g32_mnist_test": 99.914,
-      "g32_kmnist_test": 99.3762,
+      "g32_mnist_test": 99.9139,
+      "g32_kmnist_test": 99.3761,
       "g32_omniglot_eval": 99.8067,
-      "g32_notmnist": 99.32459999999999
+      "g32_notmnist": 99.3244
      }
     ],
     "position": [
-     99.856325,
-     0.05,
+     99.79769999999999,
+     0.3,
      {
-      "g32_mnist_test": 99.994,
-      "g32_kmnist_test": 99.795,
-      "g32_omniglot_eval": 99.90090000000001,
-      "g32_notmnist": 99.7354
+      "g32_mnist_test": 99.96770000000001,
+      "g32_kmnist_test": 99.651,
+      "g32_omniglot_eval": 99.7453,
+      "g32_notmnist": 99.8268
      }
     ],
     "width": [
-     99.64445,
-     1.1500000000000001,
+     98.47725,
+     6.85,
      {
-      "g32_mnist_test": 99.9586,
-      "g32_kmnist_test": 99.9516,
-      "g32_omniglot_eval": 98.8294,
-      "g32_notmnist": 99.8382
+      "g32_mnist_test": 98.1926,
+      "g32_kmnist_test": 98.32419999999999,
+      "g32_omniglot_eval": 98.3352,
+      "g32_notmnist": 99.05699999999999
      }
     ]
    },
    "16": {
     "BELR": [
-     99.92245,
-     0.07500000000000001,
+     99.89747499999999,
+     0.175,
      {
-      "g32_mnist_test": 99.9969,
-      "g32_kmnist_test": 99.8892,
-      "g32_omniglot_eval": 99.90299999999999,
-      "g32_notmnist": 99.9007
+      "g32_mnist_test": 99.9872,
+      "g32_kmnist_test": 99.8532,
+      "g32_omniglot_eval": 99.8894,
+      "g32_notmnist": 99.8601
      }
     ],
     "far": [
-     99.9002,
-     0.2,
+     99.87315,
+     0.42500000000000004,
      {
-      "g32_mnist_test": 99.9875,
-      "g32_kmnist_test": 99.8922,
-      "g32_omniglot_eval": 99.7825,
-      "g32_notmnist": 99.9386
+      "g32_mnist_test": 99.9941,
+      "g32_kmnist_test": 99.8806,
+      "g32_omniglot_eval": 99.6991,
+      "g32_notmnist": 99.91879999999999
      }
     ],
     "way": [
-     99.49495,
+     99.49497499999998,
      1.525,
      {
       "g32_mnist_test": 99.866,
-      "g32_kmnist_test": 99.3522,
-      "g32_omniglot_eval": 99.7681,
-      "g32_notmnist": 98.9935
+      "g32_kmnist_test": 99.3519,
+      "g32_omniglot_eval": 99.7682,
+      "g32_notmnist": 98.9938
      }
     ],
     "position": [
-     99.86817500000001,
-     0.075,
+     99.85485,
+     0.275,
      {
-      "g32_mnist_test": 99.9973,
-      "g32_kmnist_test": 99.8691,
-      "g32_omniglot_eval": 99.9221,
-      "g32_notmnist": 99.6842
+      "g32_mnist_test": 99.9861,
+      "g32_kmnist_test": 99.7671,
+      "g32_omniglot_eval": 99.8026,
+      "g32_notmnist": 99.86359999999999
      }
     ],
     "width": [
-     99.5771,
-     1.2,
+     98.06305,
+     11.5,
      {
-      "g32_mnist_test": 99.8969,
-      "g32_kmnist_test": 99.9268,
-      "g32_omniglot_eval": 98.65270000000001,
-      "g32_notmnist": 99.832
+      "g32_mnist_test": 97.4632,
+      "g32_kmnist_test": 98.1526,
+      "g32_omniglot_eval": 97.62729999999999,
+      "g32_notmnist": 99.0091
      }
     ]
    },
    "64": {
     "BELR": [
-     99.908825,
-     0.225,
+     99.89925,
+     0.35000000000000003,
      {
-      "g32_mnist_test": 99.9957,
-      "g32_kmnist_test": 99.8549,
-      "g32_omniglot_eval": 99.8656,
-      "g32_notmnist": 99.9191
+      "g32_mnist_test": 99.9939,
+      "g32_kmnist_test": 99.8696,
+      "g32_omniglot_eval": 99.8444,
+      "g32_notmnist": 99.8891
      }
     ],
     "far": [
-     99.83494999999999,
-     0.55,
+     99.81885,
+     0.9000000000000001,
      {
-      "g32_mnist_test": 99.9768,
-      "g32_kmnist_test": 99.85000000000001,
-      "g32_omniglot_eval": 99.5902,
-      "g32_notmnist": 99.9228
+      "g32_mnist_test": 99.993,
+      "g32_kmnist_test": 99.8878,
+      "g32_omniglot_eval": 99.5056,
+      "g32_notmnist": 99.889
      }
     ],
     "way": [
-     99.46395000000001,
+     99.46385,
      1.7750000000000001,
      {
       "g32_mnist_test": 99.8275,
-      "g32_kmnist_test": 99.2225,
-      "g32_omniglot_eval": 99.6517,
-      "g32_notmnist": 99.1541
+      "g32_kmnist_test": 99.2224,
+      "g32_omniglot_eval": 99.6519,
+      "g32_notmnist": 99.1536
      }
     ],
     "position": [
-     99.7848875,
-     0.35000000000000003,
+     99.81825,
+     0.6499999999999999,
      {
-      "g32_mnist_test": 99.9978,
-      "g32_kmnist_test": 99.84049999999999,
-      "g32_omniglot_eval": 99.7822,
-      "g32_notmnist": 99.51905
+      "g32_mnist_test": 99.9896,
+      "g32_kmnist_test": 99.7753,
+      "g32_omniglot_eval": 99.6232,
+      "g32_notmnist": 99.8849
      }
     ],
     "width": [
-     99.5914,
-     1.1,
+     98.231575,
+     9.725,
      {
-      "g32_mnist_test": 99.88050000000001,
-      "g32_kmnist_test": 99.8673,
-      "g32_omniglot_eval": 98.8018,
-      "g32_notmnist": 99.816
+      "g32_mnist_test": 98.24770000000001,
+      "g32_kmnist_test": 98.2858,
+      "g32_omniglot_eval": 97.5699,
+      "g32_notmnist": 98.8229
      }
     ]
    }
@@ -2465,155 +2465,155 @@
   "edmc10": {
    "8": {
     "BELR": [
-     96.73764444444444,
-     14.955555555555556,
+     96.83537777777778,
+     14.066666666666666,
      {
-      "cifar100_test": 87.6641,
-      "svhn_test": 99.45190000000001,
-      "celeba_test": 94.3157,
-      "textures": 99.8862,
-      "tin_val": 96.94800000000001,
-      "lsun_fix": 99.25659999999999,
-      "imagenet_fix": 99.04230000000001,
-      "imagenet32_val": 96.385,
-      "places365_val": 97.68900000000001
+      "cifar100_test": 87.8529,
+      "svhn_test": 99.42750000000001,
+      "celeba_test": 95.6748,
+      "textures": 99.8673,
+      "tin_val": 96.2384,
+      "lsun_fix": 99.2208,
+      "imagenet_fix": 99.0163,
+      "imagenet32_val": 96.56569999999999,
+      "places365_val": 97.6547
      }
     ],
     "far": [
-     95.52601111111112,
-     20.711111111111112,
+     95.73771666666666,
+     16.18888888888889,
      {
-      "cifar100_test": 78.5467,
-      "svhn_test": 99.4763,
-      "celeba_test": 90.2491,
-      "textures": 99.8966,
-      "tin_val": 98.0558,
-      "lsun_fix": 99.1382,
-      "imagenet_fix": 98.9644,
-      "imagenet32_val": 97.2654,
-      "places365_val": 98.1416
+      "cifar100_test": 77.2207,
+      "svhn_test": 99.4927,
+      "celeba_test": 93.5965,
+      "textures": 99.89365,
+      "tin_val": 97.3984,
+      "lsun_fix": 99.15129999999999,
+      "imagenet_fix": 98.9901,
+      "imagenet32_val": 97.666,
+      "places365_val": 98.2301
      }
     ],
     "way": [
-     94.13902222222222,
-     29.955555555555552,
+     94.13955555555555,
+     29.93333333333333,
      {
-      "cifar100_test": 90.26389999999999,
-      "svhn_test": 96.3614,
-      "celeba_test": 92.2843,
-      "textures": 99.04690000000001,
-      "tin_val": 90.5949,
-      "lsun_fix": 97.1917,
-      "imagenet_fix": 96.3176,
-      "imagenet32_val": 90.75450000000001,
-      "places365_val": 94.43599999999999
+      "cifar100_test": 90.2642,
+      "svhn_test": 96.3621,
+      "celeba_test": 92.2869,
+      "textures": 99.0462,
+      "tin_val": 90.59819999999999,
+      "lsun_fix": 97.19200000000001,
+      "imagenet_fix": 96.3179,
+      "imagenet32_val": 90.7516,
+      "places365_val": 94.43690000000001
      }
     ],
     "position": [
-     78.35988333333334,
-     75.69999999999999,
+     89.11685,
+     48.54444444444445,
      {
-      "cifar100_test": 46.9185,
-      "svhn_test": 95.57860000000001,
-      "celeba_test": 62.98285,
-      "textures": 96.3039,
-      "tin_val": 72.11815,
-      "lsun_fix": 81.50699999999999,
-      "imagenet_fix": 84.39885000000001,
-      "imagenet32_val": 83.10105,
-      "places365_val": 82.33005
+      "cifar100_test": 64.76769999999999,
+      "svhn_test": 99.4014,
+      "celeba_test": 76.03195000000001,
+      "textures": 99.0705,
+      "tin_val": 90.46265,
+      "lsun_fix": 94.2883,
+      "imagenet_fix": 94.21755,
+      "imagenet32_val": 91.17880000000001,
+      "places365_val": 92.6328
      }
     ],
     "width": [
-     95.70857222222224,
-     21.155555555555555,
+     93.50284444444443,
+     26.688888888888886,
      {
-      "cifar100_test": 83.58505000000001,
-      "svhn_test": 95.6445,
-      "celeba_test": 94.3462,
-      "textures": 99.1644,
-      "tin_val": 97.32300000000001,
-      "lsun_fix": 99.0741,
-      "imagenet_fix": 98.60910000000001,
-      "imagenet32_val": 95.7564,
-      "places365_val": 97.8744
+      "cifar100_test": 76.043,
+      "svhn_test": 92.2385,
+      "celeba_test": 96.77759999999999,
+      "textures": 91.2414,
+      "tin_val": 96.87599999999999,
+      "lsun_fix": 97.8869,
+      "imagenet_fix": 96.9739,
+      "imagenet32_val": 96.7819,
+      "places365_val": 96.7064
      }
     ]
    },
    "16": {
     "BELR": [
-     95.26422222222223,
-     24.355555555555558,
+     95.54573333333332,
+     23.21111111111111,
      {
-      "cifar100_test": 88.1579,
-      "svhn_test": 99.5803,
-      "celeba_test": 89.1137,
-      "textures": 99.8521,
-      "tin_val": 94.5741,
-      "lsun_fix": 97.6786,
-      "imagenet_fix": 97.7359,
-      "imagenet32_val": 95.46900000000001,
-      "places365_val": 95.21640000000001
+      "cifar100_test": 89.0431,
+      "svhn_test": 99.4175,
+      "celeba_test": 91.2834,
+      "textures": 99.8237,
+      "tin_val": 94.0634,
+      "lsun_fix": 97.6405,
+      "imagenet_fix": 97.7863,
+      "imagenet32_val": 95.7423,
+      "places365_val": 95.1114
      }
     ],
     "far": [
-     92.95282777777777,
-     34.46666666666667,
+     93.27304444444445,
+     34.766666666666666,
      {
-      "cifar100_test": 80.6295,
-      "svhn_test": 99.618,
-      "celeba_test": 85.21955,
-      "textures": 99.7517,
-      "tin_val": 93.00699999999999,
-      "lsun_fix": 94.4706,
-      "imagenet_fix": 95.4246,
-      "imagenet32_val": 95.8239,
-      "places365_val": 92.6306
+      "cifar100_test": 80.8063,
+      "svhn_test": 99.6814,
+      "celeba_test": 88.57165,
+      "textures": 99.7376,
+      "tin_val": 91.9332,
+      "lsun_fix": 94.41865,
+      "imagenet_fix": 95.565,
+      "imagenet32_val": 96.414,
+      "places365_val": 92.3296
      }
     ],
     "way": [
-     92.94571111111111,
-     34.94444444444444,
+     92.94612222222221,
+     34.988888888888894,
      {
-      "cifar100_test": 89.8818,
-      "svhn_test": 94.0214,
-      "celeba_test": 87.03689999999999,
-      "textures": 98.4416,
-      "tin_val": 91.4649,
-      "lsun_fix": 96.88550000000001,
-      "imagenet_fix": 95.7975,
-      "imagenet32_val": 89.2359,
-      "places365_val": 93.7459
+      "cifar100_test": 89.8819,
+      "svhn_test": 94.0189,
+      "celeba_test": 87.0396,
+      "textures": 98.4413,
+      "tin_val": 91.4643,
+      "lsun_fix": 96.8861,
+      "imagenet_fix": 95.7987,
+      "imagenet32_val": 89.2382,
+      "places365_val": 93.7461
      }
     ],
     "position": [
-     86.82752777777779,
-     58.066666666666656,
+     87.90989444444443,
+     56.266666666666666,
      {
-      "cifar100_test": 67.69325,
-      "svhn_test": 98.3716,
-      "celeba_test": 70.51505,
-      "textures": 99.3938,
-      "tin_val": 73.58550000000001,
-      "lsun_fix": 91.5384,
-      "imagenet_fix": 94.0196,
-      "imagenet32_val": 94.3462,
-      "places365_val": 91.98435
+      "cifar100_test": 71.79865,
+      "svhn_test": 99.2131,
+      "celeba_test": 71.05145,
+      "textures": 99.3048,
+      "tin_val": 82.3176,
+      "lsun_fix": 90.3488,
+      "imagenet_fix": 93.6276,
+      "imagenet32_val": 93.66915,
+      "places365_val": 89.8579
      }
     ],
     "width": [
-     90.68086111111111,
-     44.34444444444445,
+     87.60922777777778,
+     50.17777777777778,
      {
-      "cifar100_test": 88.73795,
-      "svhn_test": 96.4606,
-      "celeba_test": 82.52675,
-      "textures": 94.2105,
-      "tin_val": 93.8308,
-      "lsun_fix": 93.6873,
-      "imagenet_fix": 90.86375,
-      "imagenet32_val": 85.6025,
-      "places365_val": 90.2076
+      "cifar100_test": 86.3844,
+      "svhn_test": 85.2359,
+      "celeba_test": 93.4473,
+      "textures": 76.2803,
+      "tin_val": 91.4701,
+      "lsun_fix": 91.9966,
+      "imagenet_fix": 87.20054999999999,
+      "imagenet32_val": 88.60249999999999,
+      "places365_val": 87.86540000000001
      }
     ]
    }
@@ -2621,155 +2621,155 @@
   "l6svhn": {
    "4": {
     "BELR": [
-     98.21474444444443,
-     6.944444444444445,
+     98.41792222222222,
+     6.655555555555555,
      {
-      "cifar10_test": 98.6323,
-      "cifar100_test": 98.3758,
-      "celeba_test": 95.5595,
-      "textures": 98.4842,
-      "tin_val": 98.1726,
-      "lsun_fix": 98.7249,
-      "imagenet_fix": 98.6978,
-      "imagenet32_val": 98.7843,
-      "places365_val": 98.5013
+      "cifar10_test": 98.4825,
+      "cifar100_test": 98.3194,
+      "celeba_test": 97.49640000000001,
+      "textures": 98.4259,
+      "tin_val": 98.2213,
+      "lsun_fix": 98.7611,
+      "imagenet_fix": 98.6299,
+      "imagenet32_val": 98.7769,
+      "places365_val": 98.64789999999999
      }
     ],
     "far": [
-     95.8121888888889,
-     23.311111111111114,
+     95.70309444444445,
+     22.333333333333332,
      {
-      "cifar10_test": 96.7153,
-      "cifar100_test": 96.25115,
-      "celeba_test": 90.4416,
-      "textures": 97.6501,
-      "tin_val": 95.78219999999999,
-      "lsun_fix": 95.9376,
-      "imagenet_fix": 96.80265,
-      "imagenet32_val": 96.8668,
-      "places365_val": 95.8623
+      "cifar10_test": 95.6575,
+      "cifar100_test": 95.41505000000001,
+      "celeba_test": 94.37245,
+      "textures": 97.8522,
+      "tin_val": 95.3081,
+      "lsun_fix": 95.16535,
+      "imagenet_fix": 96.02420000000001,
+      "imagenet32_val": 96.3147,
+      "places365_val": 95.2183
      }
     ],
     "way": [
-     92.88542222222223,
-     32.611111111111114,
+     92.88555555555556,
+     32.58888888888888,
      {
-      "cifar10_test": 94.32690000000001,
-      "cifar100_test": 93.714,
-      "celeba_test": 92.18260000000001,
-      "textures": 79.9945,
-      "tin_val": 93.9743,
+      "cifar10_test": 94.326,
+      "cifar100_test": 93.7154,
+      "celeba_test": 92.1823,
+      "textures": 79.99589999999999,
+      "tin_val": 93.9735,
       "lsun_fix": 96.8137,
-      "imagenet_fix": 94.1408,
-      "imagenet32_val": 95.0546,
-      "places365_val": 95.76740000000001
+      "imagenet_fix": 94.1404,
+      "imagenet32_val": 95.0556,
+      "places365_val": 95.7672
      }
     ],
     "position": [
-     78.15421666666664,
-     78.3,
+     76.18129444444445,
+     77.00000000000001,
      {
-      "cifar10_test": 77.4721,
-      "cifar100_test": 78.01955000000001,
-      "celeba_test": 70.05614999999999,
-      "textures": 86.0653,
-      "tin_val": 77.96015,
-      "lsun_fix": 78.2012,
-      "imagenet_fix": 79.3823,
-      "imagenet32_val": 78.84285,
-      "places365_val": 77.38834999999999
+      "cifar10_test": 75.59785,
+      "cifar100_test": 76.40885,
+      "celeba_test": 59.51455,
+      "textures": 87.92635,
+      "tin_val": 76.81750000000001,
+      "lsun_fix": 77.6242,
+      "imagenet_fix": 77.74535,
+      "imagenet32_val": 76.6407,
+      "places365_val": 77.3563
      }
     ],
     "width": [
-     79.49852777777778,
-     72.42222222222222,
+     81.7206,
+     63.27777777777778,
      {
-      "cifar10_test": 79.53775,
-      "cifar100_test": 82.49355,
-      "celeba_test": 70.6538,
-      "textures": 81.84360000000001,
-      "tin_val": 80.0326,
-      "lsun_fix": 79.56830000000001,
-      "imagenet_fix": 80.233,
-      "imagenet32_val": 80.99015,
-      "places365_val": 80.134
+      "cifar10_test": 83.3264,
+      "cifar100_test": 82.9102,
+      "celeba_test": 82.5808,
+      "textures": 77.61995,
+      "tin_val": 81.7325,
+      "lsun_fix": 80.50699999999999,
+      "imagenet_fix": 82.0898,
+      "imagenet32_val": 83.636,
+      "places365_val": 81.08275
      }
     ]
    },
    "8": {
     "BELR": [
-     99.69832222222222,
-     0.6444444444444445,
+     99.57793333333333,
+     0.9333333333333333,
      {
-      "cifar10_test": 99.7324,
-      "cifar100_test": 99.6872,
-      "celeba_test": 99.5941,
-      "textures": 99.7906,
-      "tin_val": 99.5957,
-      "lsun_fix": 99.6992,
-      "imagenet_fix": 99.7137,
-      "imagenet32_val": 99.7866,
-      "places365_val": 99.6854
+      "cifar10_test": 99.5267,
+      "cifar100_test": 99.5361,
+      "celeba_test": 99.607,
+      "textures": 99.6953,
+      "tin_val": 99.4809,
+      "lsun_fix": 99.5616,
+      "imagenet_fix": 99.5517,
+      "imagenet32_val": 99.6833,
+      "places365_val": 99.5588
      }
     ],
     "far": [
-     98.8876222222222,
-     2.9333333333333336,
+     98.57965555555556,
+     5.288888888888888,
      {
-      "cifar10_test": 98.9715,
-      "cifar100_test": 98.8781,
-      "celeba_test": 98.6199,
-      "textures": 99.3398,
-      "tin_val": 98.6701,
-      "lsun_fix": 98.6542,
-      "imagenet_fix": 98.9272,
-      "imagenet32_val": 99.2876,
-      "places365_val": 98.6402
+      "cifar10_test": 98.5573,
+      "cifar100_test": 98.50569999999999,
+      "celeba_test": 98.6883,
+      "textures": 99.1469,
+      "tin_val": 98.375,
+      "lsun_fix": 98.2535,
+      "imagenet_fix": 98.5055,
+      "imagenet32_val": 98.9691,
+      "places365_val": 98.21560000000001
      }
     ],
     "way": [
-     96.93279999999999,
-     14.799999999999999,
+     96.93296666666667,
+     14.777777777777779,
      {
-      "cifar10_test": 96.7344,
-      "cifar100_test": 96.4322,
-      "celeba_test": 96.8336,
-      "textures": 96.1311,
-      "tin_val": 96.8703,
-      "lsun_fix": 98.19980000000001,
+      "cifar10_test": 96.73310000000001,
+      "cifar100_test": 96.4325,
+      "celeba_test": 96.8338,
+      "textures": 96.13080000000001,
+      "tin_val": 96.8718,
+      "lsun_fix": 98.1997,
       "imagenet_fix": 96.6033,
-      "imagenet32_val": 96.651,
-      "places365_val": 97.9395
+      "imagenet32_val": 96.65129999999999,
+      "places365_val": 97.94040000000001
      }
     ],
     "position": [
-     96.59455,
-     20.544444444444444,
+     97.80187222222223,
+     12.011111111111113,
      {
-      "cifar10_test": 96.86115,
-      "cifar100_test": 96.62349999999999,
-      "celeba_test": 92.1088,
-      "textures": 97.5308,
-      "tin_val": 96.6407,
-      "lsun_fix": 97.1937,
-      "imagenet_fix": 97.5,
-      "imagenet32_val": 97.5003,
-      "places365_val": 97.392
+      "cifar10_test": 97.555,
+      "cifar100_test": 97.7851,
+      "celeba_test": 95.172,
+      "textures": 98.9756,
+      "tin_val": 97.63975,
+      "lsun_fix": 98.21220000000001,
+      "imagenet_fix": 98.4524,
+      "imagenet32_val": 98.2371,
+      "places365_val": 98.1877
      }
     ],
     "width": [
-     85.01929999999999,
-     55.922222222222224,
+     74.98101666666668,
+     63.57777777777778,
      {
-      "cifar10_test": 85.74249999999999,
-      "cifar100_test": 86.2927,
-      "celeba_test": 91.5697,
-      "textures": 84.0345,
-      "tin_val": 84.24765,
-      "lsun_fix": 83.7787,
-      "imagenet_fix": 81.36290000000001,
-      "imagenet32_val": 85.6016,
-      "places365_val": 82.54344999999999
+      "cifar10_test": 75.44760000000001,
+      "cifar100_test": 73.6609,
+      "celeba_test": 90.1316,
+      "textures": 74.37755,
+      "tin_val": 74.6588,
+      "lsun_fix": 69.3588,
+      "imagenet_fix": 69.74135,
+      "imagenet32_val": 75.60475,
+      "places365_val": 71.84779999999999
      }
     ]
    }
@@ -2777,78 +2777,78 @@
   "dpceleba": {
    "4": {
     "BELR": [
-     99.99566666666666,
+     99.99841111111112,
      0.0,
      {
-      "cifar10_test": 99.9902,
-      "cifar100_test": 99.9918,
-      "svhn_test": 99.9982,
-      "textures": 99.9987,
-      "tin_val": 99.9897,
-      "lsun_fix": 99.99900000000001,
-      "imagenet_fix": 99.9993,
-      "imagenet32_val": 99.9983,
-      "places365_val": 99.9958
+      "cifar10_test": 99.9964,
+      "cifar100_test": 99.9968,
+      "svhn_test": 99.9996,
+      "textures": 99.9991,
+      "tin_val": 99.9966,
+      "lsun_fix": 99.9995,
+      "imagenet_fix": 99.9996,
+      "imagenet32_val": 99.99940000000001,
+      "places365_val": 99.9987
      }
     ],
     "far": [
-     99.67832222222222,
-     0.1888888888888889,
+     99.96991111111112,
+     0.0,
      {
-      "cifar10_test": 99.5599,
-      "cifar100_test": 99.6203,
-      "svhn_test": 99.86890000000001,
-      "textures": 99.8985,
-      "tin_val": 99.4743,
-      "lsun_fix": 99.5997,
-      "imagenet_fix": 99.7179,
-      "imagenet32_val": 99.7326,
-      "places365_val": 99.6328
+      "cifar10_test": 99.961,
+      "cifar100_test": 99.96300000000001,
+      "svhn_test": 99.99749999999999,
+      "textures": 99.9928,
+      "tin_val": 99.9524,
+      "lsun_fix": 99.9546,
+      "imagenet_fix": 99.9627,
+      "imagenet32_val": 99.98010000000001,
+      "places365_val": 99.96509999999999
      }
     ],
     "way": [
-     99.96253333333334,
+     99.96241111111112,
      0.03333333333333334,
      {
-      "cifar10_test": 99.9611,
-      "cifar100_test": 99.9521,
+      "cifar10_test": 99.9608,
+      "cifar100_test": 99.952,
       "svhn_test": 99.98280000000001,
-      "textures": 99.8933,
+      "textures": 99.89280000000001,
       "tin_val": 99.9532,
-      "lsun_fix": 99.9847,
-      "imagenet_fix": 99.9781,
-      "imagenet32_val": 99.9803,
+      "lsun_fix": 99.9846,
+      "imagenet_fix": 99.9782,
+      "imagenet32_val": 99.98010000000001,
       "places365_val": 99.9772
      }
     ],
     "position": [
-     98.78321111111113,
-     6.9222222222222225,
+     99.4149,
+     0.911111111111111,
      {
-      "cifar10_test": 98.4028,
-      "cifar100_test": 98.5446,
-      "svhn_test": 99.8779,
-      "textures": 99.7697,
-      "tin_val": 98.2722,
-      "lsun_fix": 98.18900000000001,
-      "imagenet_fix": 98.628,
-      "imagenet32_val": 98.732,
-      "places365_val": 98.6327
+      "cifar10_test": 99.1625,
+      "cifar100_test": 99.2334,
+      "svhn_test": 99.92999999999999,
+      "textures": 99.88810000000001,
+      "tin_val": 99.1425,
+      "lsun_fix": 99.2304,
+      "imagenet_fix": 99.3663,
+      "imagenet32_val": 99.4295,
+      "places365_val": 99.3514
      }
     ],
     "width": [
-     94.65204444444444,
-     24.055555555555557,
+     97.32694444444445,
+     11.555555555555555,
      {
-      "cifar10_test": 94.6797,
-      "cifar100_test": 96.20795,
-      "svhn_test": 93.3209,
-      "textures": 94.57995,
-      "tin_val": 93.9319,
-      "lsun_fix": 93.91345,
-      "imagenet_fix": 94.2084,
-      "imagenet32_val": 96.492,
-      "places365_val": 94.53415
+      "cifar10_test": 98.8776,
+      "cifar100_test": 98.405,
+      "svhn_test": 98.6659,
+      "textures": 90.7999,
+      "tin_val": 97.8976,
+      "lsun_fix": 97.8302,
+      "imagenet_fix": 97.0046,
+      "imagenet32_val": 98.6352,
+      "places365_val": 97.82650000000001
      }
     ]
    },
@@ -2869,18 +2869,18 @@
      }
     ],
     "far": [
-     99.93371111111112,
+     99.9738888888889,
      0.0,
      {
-      "cifar10_test": 99.9025,
-      "cifar100_test": 99.91,
-      "svhn_test": 99.9787,
-      "textures": 99.9854,
-      "tin_val": 99.89320000000001,
-      "lsun_fix": 99.91600000000001,
-      "imagenet_fix": 99.9383,
-      "imagenet32_val": 99.9597,
-      "places365_val": 99.9196
+      "cifar10_test": 99.9614,
+      "cifar100_test": 99.967,
+      "svhn_test": 99.9968,
+      "textures": 99.9961,
+      "tin_val": 99.9609,
+      "lsun_fix": 99.9628,
+      "imagenet_fix": 99.9714,
+      "imagenet32_val": 99.9855,
+      "places365_val": 99.96310000000001
      }
     ],
     "way": [
@@ -2899,44 +2899,44 @@
      }
     ],
     "position": [
-     99.88714444444444,
+     99.89092222222223,
      0.0,
      {
-      "cifar10_test": 99.8616,
-      "cifar100_test": 99.8518,
-      "svhn_test": 99.9967,
-      "textures": 99.9788,
-      "tin_val": 99.88494999999999,
-      "lsun_fix": 99.81269999999999,
-      "imagenet_fix": 99.87105,
-      "imagenet32_val": 99.8857,
-      "places365_val": 99.84100000000001
+      "cifar10_test": 99.8493,
+      "cifar100_test": 99.84960000000001,
+      "svhn_test": 99.9922,
+      "textures": 99.9808,
+      "tin_val": 99.8567,
+      "lsun_fix": 99.83999999999999,
+      "imagenet_fix": 99.8828,
+      "imagenet32_val": 99.9096,
+      "places365_val": 99.85730000000001
      }
     ],
     "width": [
-     99.85316666666667,
-     0.5666666666666667,
+     99.19738888888888,
+     2.733333333333333,
      {
-      "cifar10_test": 99.87939999999999,
-      "cifar100_test": 99.9422,
-      "svhn_test": 99.7997,
-      "textures": 99.62180000000001,
-      "tin_val": 99.8576,
-      "lsun_fix": 99.9355,
-      "imagenet_fix": 99.7985,
-      "imagenet32_val": 99.9591,
-      "places365_val": 99.88470000000001
+      "cifar10_test": 99.90299999999999,
+      "cifar100_test": 99.765,
+      "svhn_test": 99.86699999999999,
+      "textures": 94.6717,
+      "tin_val": 99.6641,
+      "lsun_fix": 99.783,
+      "imagenet_fix": 99.543,
+      "imagenet32_val": 99.8721,
+      "places365_val": 99.7076
      }
     ]
    },
    "16": {
     "BELR": [
-     99.9999888888889,
+     99.99996666666667,
      0.0,
      {
       "cifar10_test": 100.0,
-      "cifar100_test": 99.9999,
-      "svhn_test": 100.0,
+      "cifar100_test": 99.99980000000001,
+      "svhn_test": 99.9999,
       "textures": 100.0,
       "tin_val": 100.0,
       "lsun_fix": 100.0,
@@ -2946,18 +2946,18 @@
      }
     ],
     "far": [
-     99.93265555555556,
+     99.93189999999998,
      0.0,
      {
-      "cifar10_test": 99.8936,
-      "cifar100_test": 99.9011,
-      "svhn_test": 99.99470000000001,
-      "textures": 99.9859,
-      "tin_val": 99.9031,
-      "lsun_fix": 99.8915,
-      "imagenet_fix": 99.9255,
-      "imagenet32_val": 99.9807,
-      "places365_val": 99.9178
+      "cifar10_test": 99.9034,
+      "cifar100_test": 99.9022,
+      "svhn_test": 99.98559999999999,
+      "textures": 99.9867,
+      "tin_val": 99.8994,
+      "lsun_fix": 99.89829999999999,
+      "imagenet_fix": 99.92060000000001,
+      "imagenet32_val": 99.97500000000001,
+      "places365_val": 99.91590000000001
      }
     ],
     "way": [
@@ -2976,33 +2976,33 @@
      }
     ],
     "position": [
-     99.9958111111111,
+     99.9083888888889,
      0.0,
      {
-      "cifar10_test": 99.9926,
-      "cifar100_test": 99.9905,
-      "svhn_test": 100.0,
-      "textures": 99.9992,
-      "tin_val": 99.9955,
-      "lsun_fix": 99.995,
-      "imagenet_fix": 99.9956,
-      "imagenet32_val": 99.9991,
-      "places365_val": 99.9948
+      "cifar10_test": 99.8616,
+      "cifar100_test": 99.8542,
+      "svhn_test": 99.9984,
+      "textures": 99.9911,
+      "tin_val": 99.8902,
+      "lsun_fix": 99.8448,
+      "imagenet_fix": 99.9058,
+      "imagenet32_val": 99.96310000000001,
+      "places365_val": 99.8663
      }
     ],
     "width": [
-     99.977,
-     0.08888888888888889,
+     98.08252222222224,
+     6.355555555555558,
      {
-      "cifar10_test": 99.9996,
-      "cifar100_test": 99.9995,
-      "svhn_test": 99.99980000000001,
-      "textures": 99.8003,
-      "tin_val": 99.9999,
-      "lsun_fix": 99.9999,
-      "imagenet_fix": 99.9979,
-      "imagenet32_val": 99.9966,
-      "places365_val": 99.9995
+      "cifar10_test": 99.5328,
+      "cifar100_test": 99.3369,
+      "svhn_test": 97.5402,
+      "textures": 89.6329,
+      "tin_val": 99.3066,
+      "lsun_fix": 99.5937,
+      "imagenet_fix": 98.8909,
+      "imagenet32_val": 99.5914,
+      "places365_val": 99.3173
      }
     ]
    }
@@ -3010,202 +3010,202 @@
   "in64": {
    "8": {
     "BELR": [
-     90.79082857142859,
-     41.471428571428575,
+     90.79534285714284,
+     46.5,
      {
-      "in64_ssb_hard": 82.295,
-      "in64_ninco": 76.5056,
-      "in64_inaturalist": 91.6094,
-      "in64_textures": 97.16329999999999,
-      "in64_openimage_o": 89.9764,
-      "in64_places365": 98.4057,
-      "in64_celeba_test": 99.5804
+      "in64_ssb_hard": 84.77850000000001,
+      "in64_ninco": 76.67190000000001,
+      "in64_inaturalist": 88.42330000000001,
+      "in64_textures": 96.4556,
+      "in64_openimage_o": 90.7841,
+      "in64_places365": 98.5993,
+      "in64_celeba_test": 99.8547
      }
     ],
     "far": [
-     90.38824285714286,
-     45.07142857142857,
+     90.27984285714287,
+     50.042857142857144,
      {
-      "in64_ssb_hard": 83.03930000000001,
-      "in64_ninco": 75.6571,
-      "in64_inaturalist": 90.1896,
-      "in64_textures": 96.7183,
-      "in64_openimage_o": 88.8178,
-      "in64_places365": 98.7581,
-      "in64_celeba_test": 99.5375
+      "in64_ssb_hard": 85.296,
+      "in64_ninco": 75.63980000000001,
+      "in64_inaturalist": 86.56869999999999,
+      "in64_textures": 95.9627,
+      "in64_openimage_o": 89.6745,
+      "in64_places365": 98.9931,
+      "in64_celeba_test": 99.8241
      }
     ],
     "way": [
-     71.31287142857144,
-     77.02857142857144,
+     72.34801428571429,
+     75.15714285714286,
      {
-      "in64_ssb_hard": 62.0081,
-      "in64_ninco": 69.6782,
-      "in64_inaturalist": 89.50789999999999,
-      "in64_textures": 79.6739,
-      "in64_openimage_o": 82.2929,
-      "in64_places365": 38.6625,
-      "in64_celeba_test": 77.36659999999999
+      "in64_ssb_hard": 63.32020000000001,
+      "in64_ninco": 70.14059999999999,
+      "in64_inaturalist": 89.3116,
+      "in64_textures": 79.4731,
+      "in64_openimage_o": 82.5803,
+      "in64_places365": 41.5634,
+      "in64_celeba_test": 80.0469
      }
     ],
     "position": [
-     72.09572857142857,
-     74.94285714285715,
+     68.06043571428572,
+     77.65714285714287,
      {
-      "in64_ssb_hard": 74.2821,
-      "in64_ninco": 69.1882,
-      "in64_inaturalist": 81.6595,
-      "in64_textures": 89.0813,
-      "in64_openimage_o": 72.81715,
-      "in64_places365": 44.33805,
-      "in64_celeba_test": 73.3038
+      "in64_ssb_hard": 73.65155,
+      "in64_ninco": 72.55369999999999,
+      "in64_inaturalist": 84.0736,
+      "in64_textures": 89.36245000000001,
+      "in64_openimage_o": 79.2613,
+      "in64_places365": 22.37975,
+      "in64_celeba_test": 55.140699999999995
      }
     ],
     "width": [
-     83.41475714285716,
-     52.27142857142858,
+     81.60784285714286,
+     61.10000000000001,
      {
-      "in64_ssb_hard": 60.04205,
-      "in64_ninco": 68.1685,
-      "in64_inaturalist": 88.9896,
-      "in64_textures": 84.4286,
-      "in64_openimage_o": 84.45895,
-      "in64_places365": 98.6116,
-      "in64_celeba_test": 99.20400000000001
+      "in64_ssb_hard": 73.7954,
+      "in64_ninco": 68.5694,
+      "in64_inaturalist": 81.3138,
+      "in64_textures": 67.26870000000001,
+      "in64_openimage_o": 82.3229,
+      "in64_places365": 98.601,
+      "in64_celeba_test": 99.38369999999999
      }
     ]
    },
    "16": {
     "BELR": [
-     85.78894285714286,
-     60.08571428571428,
+     86.61854285714286,
+     64.24285714285715,
      {
-      "in64_ssb_hard": 74.2881,
-      "in64_ninco": 76.5774,
-      "in64_inaturalist": 86.3787,
-      "in64_textures": 97.3614,
-      "in64_openimage_o": 85.8526,
-      "in64_places365": 96.9892,
-      "in64_celeba_test": 83.07520000000001
+      "in64_ssb_hard": 76.89099999999999,
+      "in64_ninco": 75.5059,
+      "in64_inaturalist": 82.5967,
+      "in64_textures": 96.4554,
+      "in64_openimage_o": 85.7227,
+      "in64_places365": 98.3758,
+      "in64_celeba_test": 90.7823
      }
     ],
     "far": [
-     85.20230000000001,
-     64.57142857142857,
+     85.61265714285715,
+     65.47142857142858,
      {
-      "in64_ssb_hard": 74.17585,
-      "in64_ninco": 75.3193,
-      "in64_inaturalist": 84.30525,
-      "in64_textures": 96.858,
-      "in64_openimage_o": 84.1491,
-      "in64_places365": 97.17569999999999,
-      "in64_celeba_test": 84.4329
+      "in64_ssb_hard": 76.6668,
+      "in64_ninco": 73.7979,
+      "in64_inaturalist": 79.56450000000001,
+      "in64_textures": 95.67099999999999,
+      "in64_openimage_o": 83.7546,
+      "in64_places365": 98.5098,
+      "in64_celeba_test": 91.32400000000001
      }
     ],
     "way": [
-     68.8446,
-     81.27142857142857,
+     70.23357142857144,
+     81.98571428571428,
      {
-      "in64_ssb_hard": 60.96939999999999,
-      "in64_ninco": 68.9237,
-      "in64_inaturalist": 85.268,
-      "in64_textures": 77.98310000000001,
-      "in64_openimage_o": 78.8653,
-      "in64_places365": 54.8278,
-      "in64_celeba_test": 55.07490000000001
+      "in64_ssb_hard": 61.941199999999995,
+      "in64_ninco": 69.54350000000001,
+      "in64_inaturalist": 85.2739,
+      "in64_textures": 78.4383,
+      "in64_openimage_o": 79.3833,
+      "in64_places365": 57.0439,
+      "in64_celeba_test": 60.0109
      }
     ],
     "position": [
-     79.66503571428572,
-     74.81428571428572,
+     79.99972142857143,
+     72.72857142857143,
      {
-      "in64_ssb_hard": 73.5711,
-      "in64_ninco": 70.3399,
-      "in64_inaturalist": 77.88275,
-      "in64_textures": 96.44585,
-      "in64_openimage_o": 73.27275,
-      "in64_places365": 87.7557,
-      "in64_celeba_test": 78.3872
+      "in64_ssb_hard": 76.90559999999999,
+      "in64_ninco": 75.17575,
+      "in64_inaturalist": 79.2861,
+      "in64_textures": 96.5436,
+      "in64_openimage_o": 77.9551,
+      "in64_places365": 82.09649999999999,
+      "in64_celeba_test": 72.03540000000001
      }
     ],
     "width": [
-     80.66310714285714,
-     71.38571428571429,
+     75.18371428571429,
+     81.57142857142857,
      {
-      "in64_ssb_hard": 65.7912,
-      "in64_ninco": 70.318,
-      "in64_inaturalist": 81.883,
-      "in64_textures": 90.85839999999999,
-      "in64_openimage_o": 86.9619,
-      "in64_places365": 98.8685,
-      "in64_celeba_test": 69.96075
+      "in64_ssb_hard": 66.8244,
+      "in64_ninco": 63.3392,
+      "in64_inaturalist": 69.95275,
+      "in64_textures": 61.81875,
+      "in64_openimage_o": 76.8145,
+      "in64_places365": 97.2158,
+      "in64_celeba_test": 90.3206
      }
     ]
    },
    "32": {
     "BELR": [
-     81.89509999999999,
-     72.77142857142857,
+     81.30767142857142,
+     72.52857142857142,
      {
-      "in64_ssb_hard": 69.0145,
-      "in64_ninco": 75.40639999999999,
-      "in64_inaturalist": 84.4259,
-      "in64_textures": 95.0521,
-      "in64_openimage_o": 81.8699,
-      "in64_places365": 84.08539999999999,
-      "in64_celeba_test": 83.4115
+      "in64_ssb_hard": 69.4776,
+      "in64_ninco": 73.60849999999999,
+      "in64_inaturalist": 82.3612,
+      "in64_textures": 94.36670000000001,
+      "in64_openimage_o": 81.9141,
+      "in64_places365": 88.3902,
+      "in64_celeba_test": 79.0354
      }
     ],
     "far": [
-     80.5402,
-     74.77142857142857,
+     79.31957857142856,
+     75.52857142857144,
      {
-      "in64_ssb_hard": 68.94709999999999,
-      "in64_ninco": 73.27850000000001,
-      "in64_inaturalist": 80.2098,
-      "in64_textures": 94.1383,
-      "in64_openimage_o": 78.8059,
-      "in64_places365": 83.6583,
-      "in64_celeba_test": 84.74350000000001
+      "in64_ssb_hard": 69.1636,
+      "in64_ninco": 70.67999999999999,
+      "in64_inaturalist": 76.9385,
+      "in64_textures": 92.76205,
+      "in64_openimage_o": 78.25609999999999,
+      "in64_places365": 88.05229999999999,
+      "in64_celeba_test": 79.3845
      }
     ],
     "way": [
-     69.10138571428571,
-     82.25714285714285,
+     70.40054285714285,
+     82.31428571428572,
      {
-      "in64_ssb_hard": 56.258399999999995,
-      "in64_ninco": 68.0454,
-      "in64_inaturalist": 87.4112,
-      "in64_textures": 77.5341,
-      "in64_openimage_o": 77.1424,
-      "in64_places365": 64.116,
-      "in64_celeba_test": 53.2022
+      "in64_ssb_hard": 57.2053,
+      "in64_ninco": 68.7807,
+      "in64_inaturalist": 87.14349999999999,
+      "in64_textures": 78.34830000000001,
+      "in64_openimage_o": 77.5072,
+      "in64_places365": 65.8611,
+      "in64_celeba_test": 57.9577
      }
     ],
     "position": [
-     70.67437857142858,
-     79.65714285714286,
+     71.58604285714287,
+     81.85714285714286,
      {
-      "in64_ssb_hard": 67.4799,
-      "in64_ninco": 70.0014,
-      "in64_inaturalist": 69.33285000000001,
-      "in64_textures": 93.994,
-      "in64_openimage_o": 67.16225,
-      "in64_places365": 75.88470000000001,
-      "in64_celeba_test": 50.865550000000006
+      "in64_ssb_hard": 69.43690000000001,
+      "in64_ninco": 73.6722,
+      "in64_inaturalist": 73.43625,
+      "in64_textures": 93.5423,
+      "in64_openimage_o": 69.3828,
+      "in64_places365": 72.0103,
+      "in64_celeba_test": 49.62155
      }
     ],
     "width": [
-     67.85781428571428,
-     85.4142857142857,
+     65.54238571428571,
+     85.38571428571429,
      {
-      "in64_ssb_hard": 58.7082,
-      "in64_ninco": 64.60635,
-      "in64_inaturalist": 67.37729999999999,
-      "in64_textures": 78.6207,
-      "in64_openimage_o": 82.29419999999999,
-      "in64_places365": 86.63165000000001,
-      "in64_celeba_test": 36.7663
+      "in64_ssb_hard": 57.8068,
+      "in64_ninco": 52.282700000000006,
+      "in64_inaturalist": 54.26335,
+      "in64_textures": 48.9502,
+      "in64_openimage_o": 70.51304999999999,
+      "in64_places365": 88.68780000000001,
+      "in64_celeba_test": 86.2928
      }
     ]
    }
@@ -3213,157 +3213,157 @@
   "fmnist": {
    "4": {
     "BELR": [
-     99.00365,
-     5.5249999999999995,
+     99.090675,
+     5.324999999999999,
      {
-      "g32_mnist_test": 99.8523,
-      "g32_kmnist_test": 96.8608,
-      "g32_omniglot_eval": 99.6777,
-      "g32_notmnist": 99.62379999999999
+      "g32_mnist_test": 99.85000000000001,
+      "g32_kmnist_test": 97.2555,
+      "g32_omniglot_eval": 99.63539999999999,
+      "g32_notmnist": 99.62180000000001
      }
     ],
     "far": [
-     99.52797500000001,
-     1.75,
+     99.530375,
+     1.875,
      {
-      "g32_mnist_test": 99.921,
-      "g32_kmnist_test": 98.6412,
-      "g32_omniglot_eval": 99.7241,
-      "g32_notmnist": 99.82560000000001
+      "g32_mnist_test": 99.91550000000001,
+      "g32_kmnist_test": 98.7805,
+      "g32_omniglot_eval": 99.63499999999999,
+      "g32_notmnist": 99.79050000000001
      }
     ],
     "way": [
-     87.932,
+     87.93152500000001,
      46.15,
      {
-      "g32_mnist_test": 92.7303,
-      "g32_kmnist_test": 72.2468,
-      "g32_omniglot_eval": 95.4217,
-      "g32_notmnist": 91.3292
+      "g32_mnist_test": 92.72970000000001,
+      "g32_kmnist_test": 72.2428,
+      "g32_omniglot_eval": 95.4221,
+      "g32_notmnist": 91.3315
      }
     ],
     "position": [
-     99.319025,
-     3.0,
+     99.589175,
+     1.45,
      {
-      "g32_mnist_test": 99.8224,
-      "g32_kmnist_test": 98.1706,
-      "g32_omniglot_eval": 99.4849,
-      "g32_notmnist": 99.79820000000001
+      "g32_mnist_test": 99.917,
+      "g32_kmnist_test": 98.8572,
+      "g32_omniglot_eval": 99.7722,
+      "g32_notmnist": 99.8103
      }
     ],
     "width": [
-     97.48545,
-     11.325,
+     97.64262500000001,
+     12.999999999999998,
      {
-      "g32_mnist_test": 99.62910000000001,
-      "g32_kmnist_test": 94.0318,
-      "g32_omniglot_eval": 98.16850000000001,
-      "g32_notmnist": 98.1124
+      "g32_mnist_test": 99.3547,
+      "g32_kmnist_test": 93.974,
+      "g32_omniglot_eval": 98.69369999999999,
+      "g32_notmnist": 98.5481
      }
     ]
    },
    "8": {
     "BELR": [
-     99.9126,
-     0.025,
+     99.88827500000001,
+     0.05,
      {
-      "g32_mnist_test": 99.9924,
-      "g32_kmnist_test": 99.8412,
-      "g32_omniglot_eval": 99.9197,
-      "g32_notmnist": 99.89710000000001
+      "g32_mnist_test": 99.9889,
+      "g32_kmnist_test": 99.7937,
+      "g32_omniglot_eval": 99.8926,
+      "g32_notmnist": 99.8779
      }
     ],
     "far": [
-     99.856825,
-     0.1,
+     99.790575,
+     0.35000000000000003,
      {
-      "g32_mnist_test": 99.9449,
-      "g32_kmnist_test": 99.8104,
-      "g32_omniglot_eval": 99.7984,
-      "g32_notmnist": 99.8736
+      "g32_mnist_test": 99.964,
+      "g32_kmnist_test": 99.68780000000001,
+      "g32_omniglot_eval": 99.6768,
+      "g32_notmnist": 99.83370000000001
      }
     ],
     "way": [
-     99.69445,
+     99.69447499999998,
      0.825,
      {
-      "g32_mnist_test": 99.89489999999999,
-      "g32_kmnist_test": 99.4637,
-      "g32_omniglot_eval": 99.8316,
-      "g32_notmnist": 99.5876
+      "g32_mnist_test": 99.89519999999999,
+      "g32_kmnist_test": 99.4638,
+      "g32_omniglot_eval": 99.8318,
+      "g32_notmnist": 99.58709999999999
      }
     ],
     "position": [
-     99.853275,
-     0.15,
+     99.74157500000001,
+     0.275,
      {
-      "g32_mnist_test": 99.9962,
-      "g32_kmnist_test": 99.7432,
-      "g32_omniglot_eval": 99.8517,
-      "g32_notmnist": 99.822
+      "g32_mnist_test": 99.9683,
+      "g32_kmnist_test": 99.5441,
+      "g32_omniglot_eval": 99.6798,
+      "g32_notmnist": 99.7741
      }
     ],
     "width": [
-     99.67542500000002,
-     1.2,
+     98.7725,
+     4.0,
      {
-      "g32_mnist_test": 99.9839,
-      "g32_kmnist_test": 99.9547,
-      "g32_omniglot_eval": 98.9453,
-      "g32_notmnist": 99.8178
+      "g32_mnist_test": 98.6895,
+      "g32_kmnist_test": 98.4887,
+      "g32_omniglot_eval": 98.9018,
+      "g32_notmnist": 99.00999999999999
      }
     ]
    },
    "16": {
     "BELR": [
-     99.893575,
+     99.932,
      0.025,
      {
-      "g32_mnist_test": 99.9428,
-      "g32_kmnist_test": 99.8858,
-      "g32_omniglot_eval": 99.8386,
-      "g32_notmnist": 99.9071
+      "g32_mnist_test": 99.9873,
+      "g32_kmnist_test": 99.9371,
+      "g32_omniglot_eval": 99.874,
+      "g32_notmnist": 99.9296
      }
     ],
     "far": [
-     99.693125,
-     0.575,
+     99.585725,
+     1.125,
      {
-      "g32_mnist_test": 99.8459,
-      "g32_kmnist_test": 99.7241,
-      "g32_omniglot_eval": 99.3223,
-      "g32_notmnist": 99.8802
+      "g32_mnist_test": 99.80019999999999,
+      "g32_kmnist_test": 99.7528,
+      "g32_omniglot_eval": 98.9099,
+      "g32_notmnist": 99.88
      }
     ],
     "way": [
-     99.68575,
+     99.6857,
      0.325,
      {
-      "g32_mnist_test": 99.9274,
+      "g32_mnist_test": 99.9273,
       "g32_kmnist_test": 99.739,
-      "g32_omniglot_eval": 99.8753,
-      "g32_notmnist": 99.2013
+      "g32_omniglot_eval": 99.8754,
+      "g32_notmnist": 99.2011
      }
     ],
     "position": [
-     99.8567,
-     0.0,
+     99.84137500000001,
+     0.125,
      {
-      "g32_mnist_test": 99.96770000000001,
-      "g32_kmnist_test": 99.7417,
-      "g32_omniglot_eval": 99.8626,
-      "g32_notmnist": 99.8548
+      "g32_mnist_test": 99.9796,
+      "g32_kmnist_test": 99.7549,
+      "g32_omniglot_eval": 99.7463,
+      "g32_notmnist": 99.88470000000001
      }
     ],
     "width": [
-     96.50795,
-     14.125,
+     89.107925,
+     46.425000000000004,
      {
-      "g32_mnist_test": 93.398,
-      "g32_kmnist_test": 98.4681,
-      "g32_omniglot_eval": 94.6794,
-      "g32_notmnist": 99.4863
+      "g32_mnist_test": 77.52019999999999,
+      "g32_kmnist_test": 96.5068,
+      "g32_omniglot_eval": 85.6439,
+      "g32_notmnist": 96.7608
      }
     ]
    }

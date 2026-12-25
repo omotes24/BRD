@@ -1,10 +1,12 @@
-"""Positions, widths and strengths of the training images that are kept (--split bank) or of the image sets of a split.
+"""Positions and strengths of the training images that are kept, with the positions of their broken versions (--split bank), or of the image
+sets of a split.
 
     python scripts/extract.py --model edmc10 --split bank       --seeds 0,1,2
     python scripts/extract.py --model edmc10 --split evaluation --seeds 0,1,2
 
 -> <out>/features/<split>/s<seed>/<model>/<set>.npz: a Reading (belr/network.py) and the indices of the images
-Files that exist are kept.  <out>: $BELR_ROOT/runs.  --plain: without compiling the blocks (the same numbers up to rounding).
+Files that exist are kept.  <out>: $BELR_ROOT/runs.  --measure: also breaks the images of the split and stores the measured widths; BELR does
+not use them, the experiments of Sections 5 and 6.2 do.  --plain: without compiling the blocks (the same numbers up to rounding).
 """
 
 import argparse
@@ -23,6 +25,7 @@ p.add_argument("--model", required=True, choices=data.KEYS)
 p.add_argument("--split", required=True, help="bank, or a folder of splits/")
 p.add_argument("--seeds", default="0,1,2", help="noise seeds")
 p.add_argument("--out", default=f"{data.ROOT}/runs")
+p.add_argument("--measure", action="store_true")
 p.add_argument("--plain", action="store_true")
 p.add_argument("--device", default="cuda:0")
 a = p.parse_args()
@@ -45,7 +48,7 @@ for seed in [int(s) for s in a.seeds.split(",")]:
         file = f"{folder}/{name}.npz"
         if os.path.exists(file):
             continue
-        reading = data.read(net, images, indices, transform, config["batch"], training=a.split == "bank")
+        reading = data.read(net, images, indices, transform, config["batch"], a.split == "bank", a.measure)
         reading.save(file + ".tmp.npz", indices=np.asarray(indices))
         os.replace(file + ".tmp.npz", file)
         print(f"{a.model} seed {seed} {name}: {len(reading)} images, {time.time() - start:.0f}s", flush=True)

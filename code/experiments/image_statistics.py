@@ -3,6 +3,7 @@
     python experiments/image_statistics.py      -> image_statistics.json   (CPU; reads the scores of the evaluation split, noise seed 0)
 
 exchanged    the images of CIFAR-10, SVHN and CelebA in each of the three models: width relative to the model's own images, AUROC
+             (all widths here are the measured ones: extract the evaluation split with --measure)
 matched      AUROC of the width and of BELR when as many images of both sets are taken from each of 20 bins of a statistic
 correlation  rank correlation of the statistic with the width inside a set
 
@@ -48,7 +49,7 @@ if __name__ == "__main__":
     z = {key: np.load(f"{RUNS}/scores/evaluation/{key}_s0.npz") for key in KEYS}
     out = dict(exchanged={}, matched={}, correlation={})
     for key in KEYS[:3]:
-        widths = {n: z[key][f"{n}|width"] for n in ("cifar10_test", "svhn_test", "celeba_test")}
+        widths = {n: z[key][f"{n}|measured width"] for n in ("cifar10_test", "svhn_test", "celeba_test")}
         own = widths[ID_SET[key]]
         out["exchanged"][key] = {n: [relative_width(w, own), auroc(own, w)] for n, w in widths.items() if w is not own}
     with ProcessPoolExecutor() as pool:
@@ -56,7 +57,7 @@ if __name__ == "__main__":
             sets = {}
             for name, images, indices, _ in rows("evaluation", key):
                 s = np.array(list(pool.map(statistics_of, take(images, indices), chunksize=100)))
-                sets[name] = (s, z[key][f"{name}|width"], z[key][f"{name}|BELR"])
+                sets[name] = (s, z[key][f"{name}|measured width"], z[key][f"{name}|BELR"])
             s, w, _ = sets[ID_SET[key]]
             out["correlation"][key] = dict(zip(NAMES, (float(spearmanr(s[:, k], w)[0]) for k in range(4))))
             out["matched"][key] = {}

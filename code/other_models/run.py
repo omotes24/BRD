@@ -10,6 +10,7 @@ Scores of the images: <model>_s<seed>.npz with the keys '<set>|<score>'.
 """
 
 import argparse
+import gc
 import json
 import os
 import time
@@ -48,24 +49,18 @@ def read(array, indices, transform="none", training=False):
 kept = data.kept(len(data.array(train)))
 if a.kept:
     kept = kept[np.sort(np.random.RandomState(0).permutation(len(kept))[: a.kept])]
-values, first = {}, rows[0][0]
-for seed in [int(s) for s in a.seeds.split(",")]:
+values, first, seeds = {}, rows[0][0], [int(s) for s in a.seeds.split(",")]
+for seed in seeds:
     net.seed = seed
-    bank = Bank(read(train, kept, training=True), device)
-    print(
-        a.model,
-        "seed",
-        seed,
-        "sigma",
-        net.sigma,
-        "D",
-        net.D,
-        "training images",
-        bank.N,
-        f"{time.time() - start:.0f}s",
-        flush=True,
-    )
-    scores = {n: bank.score(read(images, i, t), batch=100) for n, images, i, t in rows}
+    training, readings = read(train, kept, training=True), {n: read(images, i, t) for n, images, i, t in rows}
+    print(a.model, "seed", seed, "sigma", net.sigma, "D", net.D, f"read {time.time() - start:.0f}s", flush=True)
+    if seed == seeds[-1]:
+        net = None  # the memory of the GPU is needed for the function that gives the widths (DiT: 64,512 coordinates)
+        gc.collect()
+        torch.cuda.empty_cache()
+    bank = Bank(training, device)
+    print("training images", bank.N, "ridges", bank.effect.ridge, "unexplained", np.round(bank.effect.unexplained, 3), flush=True)
+    scores = {n: bank.score(r, batch=100) for n, r in readings.items()}
     np.savez(f"{folder}/{name}_s{seed}.npz", **{f"{n}|{k}": x for n, s in scores.items() for k, x in s.items()})
     for n in list(scores)[1:]:
         for k, x in scores[n].items():

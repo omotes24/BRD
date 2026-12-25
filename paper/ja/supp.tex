@@ -4,12 +4,12 @@
 \renewcommand{\thetable}{A\arabic{table}}\renewcommand{\thefigure}{A\arabic{figure}}\renewcommand{\theequation}{A\arabic{equation}}
 \section{チャネルを表す2つの数}
 \label{app:coords}
-1つのチャネルの値は, どれも $m-p$ から $m+p$ までの範囲にある. $m$ は範囲の中心, $p$ は半分の幅であり, 画像の位置と振れ幅と同じ形の組になっている. 組 $(m,p)$ と $(m',p')$ の距離にも, \ref{sec:dist}節と同じことを求める. 値に定数を足しても, 定数を掛けても変わらない距離である. 命題2の1次元の場合により, その距離は双曲平面の距離であり, ごく短い長さの2乗は $(dm^2+dp^2)/p^2$ になる. 式\eqref{eq:w}と式\eqref{eq:u}の座標に移すと
+1つのチャネルの値の広がりを, 平均 $m$ と標準偏差 $s$ で表す. 画像の位置と振れ幅と同じ, 中心と長さの組である. 組 $(m,s)$ と $(m',s')$ の距離にも, \ref{sec:dist}節と同じことを求める. 値に定数を足しても, 定数を掛けても変わらない距離である. 命題2の1次元の場合により, その距離は双曲平面の距離であり, ごく短い長さの2乗は $(dm^2+ds^2)/s^2$ になる. 式\eqref{eq:w}と式\eqref{eq:u}の座標に移すと
 \begin{equation}
-\frac{dm^2+dp^2}{p^2}=du^2+\cosh^2u\;dw^2
+\frac{dm^2+ds^2}{s^2}=du^2+\cosh^2u\;dw^2
 \label{eq:fermi}
 \end{equation}
-となる. 実際の特徴マップでは $|m|$ は $p$ より小さく, $\cosh^2u$ の学習画像での中央値は, 5つのモデルのどれでも1.03以下である. そこで $\cosh^2u$ を1とみなし, $u$ と $w$ の差をそのまま使う. こうすると, 画像の反応は1本のベクトル $v(x)$ で表され, 隔たりは差の大きさになる. $m$ と $p$ をほかの数に替えたときの値を, 表\ref{tab:choice}に示す.
+となる. 実際の特徴マップでは $|m|$ は $s$ より小さいことが多く, $\cosh^2u$ の学習画像での中央値は, 5つのモデルで1.05から1.18である. そこで $\cosh^2u$ を1とみなし, $u$ と $w$ の差をそのまま使う. こうすると, 画像の反応は1本のベクトル $v(x)$ で表され, 隔たりは差の大きさになる. $u$, $w$ をほかの数に替えたときの値を, 表\ref{tab:choice}に示す.
 
 \section{命題の証明}
 \label{app:proofs}
@@ -21,16 +21,34 @@
 
 \proofj 式\eqref{eq:rho}の右辺は, 位置の隔たりを0にすると最も小さく, そのときの値は $\frac{1}{2}(\tau/\tau'+\tau'/\tau)$, すなわち $\cosh\log(\tau/\tau')$ である. \hfill$\square$
 
+\section{位置から振れ幅を求める式}
+\label{app:ridge}
+学習画像の位置から平均 $\bar v$ を引いて行に並べた行列を $\mathbf{X}$, 壊し方 $\Bm$ での位置の動きから, その平均 $b_\Bm$ を引いて並べた行列を $\mathbf{Y}_\Bm$ とする. 式\eqref{eq:linear}の行列は, リッジ回帰により
+\begin{equation}
+\Mm_\Bm^{\top}=(\mathbf{X}^{\top}\mathbf{X}+\lambda_\Bm\mathbf{I})^{-1}\mathbf{X}^{\top}\mathbf{Y}_\Bm
+\label{eq:ridge}
+\end{equation}
+である. $i$ 番目の学習画像を除いて求め直した式の, その画像での誤差は, 除かずに求めた式の誤差を $1-h_i$ で割ったものになる. $h_i$ は, $\mathbf{X}(\mathbf{X}^{\top}\mathbf{X}+\lambda_\Bm\mathbf{I})^{-1}\mathbf{X}^{\top}$ の対角成分に $1/N$ を足した数である. 求め直さなくてよいので, $\lambda_\Bm$ は, $\mathbf{X}^{\top}\mathbf{X}$ の対角成分の平均の0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1倍のうち, この誤差の2乗和が最も小さいものとする. 学習画像の振れ幅も, 除いて求め直した式の値から計算する. 判定する画像と同じ条件にするためである. 学習画像の数が位置の次元より少ないモデルでは, 同じ解を, 画像どうしの内積の行列から求める. 準備の時間は, 学習画像とその壊した版を通す時間と, 式を求める時間で, 5万枚でも, RTX 2080 Ti 1枚で数分である.
+
+\textbf{どれだけ当たるか.} 除いて求め直した式で説明できない割合は, 動きの2乗の, CIFAR-10 で17\%, SVHN で24\%, CelebA で9\%, ImageNet-64 で26\%, FashionMNIST で5\%である(5通りの平均). この中には, 無作為な並べ替えによる, 原理的に当てられないゆらぎも含まれる. 壊して測った振れ幅との順位相関は, 分布外の38の集合では, 中央値で0.90である. 分布外の集合の振れ幅は, 壊して測ると分布内の0.78倍, 式から求めると0.74倍である(38組の中央値). 式のほうが差が開くのは, どの画像にも同じだけあるゆらぎが除かれるからである.
+
+\textbf{壊しても動かない部分.} SVHN のモデルでは, $8\times8$ の段のエンコーダ側のブロックが1つしかないので, そのあとで場所を並べ替えても, エンコーダの部分は動かない. この壊し方は, その部分の幾何平均から除く. この壊し方だけを使うときは(表\ref{tab:breaksall}), その部分を距離から除く.
+
 \section{距離から密度へ}
 \label{app:growth}
-\textbf{増え方 $d$.} 学習画像の数が距離とともに $e^{d\rho}$ に比例して増えるなら, $k$ 番目に近い学習画像までの距離は $\frac{1}{d}\log k$ に比例して伸びる. 学習画像1000枚について, 自身を除いて測ると, 近いところでは, ほぼこのとおりになる(図\ref{fig:growth}). CIFAR-10, SVHN, CelebA では, 1000番目まで直線に近い. ImageNet-64 と FashionMNIST では, 数十番目から増え方が鈍る. $1/k$ の重みは, 直線になる近い画像を重くみる. $d$ は, 最も近い画像と10番目の画像のあいだの傾きから決めるので, 分布外の画像も, 手で決める値も要らない.
+\textbf{増え方 $d$.} 学習画像の数が距離とともに $e^{d\rho}$ に比例して増えるなら, $k$ 番目に近い学習画像までの距離 $\rho_{(k)}$ は, $\frac{1}{d}\log k$ だけ伸びていく. 学習画像1000枚について, 自身を除いて測ると, 近いところでは, ほぼこのとおりになる(図\ref{fig:growth}). 数十番目までは, どのモデルでも直線に近い. その先では増え方が鈍り, ImageNet-64 と FashionMNIST では大きく外れる. 式\eqref{eq:mean}の平均は, 学習画像を近い順に並べて, $1/k$ に比例する重みをかけた和とほとんど同じになり(表\ref{tab:choice}), 直線になる近い画像を重くみる. そこで, この1000枚についての平均を $\langle\,\cdot\,\rangle$ と書き, $d$ を, 最も近い画像と10番目の画像のあいだの伸びから決める.
+\begin{equation}
+d=\frac{\log10}{\langle\rho_{(10)}-\rho_{(1)}\rangle}
+\label{eq:d}
+\end{equation}
+分布外の画像も, 手で決める値も要らない. 式\eqref{eq:mean}の $\rho_{2^j}(x)$ は, 無作為な順に並べた学習画像までの距離から, 隣どうしの小さいほうを残すことを繰り返せば, すべての $j$ について一度に求まる.
 \begin{figure}[htbp]\centering
 \makebox[\textwidth]{\figinput{fig_growth}}
 \caption{\textbf{学習画像の数は, 距離とともに指数関数で増える.} 学習画像1000枚から見た, $k$ 番目に近い学習画像までの距離の平均(紺). 自身は除く. 破線は, 1番目と10番目から決めた傾き $d$ の直線.}
 \label{fig:growth}
 \end{figure}
 
-\textbf{2つの項の関係.} 式\eqref{eq:score}は, 位置と強さを別々に扱えるとみなして, 2つの対数密度を足している. 実際には, 2つは同じ反応から読んだ数であり, 独立ではない. 分布内のテスト画像の中での, $-d\,\bar\rho(x)$ と $L(x)$ の順位相関は, 5つのモデルで0.32から0.60である. 足す割合を変えても値がほとんど動かないこと(表\ref{tab:choice})から, この近似の影響は小さいとみてよい.
+\textbf{2つの項の関係.} 式\eqref{eq:score}は, 位置と強さを別々に扱えるとみなして, 2つの対数密度を足している. 実際には, 2つは同じ反応から読んだ数であり, 独立ではない. 分布内のテスト画像の中での, $-d\,\bar\rho(x)$ と $L(x)$ の順位相関は, 5つのモデルで0.31から0.54である. 足す割合を変えても値がほとんど動かないこと(表\ref{tab:choice})から, この近似の影響は小さいとみてよい.
 
 \section{モデルと画像}
 \label{app:models}
@@ -40,53 +58,77 @@
 
 $8\times8$ より粗い段をもつモデルでは, 粗い段のブロックも通すが, 位置には読まない. 強さは, 場所が1つしかない特徴マップを除いて, 通ったすべてのブロックで読む. 並べ替えた特徴マップは, その先の計算にも, その特徴マップから出るスキップ接続にも渡す. それより前のブロックからのスキップ接続には, 並べ替えない画像のものを使う.
 \begin{table}[htbp]
-\caption{主な実験の5つのモデル. 全ブロック：ネットワークのブロックの数. 段：$8\times8$ の特徴マップを出すブロックの番号(入力側から)で, 位置に読む. 画像だけを, 次のブロックまで進める. 位置, 強さ：$v$ と $z$ の次元. $\sigma$：加えるノイズの大きさ. $N$：学習画像の数. $d$：増え方(乱数の種1つ).}
+\caption{主な実験の5つのモデル. 全ブロック：ネットワークのブロックの数. 段：$8\times8$ の特徴マップを出すブロックの番号(入力側から)で, 位置に読む. 判定する画像は, その次のブロックまで進めて止める. 位置, 強さ：$v$ と $z$ の次元. $\sigma$：加えるノイズの大きさ. $d$：増え方(乱数の種1つ). もつ学習画像は, どれも5万枚である.}
 \label{tab:models}
 \centering\footnotesize\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}lllccccccc@{}}\toprule
-分布内 & モデル & 学習のノイズ & 全ブロック & 段 & 位置 & 強さ & $\sigma$ & $N$ & $d$\\\midrule
+\begin{tabular}{@{}lllcccccc@{}}\toprule
+分布内 & モデル & 学習のノイズ & 全ブロック & 段 & 位置 & 強さ & $\sigma$ & $d$\\\midrule
 \inputrows{tab_models}\bottomrule
 \end{tabular}
 \end{table}
 
 \section{計算の全体}
 \label{app:code}
-ネットワークの順伝播を除くと, \method{} の計算は次がすべてである(PyTorch). \texttt{coordinates} で, 1つの部分に読む特徴マップを $u$ と $w$ に移す. 壊した版の位置も同じように求め, もとの画像の位置との隔たりの長さを振れ幅とする. \texttt{own} と \texttt{kept} は, それぞれ入力と学習画像の, 位置と振れ幅の組の並びで, 4つの部分と2枚の画像 $x$, $\Tm x$ に1つずつある. その部分を動かさない壊し方は除く. \texttt{z}, \texttt{Z}, \texttt{Z\_T} は, 入力, 学習画像, 縦と横を入れ替えた学習画像の, ブロックごとの強さである.
+ネットワークの順伝播を除くと, \method{} の計算は次がすべてである(PyTorch). \texttt{coordinates} で, 1つの部分に読む特徴マップを $u$ と $w$ に移す. \texttt{effect} で, 学習画像と壊した学習画像から, 1つの部分を1つの壊し方で動かす式と, 学習画像の振れ幅を求める. 最後の戻り値は, 正則化の強さを選ぶための誤差である. 5通りの壊し方の振れ幅は, 幾何平均にする. \texttt{own} と \texttt{kept} は, それぞれ入力と学習画像の, 位置と振れ幅の組で, 4つの部分に1つずつある. \texttt{z}, \texttt{Z}, \texttt{Z\_T} は, 入力, 学習画像, 縦と横を入れ替えた学習画像の, ブロックごとの強さである.
 \par\vspace{2.5mm}\noindent\begin{minipage}{\textwidth}\footnotesize
 \begin{verbatim}
 def coordinates(maps):
     # maps: the feature maps of the 8 x 8 stage that belong to the part, each [n, C, 8, 8]
     m = torch.cat([h.mean((2, 3)) for h in maps], 1)
-    p = torch.cat([(h - h.mean((2, 3), keepdim=True)).abs().amax((2, 3)) for h in maps], 1)
-    return torch.asinh(m / p), torch.log(torch.sqrt(m ** 2 + p ** 2))
+    s = torch.cat([h.std((2, 3), unbiased=False) for h in maps], 1)
+    return torch.asinh(m / s), torch.log(torch.sqrt(m ** 2 + s ** 2))
+\end{verbatim}
+\end{minipage}\par\vspace{2.5mm}\noindent\begin{minipage}{\textwidth}\footnotesize
+\begin{verbatim}
+def effect(V, Y, ridge):
+    # V [N, D]: positions of the train images;  Y [N, C]: how one break moves one part of them
+    X, b, one = V - V.mean(0), Y.mean(0), torch.eye(V.shape[1])
+    G = torch.linalg.inv(X.T @ X + ridge * (X ** 2).sum() / X.shape[1] * one)
+    M, h = G @ X.T @ (Y - b), ((X @ G) * X).sum(1) + 1 / len(X)
+    left = (Y - b - X @ M) / (1 - h)[:, None]          # what the function without the image leaves
+    return M, b, (Y - left).norm(dim=1), (left ** 2).sum()
+    # width of an input with the position v: ((v - V.mean(0)) @ M + b).norm()
 \end{verbatim}
 \end{minipage}\par\vspace{2.5mm}\noindent\begin{minipage}{\textwidth}\footnotesize
 \begin{verbatim}
 def distance(own, kept):
-    # pairs (position, widths): v [n, D], t [n, 3] of the images;  V [N, D], T [N, 3] of the train images
+    # pairs (position, width): v [n, C], t [n] of the images;  V [N, C], T [N] of the train images
     total = 0
     for (v, t), (V, T) in zip(own, kept):
-        c = 1 + (torch.cdist(v, V)[..., None] ** 2 + (t[:, None] - T) ** 2) / (2 * t[:, None] * T)
-        total = total + torch.acosh(c).pow(2).mean(-1)
+        c = 1 + (torch.cdist(v, V) ** 2 + (t[:, None] - T) ** 2) / (2 * t[:, None] * T)
+        total = total + torch.acosh(c) ** 2
     return (total / len(own)).sqrt()
 \end{verbatim}
 \end{minipage}\par\vspace{2.5mm}\noindent\begin{minipage}{\textwidth}\footnotesize
 \begin{verbatim}
 def score(own, kept, d, z, Z, Z_T):
     # d: log(10) / mean of rho_(10) - rho_(1) over train images, each without itself
-    rho = distance(own, kept).sort(1).values
-    w = 1 / torch.arange(1, rho.shape[1] + 1)
+    rho = distance(own, kept)                          # the train images are in a random order
+    means = [rho.mean(1)]
+    while rho.shape[1] > 1:
+        rho = torch.cat([rho, rho[:, -1:]], 1) if rho.shape[1] % 2 else rho
+        rho = torch.minimum(rho[:, ::2], rho[:, 1::2])
+        means.append(rho.mean(1))
     mu, mu_T = Z.mean(0), Z_T.mean(0)
     way = (z - (mu + mu_T) / 2) @ torch.linalg.solve(torch.cov(Z.T), mu - mu_T)
-    return -d * (rho * w).sum(1) / w.sum() + way
+    return -d * sum(means) / len(means) + way
 \end{verbatim}
 \end{minipage}\par\vspace{5mm}
 
 \section{先行手法の設定}
 \label{app:baselines}
-どの手法も, 本文と同じ5つのモデルに当てはめた. 分布の当てはめに使うのは, 分布内の画像だけである. 尤度(NLL)は確率流の常微分方程式を64段の Heun 法で解いて求め, IC はそこに PNG または JPEG2000 の圧縮長を足し, TT は学習画像の平均との差の絶対値で判定する. MSMA 型は, 等比に並べた20のノイズの大きさ(0.004から10)でのノイズ除去の残差の大きさを, DiffPath は決定的な10段の生成の逆過程の6つの統計量を, 混合ガウス分布で採点する. GEPC と EigenScore は, それぞれの公開された設定に従う. CFS は, 分布内だけによる基準で選んだエンコーダとデコーダの1ブロックずつの, チャネルごとの平均と標準偏差を, 対角ガウス分布(CFS)または標準化した特徴での10近傍(CFS-kNN)で採点する. 使う学習画像は\method{} と同じである. CFS が加えるノイズは, 公開された設定の $\sigma=0.030$ である. 表\ref{tab:other}の「16倍」のように, 同じ大きさのノイズで比べるときは, ノイズの大きさだけを\method{} とそろえ, 読むブロックは替えない. 表\ref{tab:main}の上の段の時間は, 3つの手法を交互に9回ずつ測ったうちの最小の値を, 5つのモデルで平均したものである. どの手法も, ブロックの中の小さな演算を1つにまとめ(\texttt{torch.compile}), 読む最後のブロックで計算を止める. 画像と学習画像を比べる計算も含む. 壊した版を通さず, 位置だけで判定する計算は0.41ミリ秒である.
+どの手法も, 本文と同じ5つのモデルに当てはめた. 分布の当てはめに使うのは, 分布内の画像だけである. 尤度(NLL)は確率流の常微分方程式を64段の Heun 法で解いて求め, IC はそこに PNG または JPEG2000 の圧縮長を足し, TT は学習画像の平均との差の絶対値で判定する. MSMA 型は, 等比に並べた20のノイズの大きさ(0.004から10)でのノイズ除去の残差の大きさを, DiffPath は決定的な10段の生成の逆過程の6つの統計量を, 混合ガウス分布で採点する. GEPC と EigenScore は, それぞれの公開された設定に従う. CFS は, 分布内だけによる基準で選んだエンコーダとデコーダの1ブロックずつの, チャネルごとの平均と標準偏差を, 対角ガウス分布(CFS)または標準化した特徴での10近傍(CFS-kNN)で採点する. 使う学習画像は\method{} と同じ5万枚である. CFS-kNN は, もつ学習画像を1万枚に減らすと, ImageNet-64 では62.9\%と, 5万枚のときより少し高くなるが, 5つの平均は88.1\%で, 結論は変わらない. CFS が加えるノイズは, 公開された設定の $\sigma=0.030$ である. 表\ref{tab:other}の「16倍」のように, 同じ大きさのノイズで比べるときは, ノイズの大きさだけを\method{} とそろえ, 読むブロックは替えない. 表\ref{tab:main}の上の段の時間は, 3つの手法を交互に9回ずつ測ったうちの最小の値を, 5つのモデルで平均したものである. どの手法も, ブロックの中の小さな演算を1つにまとめ(\texttt{torch.compile}), 読む最後のブロックで計算を止める. 画像と学習画像を比べる計算も含む. モデルごとの値を表\ref{tab:time}に示す. 判定する画像も5通りに壊して一緒に通し, 振れ幅を測ると, 平均1.51ミリ秒かかる.
+\begin{table}[htbp]
+\caption{モデルごとの, 1枚の判定にかかる時間(ミリ秒. RTX 2080 Ti, 半精度). 「壊して測る」は, 判定する画像も5通りに壊して一緒に通したとき.}
+\label{tab:time}
+\centering\footnotesize\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+手法 & CIFAR-10 & SVHN & CelebA & ImageNet-64 & FashionMNIST & 平均\\\midrule
+\inputrows{tab_time}\bottomrule
+\end{tabular}
+\end{table}
 
-\textbf{1つのモデルを共有するベンチマーク.} DiffPath, GEPC, CFS は, それぞれの論文では, 分布内のデータセットによらない1つの拡散モデルで評価されている. 表\ref{tab:main}では, どの手法にも分布内のデータセットで学習したモデルを使うので, 値は公表された表のものとは異なる. 1つのモデルを共有したときの値を, 公表された値と並べて表\ref{tab:shared}に示す. この設定では, 分布内の画像が, ネットワークの見慣れたものとは限らない. たとえば CIFAR-10 のモデルで SVHN を分布内とすると, 分布外の CIFAR-10 の画像のほうが振れ幅が長く, 振れ幅だけの AUROC は4.6\%になる.
+\textbf{1つのモデルを共有するベンチマーク.} DiffPath, GEPC, CFS は, それぞれの論文では, 分布内のデータセットによらない1つの拡散モデルで評価されている. 表\ref{tab:main}では, どの手法にも分布内のデータセットで学習したモデルを使うので, 値は公表された表のものとは異なる. 1つのモデルを共有したときの値を, 公表された値と並べて表\ref{tab:shared}に示す. この設定では, 分布内の画像が, ネットワークの見慣れたものとは限らない. たとえば CIFAR-10 のモデルで SVHN を分布内とすると, 分布外の CIFAR-10 の画像のほうが振れ幅が長く, 振れ幅だけの AUROC は5.1\%になる.
 \begin{table}[htbp]
 \caption{1つの拡散モデルを, CIFAR-10, SVHN, CelebA の3つの分布内データセットに共通に使うベンチマーク. 分布外は, ほかの2つと CIFAR-100, Textures で, 12組の平均 AUROC (\%). 「公表値」は各論文の表の値, 「再現」は同じ重みと画像で本研究が計算した値で, 太字はその列の最良. $^{*}$は Textures を除く9組の平均.}
 \label{tab:shared}
@@ -100,7 +142,7 @@ def score(own, kept, d, z, Z, Z_T):
 
 \section{振れ幅の実験}
 \label{app:mech}
-\textbf{種類と振れ幅}(\ref{sec:kinds}節). CIFAR-100 はテスト画像1万枚のすべてを使った. 画像どうしがどれだけ似ているかは, DINOv2 の ViT-B/14 が画像全体を表すのに使うトークンで測った. 画像を $224\times224$ に拡大して入れ, CIFAR-10 の学習画像5万枚のうち, 余弦類似度の高い10枚との平均をとる. 順位相関の信頼区間は, 100クラスを復元抽出するブートストラップ(2000回)による. ノイズを規則の値の16倍にすると(\ref{sec:jpeg}節), CIFAR-100 の AUROC は上がるが, 振れ幅とこの似かたとの順位相関は0.31(0.09--0.51)で, 高くはならない. CIFAR-100 のほかの集合でも, 振れ幅の長い画像には, CIFAR-10 の物体が写っている(図\ref{fig:gallery}). 表\ref{tab:src}の画像は, Oxford-IIIT Pet~\cite{parkhi2012pets}, FGVC-Aircraft~\cite{maji2013aircraft}, STL-10~\cite{coates2011stl}, Food-101~\cite{bossard2014food}, Caltech-101~\cite{feifei2004caltech}, Flowers-102~\cite{nilsback2008flowers}, 文章を画像にした SST-2~\cite{radford2021clip}, GTSRB~\cite{stallkamp2012gtsrb}, MNIST, EuroSAT~\cite{helber2019eurosat}から1000枚ずつ選んだ. ImageNet に多い種類の振れ幅は, 分布内のテスト画像よりも長い. 一部だけが ImageNet にある種類や, ほとんどない種類では短く, \method{} の AUROC も, この順に高くなる. 表\ref{tab:cross}は, 同じ画像を3つのモデルに入れたときの振れ幅である. どのモデルでも, 自分が学習した種類の画像の振れ幅が最も長い.
+\textbf{種類と振れ幅}(\ref{sec:kinds}節). CIFAR-100 はテスト画像1万枚のすべてを使った. 画像どうしがどれだけ似ているかは, DINOv2 の ViT-B/14 が画像全体を表すのに使うトークンで測った. 画像を $224\times224$ に拡大して入れ, CIFAR-10 の学習画像5万枚のうち, 余弦類似度の高い10枚との平均をとる. 順位相関の信頼区間は, 100クラスを復元抽出するブートストラップ(2000回)による. ノイズを規則の値の16倍にすると(\ref{sec:jpeg}節), CIFAR-100 の AUROC は上がるが, 振れ幅とこの似かたとの順位相関は0.47(0.28--0.63)で, 高くはならない. ほかの集合でも, 振れ幅の長い画像には, CIFAR-10 の画像によく写っているものが写っている(図\ref{fig:gallery}). 表\ref{tab:src}の画像は, Oxford-IIIT Pet~\cite{parkhi2012pets}, FGVC-Aircraft~\cite{maji2013aircraft}, STL-10~\cite{coates2011stl}, Food-101~\cite{bossard2014food}, Caltech-101~\cite{feifei2004caltech}, Flowers-102~\cite{nilsback2008flowers}, 文章を画像にした SST-2~\cite{radford2021clip}, GTSRB~\cite{stallkamp2012gtsrb}, MNIST, EuroSAT~\cite{helber2019eurosat}から1000枚ずつ選んだ. ImageNet に多い種類の振れ幅は, 分布内のテスト画像よりも長い. 一部だけが ImageNet にある種類や, ほとんどない種類では短く, \method{} の AUROC も, この順に高くなる. 表\ref{tab:cross}は, 同じ画像を3つのモデルに入れたときの振れ幅である. どのモデルでも, 自分が学習した種類の画像の振れ幅が最も長い.
 \begin{table}[htbp]
 \begin{minipage}[t]{0.47\textwidth}\capwidth\linewidth\ecapwidth\linewidth
 \caption{ImageNet-64 のモデルに, 別の出どころの画像を入れたとき. 振れ幅は, 分布内のテスト画像の中央値を1とする. AUROC (\%) は, \method{} がその集合を分布外と判定する度合い(各1000枚, 乱数の種3つの平均). 出どころごとに違う保存の跡が隠れるように, ノイズを規則の値の16倍にした(\ref{sec:jpeg}節).}
@@ -124,11 +166,11 @@ def score(own, kept, d, z, Z, Z_T):
 
 \begin{figure}[htbp]\centering
 \makebox[\textwidth]{\figinput{fig_gallery}}
-\caption{\textbf{振れ幅の長い画像と短い画像.} それぞれの集合の評価の画像のうち, 振れ幅が上位2\%のもの(左)と下位2\%のもの(右)から, 無作為に12枚ずつ選んだ. CIFAR-10 のモデルでは, 分布外の集合でも, 車, 船, 飛行機, 鳥のような CIFAR-10 の物体が写った画像の振れ幅が長く, 部屋, 人混み, 花では短い. SVHN では, はっきりした数字が長く, ぼけた数字が短い.}
+\caption{\textbf{振れ幅の長い画像と短い画像.} それぞれの集合の評価の画像のうち, 振れ幅が上位2\%のもの(左)と下位2\%のもの(右)から, 無作為に12枚ずつ選んだ. CIFAR-10 のモデルでは, 分布外の集合でも, 車や船, 空や海の開けた風景のように, CIFAR-10 の画像によく写っているものの振れ幅が長く, 花, 部屋, 込み入った模様では短い.}
 \label{fig:gallery}
 \end{figure}
 
-\textbf{小片の入れ替え}(\ref{sec:floor}節). 図\ref{fig:dose}の振れ幅とゆらぎは, $8\times8$ の段の最初の特徴マップを4通りに並べ替えて測った. 画像を格子に切り, 決めた割合の小片を無作為に選んで, その中で場所を入れ替える. 入れ替え方は, すべての画像に共通の1通りである. 分布外の集合が, 小片の何\%を入れ替えた分布内の画像にあたるかは, 図\ref{fig:dose}の紺の線を折れ線とみなして読み取った. ゆらぎが分布内のテスト画像と6\%より大きく違うのは, ImageNet-64 のモデルに入れた Places365 と CelebA の2組で, それぞれ15\%と11\%短い. この2つの集合の画像は, 圧縮で細部が失われている(付録\ref{app:store}). すべての画像の小片を入れ替えたときの AUROC を表\ref{tab:shuf}に示す. ImageNet-64 では, $8\times8$ 個の小片を入れ替えても, 3通りの振れ幅を合わせた AUROC は77.5\%までしか下がらない. Places365 と CelebA が, 保存の跡によって, なお見分けられるためである(\ref{sec:jpeg}節).
+\textbf{小片の入れ替え}(\ref{sec:floor}節). 図\ref{fig:dose}の振れ幅とゆらぎは, $8\times8$ の段の最初の特徴マップを4通りに並べ替えて測った. 画像を格子に切り, 決めた割合の小片を無作為に選んで, その中で場所を入れ替える. 入れ替え方は, すべての画像に共通の1通りである. 図\ref{fig:dose}の紺の線を折れ線とみなすと, 分布外の集合の振れ幅は, 中央値で, 小片の40\%を入れ替えた分布内の画像の振れ幅にあたる. ゆらぎが分布内のテスト画像と12\%より大きく違うのは, ImageNet-64 のモデルに入れた Places365 と CelebA の2組で, それぞれ34\%と26\%短い. この2つの集合の画像は, 圧縮で細部が失われている(付録\ref{app:store}). すべての画像の小片を入れ替えたときの AUROC を表\ref{tab:shuf}に示す. ImageNet-64 では, $8\times8$ 個の小片を入れ替えても, 5通りの壊し方を合わせた振れ幅の AUROC は74.6\%までしか下がらない. Places365 と CelebA が, 保存の跡によって, なお見分けられるためである(\ref{sec:jpeg}節).
 \begin{table}[htbp]
 \caption{すべての画像(分布内, 分布外, 学習画像)の小片の場所を同じように入れ替えたときの, 振れ幅だけ, 寄りだけの平均 AUROC (\%). 小片の中は変えない. 学習画像1万枚での値.}
 \label{tab:shuf}
@@ -139,7 +181,7 @@ def score(own, kept, d, z, Z, Z_T):
 \end{tabular}
 \end{table}
 
-\textbf{画像だけから決まる量との関係}(\ref{sec:floor}節). 濃淡の幅(画素の値の標準偏差), PNG で圧縮した長さ, 隣り合う画素の差, 高い周波数の強さのどれも, 分布内のテスト画像の中での振れ幅との順位相関は, $-$0.26から0.05の間にある. それぞれの量の分布が分布内と分布外で同じになるように, 画像を選び直しても, \method{} の平均 AUROC は97.1\%を下回らない(表\ref{tab:conf}).
+\textbf{画像だけから決まる量との関係}(\ref{sec:floor}節). 濃淡の幅(画素の値の標準偏差), PNG で圧縮した長さ, 隣り合う画素の差, 高い周波数の強さのどれも, 分布内のテスト画像の中での振れ幅との順位相関は, $-$0.19から0.06の間にある. それぞれの量の分布が分布内と分布外で同じになるように, 画像を選び直しても, \method{} の平均 AUROC は97.2\%を下回らない(表\ref{tab:conf}).
 \begin{table}[htbp]
 \caption{画像だけから決まる量の分布を, 分布内と分布外でそろえたときの, \method{} の平均 AUROC (\%). 乱数の種1つ.}
 \label{tab:conf}
@@ -150,10 +192,10 @@ def score(own, kept, d, z, Z, Z_T):
 \end{tabular}
 \end{table}
 
-\textbf{学習の実験}(\ref{sec:time}節). ネットワークは2220万のパラメータをもつ U-Net で, CIFAR-10 の4万5000枚を, バッチ128, Adam, 学習率 $2.5\times10^{-4}$, 重みの指数移動平均(半減期50万枚)で, EDM の損失によって学習した. 縦と横を入れ替えるモデルでは, 学習画像のそれぞれを確率2分の1で転置する. 小片を並べ替えるモデルでは, $4\times4$ 画素の64個の小片を, 学習に使うたびに, 画像ごとに違う無作為な順に並べ替える. 評価には, 学習画像1万枚と, 各集合1000枚を使う. 学習画像も評価の画像も, 加工していない. 縦と横を入れ替えるモデルを含めて, 壊し方ごとの値を図\ref{fig:train}に示す. どちらの向きも見慣れたネットワークでも, 1枚の画像の向きを読み分けていて, 入れ替えれば反応が動くので, 向きの振れ幅の差はなくならない(図\ref{fig:train}b). 一方, 入れ替えても並びの壊れた画像にはならないので, 寄りは手がかりになりにくい(図\ref{fig:train}d).
+\textbf{学習の実験}(\ref{sec:time}節). ネットワークは2220万のパラメータをもつ U-Net で, CIFAR-10 の4万5000枚を, バッチ128, Adam, 学習率 $2.5\times10^{-4}$, 重みの指数移動平均(半減期50万枚)で, EDM の損失によって学習した. 縦と横を入れ替えるモデルでは, 学習画像のそれぞれを確率2分の1で転置する. 小片を並べ替えるモデルでは, $4\times4$ 画素の64個の小片を, 学習に使うたびに, 画像ごとに違う無作為な順に並べ替える. 評価には, 学習画像1万枚と, 各集合1000枚を使う. 学習画像も評価の画像も, 加工していない. 縦と横を入れ替えるモデルを含めて, 壊し方ごとの値を図\ref{fig:train}に示す. どちらの向きも見慣れたネットワークでも, 1枚の画像の向きを読み分けていて, 入れ替えれば反応が動くので, 向きの振れ幅の差はなくならない(図\ref{fig:train}b). 一方, 入れ替えても並びの壊れた画像にはならないので, 寄りは手がかりになりにくい(図\ref{fig:train}d). 寄りだけの AUROC は, そのままの画像で学習したモデルの83.2\%に対して, 64.4\%である.
 \begin{figure}[htbp]\centering
 \makebox[\textwidth]{\figinput{fig_train}}
-\caption{\textbf{学習データの並びを変えたとき.} CIFAR-10 で学習した, 同じ構造の小さな拡散モデルでの, 自然画像の分布外集合9つの平均 AUROC. (a) そのままの画像で学習したモデル. (b)--(d) 学習データの並びを変えたモデルとの比較. それぞれ, 向きの振れ幅だけ, 場所の振れ幅だけ, 寄りだけでの AUROC.}
+\caption{\textbf{学習データの並びを変えたとき.} CIFAR-10 で学習した, 同じ構造の小さな拡散モデルでの, 自然画像の分布外集合9つの平均 AUROC. (a) そのままの画像で学習したモデル. (b)--(d) 学習データの並びを変えたモデルとの比較. それぞれ, 向き(縦と横の入れ替え)の振れ幅だけ, 場所(特徴マップの並べ替え2通りの平均)の振れ幅だけ, 寄りだけでの AUROC.}
 \label{fig:train}
 \end{figure}
 
@@ -163,9 +205,11 @@ def score(own, kept, d, z, Z, Z_T):
 
 \textbf{保存し直した画像}(図\ref{fig:jpeg}, 表\ref{tab:noise}の右). もとのファイルの中央を正方形に切り出し, 3次補間で $256\times256$ に縮め, 品質75の JPEG で保存する. それを, 上と同じ手順で $64\times64$ にする. Places365 の配布されているファイルと同じ大きさと品質である. CelebA だけは, 主な実験と同じように, 先に中央の $140\times140$ を切り出す. 表\ref{tab:noise}の右では, もっている学習画像も同じように作り直し, 位置と振れ幅を測り直した. 生成モデルは, 配布されている重みのままである.
 
-保存し直したテスト画像では, $8\times8$ の段の最初の特徴マップで測った命題1の2乗の比が, 3.6倍から1.9倍に下がる. 並びが読み取りにくくなるからである. $32\times32$ に縮めるモデルの評価には, $256\times256$ の JPEG の跡は残らない. CIFAR-10 のモデルで, Places の大きい画像をそのまま縮めたときと, $256\times256$ の JPEG を経たときの\method{} の AUROC は, 98.9\%と98.5\%である.
+保存し直すと, 位置が最も近い学習画像は, 一部の画像に集まる. テスト画像2000枚に対して, そのまま縮めたときは1914枚に分かれていたのが, 457枚になる. 2000枚のうち88\%では, 最も近いのは, 振れ幅が中央値の0.7倍に満たない, 全体の5\%の学習画像のどれかである. これらの学習画像は, もとのファイルが強く圧縮されていて, 1画素あたりのビット数は中央値で1.6と, 残りの学習画像の4.7の約3分の1である.
 
-\textbf{ImageNet-64 の集合ごとの値.} ImageNet の画像の多くは, 大きく画質の高いファイルから縮められる. これに対して, Places365 は $256\times256$, CelebA は $178\times218$ の JPEG, SSB-hard は短い辺が224画素以下のファイルとして配られている. ノイズを16倍に強めると, この3つの集合の AUROC は大きく下がる(表\ref{tab:noise}の左). CelebA の顔は ImageNet にも多く写っていて, 振れ幅はテスト画像の1.29倍と長い. すべての画像を同じ JPEG で保存し直すと, 規則どおりの小さなノイズでは, どの画像の振れ幅も一様に縮んで差がなくなる(表\ref{tab:noise}の右). ノイズを16倍にすると, 保存し直す前とほとんど同じ値に戻る. ノイズを強めるだけでは, ほかの手法はよくならない. CFS の2つの採点方法のよいほうは, 同じ大きさのノイズにしても, 下の4集合の平均で72.9\%である. CIFAR-10 に対する CIFAR-100 でも, CFS-kNN は76.1\%, 位置だけでは68.9\%で, \method{} の91.3\%に及ばない. CIFAR-10 のモデルで, 加工した画像などを判定したときの値は, 表\ref{tab:react}に示す.
+保存し直したテスト画像では, $8\times8$ の段の最初の特徴マップで測った命題1の2乗の比が, 5.3倍から3.8倍に下がる. 並びが読み取りにくくなるからである. $32\times32$ に縮めるモデルの評価には, $256\times256$ の JPEG の跡は残らない. CIFAR-10 のモデルで, Places の大きい画像をそのまま縮めたときと, $256\times256$ の JPEG を経たときの\method{} の AUROC は, 98.9\%と98.5\%である.
+
+\textbf{ImageNet-64 の集合ごとの値.} ImageNet の画像の多くは, 大きく画質の高いファイルから縮められる. これに対して, Places365 は $256\times256$, CelebA は $178\times218$ の JPEG, SSB-hard は短い辺が224画素以下のファイルとして配られている. ノイズを16倍に強めると, この3つの集合の AUROC は大きく下がる(表\ref{tab:noise}の左). CelebA の顔は ImageNet にも多く写っていて, 振れ幅はテスト画像の1.09倍と長い. すべての画像を同じ JPEG で保存し直すと, 規則どおりの小さなノイズでは, どの画像の振れ幅も縮んで, 差が小さくなる(表\ref{tab:noise}の右). ノイズを16倍にすると, 保存し直す前とほとんど同じ値に戻る. ノイズを強めるだけでは, ほかの手法はよくならない. CFS の2つの採点方法のよいほうは, 同じ大きさのノイズにしても, 下の4集合の平均で72.9\%である. CIFAR-10 に対する CIFAR-100 でも, CFS-kNN は76.2\%, 位置だけでは83.1\%で, \method{} の91.6\%に及ばない. CIFAR-10 のモデルで, 加工した画像などを判定したときの値は, 表\ref{tab:react}に示す.
 \begin{table}[htbp]
 \caption{ImageNet-64 の評価から, 保存の跡を除く. AUROC (\%). 左は配布されているファイルから作った画像. 右は, 分布内, 分布外, 学習画像のすべてを $256\times256$ の JPEG(品質75)で保存し直してから縮めた画像. 「16倍」は, \method{} が加えるノイズの大きさを, 規則の値の16倍($\sigma=0.051$)にしたもの.}
 \label{tab:noise}
@@ -177,7 +221,7 @@ def score(own, kept, d, z, Z, Z_T):
 \end{tabular}
 \end{table}
 
-\textbf{学習画像に混ぜる画像}(\ref{sec:contam}節). 評価する分布外の集合ごとに, 同じ集合の, 評価に使わない500枚を, 手法の形を決めるときに使った画像から無作為に選び, もっている学習画像から無作為に残した9500枚(5\%のとき), または4500枚(10\%のとき)に加える. もつ学習画像は, 混ざった画像を含めて, それぞれ1万枚と5000枚になる. 加えた画像の位置と振れ幅も, 学習画像と同じように測る. 判定するのは, その分布外の集合と, 分布内のテスト画像である. 乱数の種は1つである.
+\textbf{学習画像に混ぜる画像}(\ref{sec:main}節). 評価する分布外の集合ごとに, 同じ集合の, 評価に使わない500枚を, 手法の形を決めるときに使った画像から無作為に選び, もっている学習画像から無作為に残した9500枚(5\%のとき), または4500枚(10\%のとき)に加える. もつ学習画像は, 混ざった画像を含めて, それぞれ1万枚と5000枚になる. 加えた画像も, 学習画像と同じように壊し, 振れ幅を求める式は, 混ざった画像を含めて求め直す. 判定するのは, その分布外の集合と, 分布内のテスト画像である. 寄りは, もっている学習画像の強さの平均と共分散から決まるので, 混ざった画像の影響を受ける. 乱数の種は1つである.
 \begin{table}[htbp]
 \caption{学習画像に分布外の画像が混ざったときの, 5つの分布内の平均 AUROC (\%). 評価と同じ分布外の集合の, 別の画像500枚を, 検知器がもつ学習画像に混ぜた. 生成モデルは変えない.}
 \label{tab:contam}
@@ -195,7 +239,7 @@ def score(own, kept, d, z, Z, Z_T):
 
 \textbf{高い解像度.} ADM~\cite{dhariwal2021adm}の2つと EDM2-XS~\cite{karras2024edm2}は, 公開されている重みを使った. 分布外の集合は, ImageNet では OpenOOD v1.5 の, 分布に近い2つ(SSB-hard, NINCO)と遠い3つ(iNaturalist, Textures, OpenImage-O), LSUN~\cite{yu2015lsun}の寝室ではほかの6種類の部屋の画像である. SSB-hard の画像は短い辺が224画素以下なので, $256^2$ の ADM に入れるには, 拡大しなければならない. 分布内の画像は縮小されるので, 拡大のぼけだけで見分けられてしまうので, ADM の評価からは SSB-hard を除いた.
 
-\textbf{Transformer.} DiT-XL/2~\cite{peebles2023dit}と U-ViT-S/2~\cite{bao2023uvit}は, 公開されている重みを使った. DiT の条件は, クラスなしを表す埋め込みとする. すべてのブロックの解像度が同じなので, 最後のブロックまで計算し, 全ブロックを読む. 自己注意も, トークンごとの変換も, トークンを並べ替えてから計算しても, 計算してから並べ替えても同じなので, 途中のトークンを並べ替えても, $m$ と $p$ は動かない. 場所の手がかりは, 入り口で足される位置符号だけにある. そこで, 位置符号を足す前に小片を並べ替えて, 場所を壊す. 壊し方は, 向きと場所の2通りになる. U-ViT は, スキップ接続が折り返すところで前後に分け, 位置を4つの部分にする. DiT には折り返しがないので, $u$ と $w$ の2つの部分にする.
+\textbf{Transformer.} DiT-XL/2~\cite{peebles2023dit}と U-ViT-S/2~\cite{bao2023uvit}は, 公開されている重みを使った. DiT の条件は, クラスなしを表す埋め込みとする. すべてのブロックの解像度が同じなので, 最後のブロックまで計算し, 全ブロックを読む. 自己注意も, トークンごとの変換も, トークンを並べ替えてから計算しても, 計算してから並べ替えても同じなので, 途中のトークンを並べ替えても, $m$, $s$, $p$ は動かない. 場所の手がかりは, 入り口で足される位置符号だけにある. そこで, 位置符号を足す前に小片を並べ替えて, 場所を壊す. 壊し方は, これと, 画像を変える3通りの, 合わせて4通りである. U-ViT は, スキップ接続が折り返すところで前後に分け, 位置を4つの部分にする. DiT には折り返しがないので, $u$ と $w$ の2つの部分にする.
 
 \textbf{フローマッチング.} 画像 $x$ とノイズ $\varepsilon$ を直線 $(1-t)x+t\varepsilon$ で結び, 一様に選んだ時刻 $t$ で速度 $\varepsilon-x$ を回帰する~\cite{lipman2023flow,liu2023flow}. ネットワークは表\ref{tab:models}の FashionMNIST と同じ形の U-Net で, 4つのデータセットの学習画像で, それぞれ延べ410万枚を学習した(バッチ128, Adam, 学習率 $2\times10^{-4}$, 重みの指数移動平均を使用). ノイズの大きさは, $t=0.001$ に相当する $\sigma=0.0010$ である.
 
@@ -240,20 +284,20 @@ VAE & 4つのデータセット & $32^2$ の画素 & 29 & 7--21 & 2688 & 22 & 0 
 
 \section{すべての値}
 \label{app:tables}
-\textbf{決めごと}(表\ref{tab:choice}, 表\ref{tab:sigma}, 表\ref{tab:stage}). 距離の式を, 正規分布のあいだの別の隔たりに替えても, 位置の分け方や読む範囲を替えても, 平均 AUROC の変化は0.4ポイント以下である. 近い順の重みは, 学習画像の枚数によらないことから決めた $1/k$ が最もよい. 寄りの重みも, 式\eqref{eq:score}のとおり1としたときが最もよい. 寄りを測るための並びの壊れた画像は, 90度の回転や上下の反転に替えてもよいが, 小片を並べ替えた画像に替えると94.6\%に下がる. 小片の境目に, もとの画像にない縁ができるためと考えられる. ノイズの大きさを0から4倍まで変えたときの変化は, 0.7ポイント以下である. 読んで並べ替える段を $8\times8$ から替えると, どのモデルでも, 同じか低くなる. 判定の時間は, 壊した版を通さないときの2.2倍である.
+\textbf{決めごと}(表\ref{tab:choice}, 表\ref{tab:sigma}, 表\ref{tab:stage}). 距離の式を, 正規分布のあいだの別の隔たりに替えても, 位置の分け方や読むブロックを替えても, 壊し方を1つ除いても, リッジの強さを固定しても, 平均 AUROC の変化は0.2ポイント以下である. 学習画像についての平均は, 近い順に $1/k$ の重みをかけた和に替えても97.4\%でほとんど変わらず, 近い数枚だけか, すべてを同じ重みで使うと下がる. 寄りの重みは, 式\eqref{eq:score}のとおり1とすれば, ほぼ最もよい値になる. 寄りを測るための並びの壊れた画像は, 90度の回転や上下の反転に替えてもよいが, 小片を並べ替えた画像に替えると94.4\%に下がる. 小片の境目に, もとの画像にない縁ができるためと考えられる. ノイズの大きさを0から4倍まで変えたときの変化は, 0.6ポイント以下である. 読んで並べ替える段を $8\times8$ から替えると, どのモデルでも, 同じか低くなる.
 
-\textbf{壊し方}(表\ref{tab:breaksall}). 上下の反転は, SVHN ではあまり働かないが, ほかの4つでは, 並びを大きく変えるほかの壊し方と同じくらい働く. 小片の中の画素を並べ替えると, 細部の見た目が変わるので, 値が下がる. 寄りは, 縦と横を入れ替えた画像や, 90度回した画像で測るのがよく, 途中の特徴マップを並べ替えて測ると下がる. よい壊し方の見当は, 分布外の画像がなくてもつけられる. 値を変えない11通りの中では, 壊したときの学習画像の動きが, 最も近い学習画像までの距離に比べて大きいものほど, よい物差しになる(5つのモデルの平均での, 距離だけの AUROC との順位相関0.91).
+\textbf{壊し方}(表\ref{tab:breaksall}). 上下の反転は, SVHN ではあまり働かないが, ほかの4つでは, 並びを大きく変えるほかの壊し方と同じくらい働く. 小片の中の画素を並べ替えると, 細部の見た目が変わるので, 値が下がる. 寄りは, 縦と横を入れ替えた画像や, 90度回した画像で測るのがよく, 途中の特徴マップを並べ替えて測ると下がる. よい壊し方の見当は, 分布外の画像がなくてもつけられる. 値を変えない11通りの中では, 壊したときの学習画像の動きが, 最も近い学習画像までの距離に比べて大きいものほど, よい物差しになる(5つのモデルの平均での, 距離だけの AUROC との順位相関0.80).
 
 \begin{table}[htbp]
 \caption{\method{} の決めごとを1つずつ替えたときの, 5つの分布内の平均 AUROC と FPR95 (\%). 左は距離, 右は寄りについてのもの. 手法の形を決めるときに使った画像と, 学習画像1万枚での値なので, 表\ref{tab:main}とは少し異なる. $^{*}$は\method{} で使うもの.}
 \label{tab:choice}
-\centering\fontsize{7.6}{9.6}\selectfont\setlength{\tabcolsep}{3pt}
-\begin{minipage}[t]{0.51\textwidth}\centering
+\centering\fontsize{7.6}{9.6}\selectfont\setlength{\tabcolsep}{2.1pt}
+\begin{minipage}[t]{0.49\textwidth}\centering
 \begin{tabular}[t]{@{}llcc@{}}\toprule
 決めごと & 替えたもの & AUROC & FPR95\\\midrule
 \inputrows{tab_choice_a}\bottomrule
 \end{tabular}
-\end{minipage}\hfill\begin{minipage}[t]{0.47\textwidth}\centering
+\end{minipage}\hfill\begin{minipage}[t]{0.49\textwidth}\centering
 \begin{tabular}[t]{@{}llcc@{}}\toprule
 決めごと & 替えたもの & AUROC & FPR95\\\midrule
 \inputrows{tab_choice_b}\bottomrule

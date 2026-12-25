@@ -20,11 +20,9 @@ device, out = device_of(p.parse_args().gpu), {}
 for key in KEYS:
     training = stored("bank", 0, key, "bank")
     bank = Bank(training, device)
-    own, total = np.sort(np.random.RandomState(0).choice(bank.N, 1000, replace=False)), 0
-    for i in range(0, len(own), 50):
-        rho = bank.distance(training[own[i : i + 50]])
-        rho[torch.arange(len(rho)), torch.from_numpy(own[i : i + 50]).to(device)] = float("inf")
-        total = total + rho.sort(1)[0][:, :-1].double().sum(0)
+    own, total = torch.arange(1000, device=device), 0  # the bank keeps the images in a random order
+    for i in own.split(50):
+        total = total + bank.among(i).sort(1)[0][:, :-1].double().sum(0)
     mean = (total / len(own)).cpu().numpy()
     rank = [int(r) for r in dict.fromkeys(np.round(np.logspace(0, np.log10(bank.N - 1), 40)))]
     use = np.arange(1, 1001)

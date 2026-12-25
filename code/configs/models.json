@@ -90,7 +90,7 @@
   "kind": "edm2",
   "checkpoint": "edm2-img64-xs-uncond-2147483-0.100.pkl",
   "checkpoint_source": "EDM2 (Karras et al., 2024): unconditional EDM2-XS network for ImageNet-64, distributed with the EDM2 code",
-  "train": "in64_imagenet_train10",
+  "train": "in64_imagenet_train50",
   "id_set": "in64_imagenet_test",
   "noise": {
    "schedule": "lognormal",
